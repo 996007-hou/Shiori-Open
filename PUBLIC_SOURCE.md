@@ -3,7 +3,7 @@
 此快照供源码阅读、审查和后续开发使用。保留 Kototoro 的署名、原始许可和 Shiori 的修改说明。
 
 - 保留源码、资源描述、Gradle 构建定义、依赖版本及许可证。省略预编译库、Gradle wrapper JAR、图片、第三方测试索引及其他非文本制品。有关省略的路径见 OMITTED_FILES.txt。归档没有原私有仓库的 Git 历史。
-- 部分代码和文档引用省略的资产。直接构建完整应用及运行依赖相应样本的测试会失败。恢复可公开构建需要重新取得已核对的依赖、补齐可公开的替代素材，并处理发行依赖审查中的未确认条款。
+- 部分代码和文档引用省略的资产。需要运行下文准备脚本后再构建 Android ARM64 开发包；依赖被省略测试样本的测试仍可能失败。恢复可公开构建需要重新取得已核对的依赖、补齐可公开的替代素材，并处理发行依赖审查中的未确认条款。
 - 此包没有漫画、小说或视频文件，也没有附加第三方依赖的源码压缩包。项目的内容政策和上游署名保留在原有文档中。
 - 现有完整 Android APK 与本快照分开管理。它包含需要复核分发授权的组件，详见 docs/ANDROID_DEPENDENCY_AUDIT.md。
 
@@ -14,3 +14,24 @@
 Android 图标和小组件预览在源码快照中复用已有矢量图，省略的上游图片不会作为构建输入恢复。
 
 公开源码已改用项目内共享 EPUB 读取器。2.6.9 内部签名候选 APK 仍对应先前构建。
+
+## Android ARM64 开发构建
+
+需要 JDK 17、Python 3.11 或以上、Gradle 9.7.0、Android SDK 37.1、SDK 中的 CMake 3.22.1 与可用的 Android NDK。另准备 [官方 NDK r28](https://developer.android.com/ndk/downloads/revision_history) 解包目录，供固定版本 C++ 运行库校验。请设置 ANDROID_HOME 或在本地 local.properties 写入 sdk.dir。
+
+在全新检出的公开仓库运行：
+
+```sh
+python scripts/prepare_android_arm64.py --ndk /path/to/android-ndk-r28
+gradle :app:assembleDebug -PshioriArm64Only=true
+```
+
+该脚本从固定版本的上游下载或使用已校验的本地缓存，验证 Cloudstream、jlibtorrent、ncnn、官方 libc++ 和 DJL 的 SHA-256。Cloudstream 对应的上游源码提交及本地重建方法见 [依赖源码说明](docs/DEPENDENCY_SOURCE_ARCHIVES.md)。Gradle 另会解析公开 Maven 仓库的编译依赖。
+
+输出在 app/build/outputs/apk/debug/。该构建用于开发验证，仍包含当前未完成公开分发审查的 SDK 或模型。暂勿重新分发生成的 APK。公开发行所需的依赖隔离及审核见 [依赖审查](docs/ANDROID_DEPENDENCY_AUDIT.md)。
+
+### 构建验证
+
+已从独立检出的公开源码副本补齐固定版本输入，使用官方 NDK r28 的 ARM64 libc++，执行 :app:assembleDebug 并成功生成 APK。该结果使用本地缓存的 Gradle 依赖，尚未在无缓存的其他计算机复现。发行授权审查仍适用于生成的 APK。
+
+准备脚本支持 --cache 复用已下载输入，以及 --djl-native-dir 使用官方的四个 ABI 的 libdjl_tokenizer.so（目录结构见脚本）。所有对应文件均检查固定 SHA-256。

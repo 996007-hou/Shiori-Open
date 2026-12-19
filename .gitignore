@@ -103,3 +103,11 @@ pnpm-lock.yaml
 !/scripts/readme_screenshots/demo_mode.sh
 !/metadata/en-US/full_description.txt
 !/metadata/en-US/short_description.txt
+
+# Shiori change: machine-local Android build inputs are supplied by the preparation script.
+/.shiori-build-inputs/
+/app/libs/cloudstream3-library-jvm-1.0.1.jar
+/app/libs/jlibtorrent*.jar
+/app/libs/tokenizer-native-0.38.0.aar
+/app/src/main/jniLibs/**/libc++_shared.so
+/app/src/main/cpp/ncnn/**/*.a
