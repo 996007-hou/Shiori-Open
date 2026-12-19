@@ -1,10 +1,12 @@
+// Shiori change: use the shared local EPUB reader instead of an external EPUB fork.
 package org.skepsun.kototoro.local.epub
 
 import android.net.Uri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import me.ag2s.epublib.domain.Book
-import me.ag2s.epublib.epub.EpubReader as AgEpubReader
+import okio.Path.Companion.toOkioPath
+import org.skepsun.kototoro.local.shared.LocalBookReader
+import org.skepsun.kototoro.local.shared.LocalFormat
 import java.io.File
 import java.io.InputStream
 import java.util.zip.ZipFile
@@ -104,12 +106,10 @@ class EpubReaderImpl(
             }
 
             // Parse and cache
-            val content = file.inputStream().use { stream ->
-                if (isLargeFile) {
-                    progressTracker.reportProgress(30, "Parsing EPUB structure...")
-                }
-                parseEpub(stream, file.name)
+            if (isLargeFile) {
+                progressTracker.reportProgress(30, "Parsing EPUB structure...")
             }
+            val content = parseEpub(file, file.name)
 
             if (isLargeFile && content != null) {
                 progressTracker.reportProgress(90, "Extracting chapters...")
@@ -171,7 +171,13 @@ class EpubReaderImpl(
             val inputStream = getEpubInputStream(uri) ?: return@withContext null
             val fileName = uri.lastPathSegment ?: "unknown"
             inputStream.use { stream ->
-                parseEpub(stream, fileName)
+                val staged = File.createTempFile("shiori-epub-", ".epub")
+                try {
+                    staged.outputStream().use { stream.copyTo(it) }
+                    parseEpub(staged, fileName)
+                } finally {
+                    staged.delete()
+                }
             }
         } catch (e: java.io.FileNotFoundException) {
             val error = EpubError.FileSystemError.FileNotFound(uri.toString(), e)
@@ -248,12 +254,28 @@ class EpubReaderImpl(
     /**
      * 解析EPUB文件
      */
-    private fun parseEpub(inputStream: InputStream, fileName: String = "unknown"): EpubContent? {
+    private fun parseEpub(file: File, fileName: String): EpubContent? {
         return try {
-            val reader = AgEpubReader()
-            val book = reader.readEpub(inputStream)
-
-            extractContent(book)
+            val reader = LocalBookReader()
+            val path = file.toOkioPath()
+            val book = reader.read(path, LocalFormat.EPUB, "Unknown title", splitSections = false)
+            ZipFile(file).use { zip ->
+                val chapters = book.chapters.mapIndexedNotNull { index, chapter ->
+                    val href = chapter.document ?: return@mapIndexedNotNull null
+                    try {
+                        val entry = zip.getEntry(href.trimStart('/')) ?: return@mapIndexedNotNull null
+                        val html = zip.getInputStream(entry).bufferedReader(Charsets.UTF_8).use { it.readText() }
+                        val title = extractTitleFromHtml(html)
+                            ?: chapter.title.takeIf { chapter.generatedTitle == null && it.isNotBlank() }
+                            ?: "Chapter ${index + 1}"
+                        EpubChapter(index, title, epubHtmlToText(html, keepImages = true), detectImageChapter(html), href)
+                    } catch (e: Exception) {
+                        EpubErrorHandler.handleError(EpubError.ParseError.MalformedHtml(index, e), "extractContent")
+                        null
+                    }
+                }
+                EpubContent(book.title, book.authors.firstOrNull() ?: "Unknown author", chapters)
+            }
         } catch (e: IllegalArgumentException) {
             // Invalid EPUB format (Requirement 10.1)
             val error = EpubError.ParseError.InvalidFormat(e)
@@ -270,65 +292,6 @@ class EpubReaderImpl(
             EpubErrorHandler.handleError(error, "parseEpub")
             null
         }
-    }
-
-    /**
-     * 从EPUB Book中提取内容
-     */
-    private fun extractContent(book: Book): EpubContent {
-        val title = book.title ?: "Unknown title"
-        val author = book.metadata.authors.firstOrNull()?.toString() ?: "Unknown author"
-
-        // 提取所有章节内容
-        val chapters = mutableListOf<EpubChapter>()
-        val spine = book.spine
-
-        // Extract all spine references as individual chapters (Requirement 2.1)
-        for ((index, spineRef) in spine.spineReferences.withIndex()) {
-            try {
-                val resource = spineRef.resource
-                val htmlContent = String(resource.data, Charsets.UTF_8)
-
-                // 尝试从HTML内容中提取更准确的标题
-                val extractedTitle = extractTitleFromHtml(htmlContent)
-
-                // Preserve chapter titles from EPUB metadata (Requirement 2.2)
-                // Generate default titles using chapter index numbers if missing (Requirement 2.3)
-                val chapterTitle = when {
-                    !extractedTitle.isNullOrBlank() -> extractedTitle
-                    !resource.title.isNullOrBlank() -> resource.title
-                    else -> "Chapter ${index + 1}"
-                }
-
-                // 检测是否是图片章节（封面、插图等）
-                val isImageChapter = detectImageChapter(htmlContent)
-
-                // Convert HTML content to readable text format (Requirement 2.4)
-                // 对于图片章节，保留图片标签
-                val textContent = epubHtmlToText(htmlContent, keepImages = true)
-
-                chapters.add(
-                    EpubChapter(
-                        index = index,
-                        title = chapterTitle,
-                        content = textContent,
-                        isImageChapter = isImageChapter,
-                        href = resource.href,  // Store the chapter's path in EPUB
-                    )
-                )
-            } catch (e: Exception) {
-                // Log error and notify user with clear error message (Requirement 2.5)
-                val error = EpubError.ParseError.MalformedHtml(index, e)
-                EpubErrorHandler.handleError(error, "extractContent")
-                // Continue with other chapters instead of failing completely
-            }
-        }
-
-        return EpubContent(
-            title = title,
-            author = author,
-            chapters = chapters,
-        )
     }
 
     /**

@@ -2898,7 +2898,7 @@
     <string name="welcome_install_kinds_empty">Chưa có kho nào được định cấu hình. Quay lại và thêm kho trước.</string>
     <string name="welcome_install_nsfw_title">Bao gồm nội dung NSFW</string>
     <string name="welcome_install_nsfw_summary">Tắt theo mặc định — các gói dành riêng cho người lớn sẽ bị lọc khỏi danh sách cài đặt.</string>
-    <string name="welcome_intro_app_title">Kototoro · Trình đọc mã nguồn mở</string>
+    <string name="welcome_intro_app_title">Shiori · Trình đọc mã nguồn mở</string>
     <string name="welcome_intro_body">Shiori là trình đọc và phát đa phương tiện mã nguồn mở. Ứng dụng hỗ trợ hệ sinh thái tiện ích mở rộng cộng đồng rộng lớn nhưng không đi kèm sẵn bất kỳ nguồn nội dung nào.</string>
     <string name="welcome_intro_concepts_title">Ba khái niệm, trong 30 giây</string>
     <string name="welcome_intro_repo_label">Kho lưu trữ</string>

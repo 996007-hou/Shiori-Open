@@ -2892,7 +2892,7 @@
     <string name="welcome_install_kinds_empty">Tietovarastoja ei ole vielä määritetty. Palaa takaisin ja lisää tietovarastot ensin.</string>
     <string name="welcome_install_nsfw_title">Sisällytä NSFW-sisältö</string>
     <string name="welcome_install_nsfw_summary">Pois päältä oletuksena — aikuisille suunnatut paketit suodatetaan pois asennusluettelosta.</string>
-    <string name="welcome_intro_app_title">Kototoro · Avoimen lähdekoodin lukija</string>
+    <string name="welcome_intro_app_title">Shiori · Avoimen lähdekoodin lukija</string>
     <string name="welcome_intro_body">Shiori on avoimen lähdekoodin multimedialukija / -soitin. Se tukee laajaa yhteisölaajennusten ekosysteemiä, mutta se ei sisällä omia sisällönlähteitä.</string>
     <string name="welcome_intro_concepts_title">Kolme käsitettä 30 sekunnissa</string>
     <string name="welcome_intro_repo_label">Tietovarasto</string>

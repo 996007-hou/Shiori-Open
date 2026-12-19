@@ -2908,7 +2908,7 @@
     <string name="welcome_install_kinds_empty">구성된 저장소가 없습니다. 돌아가서 저장소를 먼저 추가하세요.</string>
     <string name="welcome_install_nsfw_title">NSFW 콘텐츠 포함</string>
     <string name="welcome_install_nsfw_summary">기본적으로 꺼져 있음 — 성인 전용 패키지는 설치 목록에서 제외됩니다.</string>
-    <string name="welcome_intro_app_title">Kototoro · 오픈소스 리더</string>
+    <string name="welcome_intro_app_title">Shiori · 오픈소스 리더</string>
     <string name="welcome_intro_body">Shiori는 오픈소스 멀티미디어 리더 / 플레이어입니다. 다양한 커뮤니티 확장 생태계를 지원하지만, 자체 콘텐츠 소스는 포함하지 않습니다.</string>
     <string name="welcome_intro_concepts_title">30초 만에 알아보는 3가지 개념</string>
     <string name="welcome_intro_repo_label">저장소</string>

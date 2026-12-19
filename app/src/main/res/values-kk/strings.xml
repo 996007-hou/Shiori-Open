@@ -2894,7 +2894,7 @@
     <string name="welcome_install_kinds_empty">Әзірге ешқандай репозиторий бапталмаған. Кері қайтып, алдымен репозиторийлерді қосыңыз.</string>
     <string name="welcome_install_nsfw_title">NSFW мазмұнын қосу</string>
     <string name="welcome_install_nsfw_summary">Әдепкі бойынша өшірулі — ересектерге арналған пакеттер орнату тізімінен сүзіліп тасталады.</string>
-    <string name="welcome_intro_app_title">Kototoro · Ашық бастапқы кодты оқу құралы</string>
+    <string name="welcome_intro_app_title">Shiori · Ашық бастапқы кодты оқу құралы</string>
     <string name="welcome_intro_body">Shiori — бұл ашық бастапқы коды бар мультимедиялық оқу құралы / плеер. Ол қауымдастық кеңейтімдерінің кең экожүйесін қолдайды, бірақ өз бетінше ешқандай мазмұн көздерін қамтымайды.</string>
     <string name="welcome_intro_concepts_title">Үш тұжырымдама, 30 секундта</string>
     <string name="welcome_intro_repo_label">Репозиторий</string>

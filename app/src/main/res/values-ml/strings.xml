@@ -2875,7 +2875,7 @@
     <string name="welcome_install_kinds_empty">റിപ്പോസിറ്ററികൾ ഒന്നും ക്രമീകരിച്ചിട്ടില്ല. തിരികെ പോയി ആദ്യം റിപ്പോസിറ്ററികൾ ചേർക്കുക.</string>
     <string name="welcome_install_nsfw_title">NSFW ഉള്ളടക്കം ഉൾപ്പെടുത്തുക</string>
     <string name="welcome_install_nsfw_summary">സ്ഥിരമായി ഓഫാണ് — മുതിർന്നവർക്കുള്ള പാക്കേജുകൾ ഇൻസ്റ്റാളേഷൻ പട്ടികയിൽ നിന്ന് ഒഴിവാക്കിയിരിക്കുന്നു.</string>
-    <string name="welcome_intro_app_title">Kototoro · ഓപ്പൺ സോഴ്സ് റീഡർ</string>
+    <string name="welcome_intro_app_title">Shiori · ഓപ്പൺ സോഴ്സ് റീഡർ</string>
     <string name="welcome_intro_body">Shiori ഒരു ഓപ്പൺ സോഴ്സ് മൾട്ടിമീഡിയ റീഡർ / പ്ലെയറാണ്. ഇത് കമ്മ്യൂണിറ്റി എക്സ്റ്റൻഷനുകളുടെ വിശാലമായ ആവാസവ്യവസ്ഥയെ പിന്തുണയ്ക്കുന്നു, എന്നാൽ ഇത് സ്വന്തമായി ഉള്ളടക്ക ഉറവിടങ്ങളൊന്നും ബണ്ടിൽ ചെയ്യുന്നില്ല.</string>
     <string name="welcome_intro_concepts_title">മൂന്ന് ആശയങ്ങൾ, 30 സെക്കൻഡിൽ</string>
     <string name="welcome_intro_repo_label">റിപ്പോസിറ്ററി</string>

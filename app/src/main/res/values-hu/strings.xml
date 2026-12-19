@@ -2897,7 +2897,7 @@
     <string name="welcome_install_kinds_empty">Még nincsenek tárolók konfigurálva. Menjen vissza, és először adjon hozzá tárolókat.</string>
     <string name="welcome_install_nsfw_title">NSFW tartalom beleértése</string>
     <string name="welcome_install_nsfw_summary">Alapértelmezés szerint ki – a csak felnőtteknek szóló csomagok ki vannak szűrve a telepítési listából.</string>
-    <string name="welcome_intro_app_title">Kototoro · Nyílt forráskódú olvasó</string>
+    <string name="welcome_intro_app_title">Shiori · Nyílt forráskódú olvasó</string>
     <string name="welcome_intro_body">A Shiori egy nyílt forráskódú multimédiás olvasó / lejátszó. Támogatja a közösségi bővítmények széles ökoszisztémáját, de saját tartalomforrásokat nem tartalmaz.</string>
     <string name="welcome_intro_concepts_title">Három alapelv, 30 másodpercben</string>
     <string name="welcome_intro_repo_label">Tároló</string>

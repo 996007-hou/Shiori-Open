@@ -2885,7 +2885,7 @@
     <string name="welcome_install_kinds_empty">තවමත් ගබඩා වින්‍යාස කර නැත. ආපසු ගොස් ප්‍රථමයෙන් ගබඩා එකතු කරන්න.</string>
     <string name="welcome_install_nsfw_title">NSFW අන්තර්ගතය ඇතුළත් කරන්න</string>
     <string name="welcome_install_nsfw_summary">පෙරනිමියෙන් අක්‍රියයි — වැඩිහිටියන්ට පමණක් වන පැකේජ ස්ථාපන ලැයිස්තුවෙන් පෙරጣ ඇත.</string>
-    <string name="welcome_intro_app_title">Kototoro · විවෘත මූලාශ්‍ර කියවනය</string>
+    <string name="welcome_intro_app_title">Shiori · විවෘත මූලාශ්‍ර කියවනය</string>
     <string name="welcome_intro_body">Shiori යනු විවෘත මූලාශ්‍ර බහුමාධ්‍ය කියවනයක් / වාදකයකි. එය ප්‍රජා විස්තාරණවල පුළුල් පරිසර පද්ධතියකට සහාය දක්වයි, නමුත් එය තමන්ගේම කිසිදු අන්තර්ගත මූලාශ්‍රයක් එකතු නොකරයි.</string>
     <string name="welcome_intro_concepts_title">अवधारणाዎች තුනක්, තත්පර 30කින්</string>
     <string name="welcome_intro_repo_label">ගබඩාව</string>

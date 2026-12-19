@@ -2839,7 +2839,7 @@
     <string name="welcome_install_kinds_empty">Krātuves vēl nav konfigurētas. Atgriezieties un vispirms pievienojiet krātuves.</string>
     <string name="welcome_install_nsfw_title">Iekļaut NSFW saturu</string>
     <string name="welcome_install_nsfw_summary">Pēc noklusējuma izslēgts — pieaugušajiem paredzētās pakotnes tiek filtrētas no instalēšanas saraksta.</string>
-    <string name="welcome_intro_app_title">Kototoro · Atvērtā pirmkoda lasītājs</string>
+    <string name="welcome_intro_app_title">Shiori · Atvērtā pirmkoda lasītājs</string>
     <string name="welcome_intro_body">Shiori ir atvērtā pirmkoda multivides lasītājs / atskaņotājs. Tas atbalsta plašu kopienas paplašinājumu ekosistēmu, taču neietver savus satura avotus.</string>
     <string name="welcome_intro_concepts_title">Trīs koncepcijas 30 sekundēs</string>
     <string name="welcome_intro_repo_label">Krātuve</string>

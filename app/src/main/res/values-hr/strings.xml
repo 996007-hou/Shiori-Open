@@ -2895,7 +2895,7 @@
     <string name="welcome_install_kinds_empty">Još nisu konfigurirana spremišta. Vratite se natrag i najprije dodajte spremišta.</string>
     <string name="welcome_install_nsfw_title">Uključi NSFW sadržaj</string>
     <string name="welcome_install_nsfw_summary">Isključeno prema zadanim postavkama — paketi samo za odrasle filtrirani su s popisa za instalaciju.</string>
-    <string name="welcome_intro_app_title">Kototoro · Čitač otvorenog koda</string>
+    <string name="welcome_intro_app_title">Shiori · Čitač otvorenog koda</string>
     <string name="welcome_intro_body">Shiori je multimedijalni čitač / reproduktor otvorenog koda. Podržava širok ekosustav ekstenzija zajednice, ali sam po sebi ne sadrži nikakve izvore sadržaja.</string>
     <string name="welcome_intro_concepts_title">Tri koncepta u 30 sekundi</string>
     <string name="welcome_intro_repo_label">Repozitorij</string>

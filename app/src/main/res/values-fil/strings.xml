@@ -2899,7 +2899,7 @@
     <string name="welcome_install_kinds_empty">Wala pang naka-configure na repository. Bumalik at magdagdag muna ng mga repository.</string>
     <string name="welcome_install_nsfw_title">Isama ang NSFW na nilalaman</string>
     <string name="welcome_install_nsfw_summary">Naka-off bilang default — naka-filter ang mga pampaswerteng pang-matanda mula sa listahan ng pag-install.</string>
-    <string name="welcome_intro_app_title">Kototoro · Open-source na reader</string>
+    <string name="welcome_intro_app_title">Shiori · Open-source na reader</string>
     <string name="welcome_intro_body">Ang Shiori ay isang open-source na multimedia reader / player. Sinusuportahan nito ang malawak na ekosistema ng mga extension ng komunidad, ngunit wala itong sariling mga pinagmulan ng nilalaman.</string>
     <string name="welcome_intro_concepts_title">Tatlong konsepto, sa loob ng 30 segundo</string>
     <string name="welcome_intro_repo_label">Repository</string>

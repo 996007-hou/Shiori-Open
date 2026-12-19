@@ -3839,7 +3839,7 @@
     <string name="welcome_install_kinds_empty">尚未配置任何仓库。请先返回添加仓库。</string>
     <string name="welcome_install_nsfw_title">包含 NSFW 内容</string>
     <string name="welcome_install_nsfw_summary">默认关闭 — 成人专属软件包将被过滤出安装列表。</string>
-    <string name="welcome_intro_app_title">Kototoro · 开源阅读器</string>
+    <string name="welcome_intro_app_title">Shiori · 开源阅读器</string>
     <string name="welcome_intro_body">Shiori 是独立维护的开源阅读与播放工具，不提供媒体内容，也不会自动配置第三方内容仓库。</string>
     <string name="welcome_intro_concepts_title">三个概念，30 秒了解</string>
     <string name="welcome_intro_repo_label">仓库</string>

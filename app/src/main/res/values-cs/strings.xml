@@ -2894,7 +2894,7 @@
     <string name="welcome_install_kinds_empty">Zatím nejsou nakonfigurovány žádné repozitáře. Vraťte se a nejprve je přidejte.</string>
     <string name="welcome_install_nsfw_title">Zahrnout NSFW obsah</string>
     <string name="welcome_install_nsfw_summary">Ve výchozím stavu vypnuto – balíčky pro dospělé jsou filtrovány ze seznamu instalací.</string>
-    <string name="welcome_intro_app_title">Kototoro · Multimediální čtečka</string>
+    <string name="welcome_intro_app_title">Shiori · Multimediální čtečka</string>
     <string name="welcome_intro_body">Shiori je open-source multimediální čtečka / přehrávač. Podporuje široký ekosystém komunitních rozšíření, ale neobsahuje žádné vlastní zdroje obsahu.</string>
     <string name="welcome_intro_concepts_title">Tři koncepty za 30 sekund</string>
     <string name="welcome_intro_repo_label">Repozitář</string>

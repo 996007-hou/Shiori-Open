@@ -2900,7 +2900,7 @@
     <string name="welcome_install_kinds_empty">Репозитории еще не настроены. Вернитесь назад и добавьте их.</string>
     <string name="welcome_install_nsfw_title">Включая контент 18+</string>
     <string name="welcome_install_nsfw_summary">Отключено по умолчанию — пакеты для взрослых фильтруются при установке.</string>
-    <string name="welcome_intro_app_title">Kototoro · Открытый ридер</string>
+    <string name="welcome_intro_app_title">Shiori · Открытый ридер</string>
     <string name="welcome_intro_body">Shiori — это мультимедийный ридер и плеер с открытым исходным кодом. Он поддерживает широкую экосистему сторонних расширений, но не поставляется с собственными источниками контента.</string>
     <string name="welcome_intro_concepts_title">Три понятия за 30 секунд</string>
     <string name="welcome_intro_repo_label">Репозиторий</string>

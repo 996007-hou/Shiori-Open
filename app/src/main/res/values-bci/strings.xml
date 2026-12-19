@@ -2890,7 +2890,7 @@
     <string name="welcome_install_kinds_empty">No repositories configured yet. Go back and add repositories first.</string>
     <string name="welcome_install_nsfw_title">Include NSFW content</string>
     <string name="welcome_install_nsfw_summary">Off by default — adult-only packages are filtered out of the installation list.</string>
-    <string name="welcome_intro_app_title">Kototoro · Open-source reader</string>
+    <string name="welcome_intro_app_title">Shiori · Open-source reader</string>
     <string name="welcome_intro_body">Shiori is an open-source multimedia reader / player. It supports a wide ecosystem of community extensions, but it does not bundle any content sources of its own.</string>
     <string name="welcome_intro_concepts_title">Three concepts, in 30 seconds</string>
     <string name="welcome_intro_repo_label">Repository</string>

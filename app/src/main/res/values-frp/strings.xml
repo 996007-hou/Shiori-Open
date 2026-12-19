@@ -2890,7 +2890,7 @@
     <string name="welcome_install_kinds_empty">Pa gen repozitwa ki konfigure ankò. Retounen epi ajoute repozitwa an premye.</string>
     <string name="welcome_install_nsfw_title">Mete kontni NSFW</string>
     <string name="welcome_install_nsfw_summary">Dezaktive pa defo — pake pou granmoun sèlman yo filtre soti nan lis enstalasyon an.</string>
-    <string name="welcome_intro_app_title">Kototoro · Lektè ak sous louvri</string>
+    <string name="welcome_intro_app_title">Shiori · Lektè ak sous louvri</string>
     <string name="welcome_intro_body">Shiori se yon lektè ak jwè miltimedya ak sous louvri. Li sipòte yon gwo ekosistèm ekstansyon kominotè, men li pa vini ak okenn sous kontni pa l.</string>
     <string name="welcome_intro_concepts_title">Twa konsèp, nan 30 segonn</string>
     <string name="welcome_intro_repo_label">Repozitwa</string>

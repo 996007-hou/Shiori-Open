@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shiori change: reuse source drawables for graphics omitted from the public snapshot. -->
+    <item type="drawable" name="ic_appwidget_recent">@drawable/ic_book_page</item>
+    <item type="drawable" name="ic_appwidget_shelf">@drawable/ic_bookmark</item>
+    <item type="drawable" name="ic_bot">@drawable/ic_bot_large</item>
+    <item type="drawable" name="ic_bug">@drawable/ic_notification</item>
+    <item type="drawable" name="ic_mangabaka">@drawable/ic_manga_source</item>
+    <item type="drawable" name="ic_shikimori_raw">@drawable/ic_bookmark</item>
+    <item type="drawable" name="ic_shortcut_default">@drawable/ic_launcher_foreground</item>
+    <item type="drawable" name="ic_simkl_brand">@drawable/ic_manga_source</item>
+    <item type="drawable" name="ic_stat_auto_fix">@drawable/ic_notification</item>
+    <item type="drawable" name="ic_stat_book_plus">@drawable/ic_book_page</item>
+    <item type="drawable" name="ic_stat_done">@drawable/ic_check</item>
+    <item type="drawable" name="ic_stat_paused">@drawable/ic_pause</item>
+    <item type="drawable" name="ic_stat_suggestion">@drawable/ic_suggestion</item>
+</resources>

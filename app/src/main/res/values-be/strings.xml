@@ -2899,7 +2899,7 @@
     <string name="welcome_install_kinds_empty">Рэпазіторыі яшчэ не наладжаныя. Вярніцеся назад і спачатку дадайце рэпазіторыі.</string>
     <string name="welcome_install_nsfw_title">Уключыць кантэнт NSFW</string>
     <string name="welcome_install_nsfw_summary">Адключана па змаўчанні — пакеты толькі для дарослых фільтруюцца са спісу ўсталёўкі.</string>
-    <string name="welcome_intro_app_title">Kototoro · Чыталка з адкрытым зыходным кодам</string>
+    <string name="welcome_intro_app_title">Shiori · Чыталка з адкрытым зыходным кодам</string>
     <string name="welcome_intro_body">Shiori — гэта мультымедыйная чыталка / плэер з адкрытым зыходным кодам. Яна падтрымлівае шырокую экасістэму супольных пашырэнняў, але не ўключае ніякіх уласных крыніц кантэнту.</string>
     <string name="welcome_intro_concepts_title">Тры паняцці за 30 секунд</string>
     <string name="welcome_intro_repo_label">Рэпазіторый</string>

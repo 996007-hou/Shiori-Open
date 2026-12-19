@@ -3790,7 +3790,7 @@
     <string name="welcome_install_section_summary">Paketler dillere göre eşlenir, seçtiğiniz biçimlerle etkinleştirilir.</string>
     <string name="welcome_install_state_cancelled">İptal</string>
     <string name="welcome_install_done_message">Başarılı %1$d · Başarısız %2$d · İptal %3$d.\n\nSeçilen biçim ve dillerdeki kaynaklar etkinleştirildi. Legado / TVBox / LNReader kaynakları içe aktarıldı; diğer JSON depoları için uzantı yöneticisini kullanın.</string>
-    <string name="welcome_intro_app_title">Kototoro · Açık kaynak okuy.</string>
+    <string name="welcome_intro_app_title">Shiori · Açık kaynak okuy.</string>
     <string name="welcome_done_title">Az kaldı</string>
     <string name="welcome_done_title_finished">Kurulum bitti</string>
     <string name="welcome_action_retry_failed">Yeniden dene</string>

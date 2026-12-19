@@ -3254,7 +3254,7 @@
     <string name="welcome_install_kinds_empty">Aucun dépôt configuré pour l\'instant. Revenez en arrière et ajoutez d\'abord des dépôts.</string>
     <string name="welcome_install_nsfw_title">Inclure le contenu NSFW</string>
     <string name="welcome_install_nsfw_summary">Désactivé par défaut — les paquets réservés aux adultes sont filtrés de la liste d\'installation.</string>
-    <string name="welcome_intro_app_title">Kototoro · Lecteur open source</string>
+    <string name="welcome_intro_app_title">Shiori · Lecteur open source</string>
     <string name="welcome_intro_body">Shiori est un lecteur / lecteur multimédia open source. Il prend en charge un vaste écosystème d\'extensions communautaires, mais n\'inclut aucune source de contenu par défaut.</string>
     <string name="welcome_intro_concepts_title">Trois concepts en 30 secondes</string>
     <string name="welcome_intro_repo_label">Dépôt</string>

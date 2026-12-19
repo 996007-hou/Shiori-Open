@@ -2890,7 +2890,7 @@
     <string name="welcome_install_kinds_empty">ਕੋਈ ਰਿਪੋਜ਼ਟਰੀਆਂ ਕੌਂਫਿਗਰ ਨਹੀਂ ਕੀਤੀਆਂ ਗਈਆਂ। ਵਾਪਸ ਜਾਓ ਅਤੇ ਪਹਿਲਾਂ ਰਿਪੋਜ਼ਟਰੀਆਂ ਸ਼ਾਮਲ ਕਰੋ।</string>
     <string name="welcome_install_nsfw_title">NSFW ਸਮੱਗਰੀ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="welcome_install_nsfw_summary">ਮੂਲ ਰੂਪ ਵਿੱਚ ਬੰਦ — ਬਾਲਗ-ਸਿਰਫ਼ ਪੈਕੇਜ ਇੰਸਟਾਲੇਸ਼ਨ ਸੂਚੀ ਵਿੱਚੋਂ ਫਿਲਟਰ ਕੀਤੇ ਜਾਂਦੇ ਹਨ।</string>
-    <string name="welcome_intro_app_title">Kototoro · ਓਪਨ-ਸੋਰਸ ਰੀਡਰ</string>
+    <string name="welcome_intro_app_title">Shiori · ਓਪਨ-ਸੋਰਸ ਰੀਡਰ</string>
     <string name="welcome_intro_body">Shiori ਇੱਕ ਓਪਨ-ਸੋਰਸ ਮਲਟੀਮੀਡੀਆ ਰੀਡਰ / ਪਲੇਅਰ ਹੈ। ਇਹ ਕਮਿਊਨਿਟੀ ਐਕਸਟੈਂਸ਼ਨਾਂ ਦੇ ਇੱਕ ਵਿਆਪਕ ਈਕੋਸਿਸਟਮ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ, ਪਰ ਇਹ ਆਪਣੇ ਖੁਦ ਦੇ ਕਿਸੇ ਵੀ ਸਮੱਗਰੀ ਸਰੋਤ ਨੂੰ ਬੰਡਲ ਨਹੀਂ ਕਰਦਾ ਹੈ।</string>
     <string name="welcome_intro_concepts_title">ਤਿੰਨ ਧਾਰਨਾਵਾਂ, 30 ਸਕਿੰਟਾਂ ਵਿੱਚ</string>
     <string name="welcome_intro_repo_label">ਰਿਪੋਜ਼ਟਰੀ</string>

@@ -619,7 +619,6 @@ dependencies {
 	implementation libs.ucrop
 
 	// EPUB support for Novelia Wenku
-	implementation libs.epublib
 
 	// Media3 for video playback
 	implementation libs.androidx.media3.exoplayer

@@ -2904,7 +2904,7 @@
     <string name="welcome_install_kinds_empty">尚未設定任何儲存庫。請返回並先新增儲存庫。</string>
     <string name="welcome_install_nsfw_title">包含 NSFW 內容</string>
     <string name="welcome_install_nsfw_summary">預設關閉 — 安裝清單中將會過濾掉成人專用套件。</string>
-    <string name="welcome_intro_app_title">Kototoro · 開源閱讀器</string>
+    <string name="welcome_intro_app_title">Shiori · 開源閱讀器</string>
     <string name="welcome_intro_body">Shiori 是一個開源的多媒體閱讀／播放器。它支援豐富的社群擴充功能生態系統，但本身不包含任何內容來源。</string>
     <string name="welcome_intro_concepts_title">30 秒了解三個概念</string>
     <string name="welcome_intro_repo_label">儲存庫</string>

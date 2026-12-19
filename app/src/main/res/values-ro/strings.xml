@@ -2890,7 +2890,7 @@
     <string name="welcome_install_kinds_empty">Niciun repositoriu configurat încă. Mergeți înapoi și adăugați mai întâi repositorii.</string>
     <string name="welcome_install_nsfw_title">Includeți conținut NSFW</string>
     <string name="welcome_install_nsfw_summary">Dezactivat implicit — pachetele pentru adulți sunt eliminate din lista de instalare.</string>
-    <string name="welcome_intro_app_title">Kototoro · Cititor open-source</string>
+    <string name="welcome_intro_app_title">Shiori · Cititor open-source</string>
     <string name="welcome_intro_body">Shiori este un cititor / player multimedia open-source. Acceptă un ecosistem larg de extensii comunitare, dar nu include nicio sursă de conținut proprie.</string>
     <string name="welcome_intro_concepts_title">Trei concepte, în 30 de secunde</string>
     <string name="welcome_intro_repo_label">Repositoriu</string>

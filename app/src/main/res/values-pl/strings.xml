@@ -2900,7 +2900,7 @@
     <string name="welcome_install_kinds_empty">Brak skonfigurowanych repozytoriów. Wróć i najpierw dodaj repozytoria.</string>
     <string name="welcome_install_nsfw_title">Uwzględnij treści NSFW</string>
     <string name="welcome_install_nsfw_summary">Domyślnie wyłączone — pakiety tylko dla dorosłych są filtrowane z listy instalacji.</string>
-    <string name="welcome_intro_app_title">Kototoro · Czytnik open-source</string>
+    <string name="welcome_intro_app_title">Shiori · Czytnik open-source</string>
     <string name="welcome_intro_body">Shiori to multimedialny czytnik/odtwarzacz o otwartym kodzie źródłowym. Obsługuje szeroki ekosystem rozszerzeń społecznościowych, ale nie zawiera żadnych własnych źródeł treści.</string>
     <string name="welcome_intro_concepts_title">Trzy pojęcia w 30 sekund</string>
     <string name="welcome_intro_repo_label">Repozytorium</string>

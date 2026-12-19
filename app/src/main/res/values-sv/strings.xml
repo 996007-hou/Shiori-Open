@@ -2892,7 +2892,7 @@
     <string name="welcome_install_kinds_empty">Inga repositorier konfigurerade än. Gå tillbaka och lägg till repositorier först.</string>
     <string name="welcome_install_nsfw_title">Inkludera NSFW-innehåll</string>
     <string name="welcome_install_nsfw_summary">Av som standard – enbart vuxeninnehåll filtreras bort från installationslistan.</string>
-    <string name="welcome_intro_app_title">Kototoro · Öppen källkods-läsare</string>
+    <string name="welcome_intro_app_title">Shiori · Öppen källkods-läsare</string>
     <string name="welcome_intro_body">Shiori är en multimedialäsare/-spelare med öppen källkod. Den stöder ett brett ekosystem av communitytillägg, men har inga egna innehållskällor förinstallerade.</string>
     <string name="welcome_intro_concepts_title">Tre begrepp på 30 sekunder</string>
     <string name="welcome_intro_repo_label">Repositorium</string>

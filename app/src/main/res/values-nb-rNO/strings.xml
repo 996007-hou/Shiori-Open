@@ -2892,7 +2892,7 @@
     <string name="welcome_install_kinds_empty">Ingen lagre konfigurert ennå. Gå tilbake og legg til lagre først.</string>
     <string name="welcome_install_nsfw_title">Inkluder NSFW-innhold</string>
     <string name="welcome_install_nsfw_summary">Av som standard – voksenpakker filtreres bort fra installasjonslisten.</string>
-    <string name="welcome_intro_app_title">Kototoro · Åpen kildekode-leser</string>
+    <string name="welcome_intro_app_title">Shiori · Åpen kildekode-leser</string>
     <string name="welcome_intro_body">Shiori er en åpen kildekode-multimedialeser/-spiller. Den støtter et bredt økosystem av fellesskapsutvidelser, men leveres ikke med egne innholdskilder.</string>
     <string name="welcome_intro_concepts_title">Tre konsepter på 30 sekunder</string>
     <string name="welcome_intro_repo_label">Lagring</string>

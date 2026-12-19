@@ -2845,7 +2845,7 @@
     <string name="welcome_install_kinds_empty">No repositories configured yet. Go back and add repositories first.</string>
     <string name="welcome_install_nsfw_title">Include NSFW content</string>
     <string name="welcome_install_nsfw_summary">Off by default — adult-only packages are filtered out of the installation list.</string>
-    <string name="welcome_intro_app_title">Kototoro · Open-source redere</string>
+    <string name="welcome_intro_app_title">Shiori · Open-source redere</string>
     <string name="welcome_intro_body">Shiori is an open-source multimedia redere / player. It supporteth a wide ecosystem of communyte extensions, but it berith no content sources of its owne.</string>
     <string name="welcome_intro_concepts_title">Thre concepts, in 30 seconds</string>
     <string name="welcome_intro_repo_label">Repository</string>

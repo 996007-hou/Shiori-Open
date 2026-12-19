@@ -2890,7 +2890,7 @@
     <string name="welcome_install_kinds_empty">עדיין לא הוגדר מאגר. חזור הוסף מאגרים תחילה.</string>
     <string name="welcome_install_nsfw_title">כלול תוכן למבוגרים (NSFW)</string>
     <string name="welcome_install_nsfw_summary">כבוי כברירת מחדל — חבילות למבוגרים בלבד מסוננות מרשימת ההתקנה.</string>
-    <string name="welcome_intro_app_title">Kototoro · קורא בקוד פתוח</string>
+    <string name="welcome_intro_app_title">Shiori · קורא בקוד פתוח</string>
     <string name="welcome_intro_body">Shiori הוא קורא / נגן מולטימדיה בקוד פתוח. הוא תומך במערכת אקולוגית רחבה של הרחבות קהילתיות, אך אינו כולל מקורות תוכן משל עצמו.</string>
     <string name="welcome_intro_concepts_title">שלושה מושגים, ב-30 שניות</string>
     <string name="welcome_intro_repo_label">מאגר</string>

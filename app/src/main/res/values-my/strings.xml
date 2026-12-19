@@ -2885,7 +2885,7 @@
     <string name="welcome_install_kinds_empty">သိမ်းဆည်းရာနေရာများကို မချိတ်ရသေးပါ။ နောက်သို့ပြန်သွားပြီး သိမ်းဆည်းရာနေရာများကို ဦးစွာထည့်ပါ။</string>
     <string name="welcome_install_nsfw_title">NSFW အကြောင်းအရာ ပါဝင်ရန်</string>
     <string name="welcome_install_nsfw_summary">မူလအားဖြင့် ပိတ်ထားသည် — အရွယ်ရောက်ပြီးသူများအတွက်သာ ပါကေ့ဂျ်များကို ထည့်သွင်းမှုစာရင်းမှ ဖယ်ထုတ်ထားသည်။</string>
-    <string name="welcome_intro_app_title">Kototoro · အင်းဝဒေါင်းလုဒ် ဖတ်ရှုသူ</string>
+    <string name="welcome_intro_app_title">Shiori · အင်းဝဒေါင်းလုဒ် ဖတ်ရှုသူ</string>
     <string name="welcome_intro_body">Shiori သည် ပွင့်လင်းမြင်သာသော မာလ်တီမီဒီယာ ဖတ်ရှုသူ/ဖွင့်စက် တစ်ခုဖြစ်သည်။ ၎င်းသည် ရပ်ရွာအသိုက်အဝန်း တိုးချဲ့မှု ဂေဟစနစ် ကြီးမားစွာကို ပံ့ပိုးပေးသော်လည်း ၎င်း၏ကိုယ်ပိုင် အကြောင်းအရာရင်းမြစ်များကို ထည့်သွင်းမပေးထားပါ။</string>
     <string name="welcome_intro_concepts_title">သဘောတရား သုံးခု၊ စက္ကန့် ၃၀ အတွင်း</string>
     <string name="welcome_intro_repo_label">သိမ်းဆည်းရာနေရာ</string>

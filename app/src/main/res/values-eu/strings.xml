@@ -2890,7 +2890,7 @@
     <string name="welcome_install_kinds_empty">Ez dago biltegirik konfiguratuta oraindik. Joan atzera eta gehitu biltegiak lehenbizi.</string>
     <string name="welcome_install_nsfw_title">Sartu NSFW edukiak</string>
     <string name="welcome_install_nsfw_summary">Desaktibatuta lehenespenez — helduentzako paketeak instalazio-zerrendatik iragazten dira.</string>
-    <string name="welcome_intro_app_title">Kototoro · Iturburu irekiko irakurlea</string>
+    <string name="welcome_intro_app_title">Shiori · Iturburu irekiko irakurlea</string>
     <string name="welcome_intro_body">Shiori iturburu irekiko multimedia irakurle / erreproduzitzailea da. Komunitatearen hedapenen ekosistema zabala onartzen du, baina ez du berezko eduki-iturririk ekartzen.</string>
     <string name="welcome_intro_concepts_title">Hiru kontzeptu, 30 segundotan</string>
     <string name="welcome_intro_repo_label">Biltegia</string>

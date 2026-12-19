@@ -2899,7 +2899,7 @@
     <string name="welcome_install_kinds_empty">Belum ada repositori yang dikonfigurasi. Kembali dan tambahkan repositori terlebih dahulu.</string>
     <string name="welcome_install_nsfw_title">Sertakan konten NSFW</string>
     <string name="welcome_install_nsfw_summary">Nonaktif secara default — paket khusus dewasa difilter keluar dari daftar instalasi.</string>
-    <string name="welcome_intro_app_title">Kototoro · Pembaca sumber terbuka</string>
+    <string name="welcome_intro_app_title">Shiori · Pembaca sumber terbuka</string>
     <string name="welcome_intro_body">Shiori adalah pembaca / pemutar multimedia sumber terbuka. Aplikasi ini mendukung ekosistem ekstensi komunitas yang luas, tetapi tidak menyertakan sumber konten bawaan.</string>
     <string name="welcome_intro_concepts_title">Tiga konsep dalam 30 detik</string>
     <string name="welcome_intro_repo_label">Repositori</string>

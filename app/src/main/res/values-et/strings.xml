@@ -2894,7 +2894,7 @@
     <string name="welcome_install_kinds_empty">Hoidlaid pole veel konfigureeritud. Minge tagasi ja lisage esmalt hoidlad.</string>
     <string name="welcome_install_nsfw_title">Kaasa NSFW sisu</string>
     <string name="welcome_install_nsfw_summary">Vaikimisi väljas — täiskasvanutele mõeldud paketid filtreeritakse paigaldusloendist välja.</string>
-    <string name="welcome_intro_app_title">Kototoro · Avatud lähtekoodiga lugeja</string>
+    <string name="welcome_intro_app_title">Shiori · Avatud lähtekoodiga lugeja</string>
     <string name="welcome_intro_body">Shiori on avatud lähtekoodiga multimeedialugeja / -mängija. See toetab laia kogukonna laiendite ökosüsteemi, kuid ei sisalda ühtegi oma sisuhoidlat.</string>
     <string name="welcome_intro_concepts_title">Kolm kontseptsiooni 30 sekundiga</string>
     <string name="welcome_intro_repo_label">Hoidla</string>

@@ -2845,7 +2845,7 @@
     <string name="welcome_install_kinds_empty">未設藏處。請回前納藏處。</string>
     <string name="welcome_install_nsfw_title">含 NSFW 容</string>
     <string name="welcome_install_nsfw_summary">預設關 — 成人專用套件已自裝列濾去。</string>
-    <string name="welcome_intro_app_title">Kototoro · 開源讀器</string>
+    <string name="welcome_intro_app_title">Shiori · 開源讀器</string>
     <string name="welcome_intro_body">Shiori 乃開源多媒體讀器／播放器。其支衆社群擴充，然未自帶任何內容源。</string>
     <string name="welcome_intro_concepts_title">三念，三十秒解</string>
     <string name="welcome_intro_repo_label">藏處</string>

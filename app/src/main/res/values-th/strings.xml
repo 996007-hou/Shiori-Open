@@ -2893,7 +2893,7 @@
     <string name="welcome_install_kinds_empty">ยังไม่ได้กำหนดค่าคลังข้อมูล โปรดกลับไปเพิ่มคลังข้อมูลก่อน</string>
     <string name="welcome_install_nsfw_title">รวมเนื้อหา NSFW</string>
     <string name="welcome_install_nsfw_summary">ปิดโดยค่าเริ่มต้น — แพ็กเกจสำหรับผู้ใหญ่จะถูกกรองออกจากรายการติดตั้ง</string>
-    <string name="welcome_intro_app_title">Kototoro · โปรแกรมอ่านโอเพนซอร์ส</string>
+    <string name="welcome_intro_app_title">Shiori · โปรแกรมอ่านโอเพนซอร์ส</string>
     <string name="welcome_intro_body">Shiori เป็นโปรแกรมอ่าน/เล่นมัลติมีเดียโอเพนซอร์ส รองรับระบบนิเวศส่วนขยายชุมชนที่หลากหลาย แต่ไม่ได้รวมแหล่งข้อมูลเนื้อหาใดๆ มาในตัว</string>
     <string name="welcome_intro_concepts_title">สามแนวคิดใน 30 วินาที</string>
     <string name="welcome_intro_repo_label">คลังข้อมูล</string>

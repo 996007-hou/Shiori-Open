@@ -2891,7 +2891,7 @@
     <string name="welcome_install_kinds_empty">अहिलेसम्म कुनै रिपोजिटरीहरू कन्फिगर गरिएको छैन। पछाडि जानुहोस् र पहिले रिपोजिटरीहरू थप्नुहोस्।</string>
     <string name="welcome_install_nsfw_title">NSFW सामग्री समावेश गर्नुहोस्</string>
     <string name="welcome_install_nsfw_summary">पूर्वनिर्धारित रूपमा बन्द छ — वयस्क-मात्र प्याकेजहरू इन्स्टल सूचीबाट फिल्टर गरिएका छन्।</string>
-    <string name="welcome_intro_app_title">Kototoro · खुला-स्रोत रिडर</string>
+    <string name="welcome_intro_app_title">Shiori · खुला-स्रोत रिडर</string>
     <string name="welcome_intro_body">Shiori एक खुला-स्रोत मल्टिमिडिया रिडर / प्लेयर हो। यसले सामुदायिक एक्सटेन्सनहरूको फराकिलो इकोसिस्टमलाई समर्थन गर्दछ, तर यसले आफ्नै कुनै पनि सामग्री स्रोतहरू बन्डल गर्दैन।</string>
     <string name="welcome_intro_concepts_title">तीन अवधारणाहरू, ३० सेकेन्डमा</string>
     <string name="welcome_intro_repo_label">रिपोजिटरी</string>

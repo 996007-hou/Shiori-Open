@@ -2889,7 +2889,7 @@
     <string name="welcome_install_kinds_empty">Dar nesukonfigūruota jokių saugyklų. Grįžkite atgal ir pirmiausia pridėkite saugyklas.</string>
     <string name="welcome_install_nsfw_title">Įtraukti NSFW turinį</string>
     <string name="welcome_install_nsfw_summary">Pagal numatytuosius nustatymus išjungta – suaugusiems skirti paketai filtruojami iš diegimo sąrašo.</string>
-    <string name="welcome_intro_app_title">Kototoro · Atvirojo kodo skaitytuvas</string>
+    <string name="welcome_intro_app_title">Shiori · Atvirojo kodo skaitytuvas</string>
     <string name="welcome_intro_body">Shiori yra atvirojo kodo multiterapinė skaitymo / leistuvo programėlė. Ji palaiko plačią bendruomenės plėtinių ekosistemą, tačiau pati neturi jokių integruotų turinio šaltinių.</string>
     <string name="welcome_intro_concepts_title">Trys koncepcijos per 30 sekundžių</string>
     <string name="welcome_intro_repo_label">Saugykla</string>

@@ -2893,7 +2893,7 @@
     <string name="welcome_install_kinds_empty">Tiada repositori dikonfigurasikan lagi. Sila kembali dan tambah repositori dahulu.</string>
     <string name="welcome_install_nsfw_title">Sertakan kandungan NSFW</string>
     <string name="welcome_install_nsfw_summary">Dimatikan secara lalai — pakej khusus dewasa ditapis keluar daripada senarai pemasangan.</string>
-    <string name="welcome_intro_app_title">Kototoro · Pembaca sumber terbuka</string>
+    <string name="welcome_intro_app_title">Shiori · Pembaca sumber terbuka</string>
     <string name="welcome_intro_body">Shiori ialah pembaca / pemain multimedia sumber terbuka. Ia menyokong ekosistem sambungan komuniti yang luas, tetapi ia tidak menggabungkan sebarang sumber kandungan sendiri.</string>
     <string name="welcome_intro_concepts_title">Tiga konsep, dalam 30 saat</string>
     <string name="welcome_intro_repo_label">Repositori</string>

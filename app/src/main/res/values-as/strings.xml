@@ -2890,7 +2890,7 @@
     <string name="welcome_install_kinds_empty">এতিয়ালৈকে কোনো ৰিপ\'জিটৰী কনফিগাৰ কৰা হোৱা নাই। উভতি গৈ প্ৰথমে ৰিপ\'জিটৰী যোগ কৰক।</string>
     <string name="welcome_install_nsfw_title">NSFW সমল অন্তৰ্ভুক্ত কৰক</string>
     <string name="welcome_install_nsfw_summary">অবিকল্পিতভাৱে অফ — কেৱল প্ৰাপ্তবয়স্কসকলৰ বাবে পেকেজসমূহ ইনষ্টলেশ্বন তালিকাৰ পৰা ফিল্টাৰ কৰা হয়।</string>
-    <string name="welcome_intro_app_title">Kototoro · মুক্ত উৎসৰ ৰীডাৰ</string>
+    <string name="welcome_intro_app_title">Shiori · মুক্ত উৎসৰ ৰীডাৰ</string>
     <string name="welcome_intro_body">Shiori এটা মুক্ত উৎসৰ মাল্টিমিডিয়া ৰীডাৰ / প্লেয়াৰ। ই কমিউনিটি এক্সটেনশ্বনৰ বহল পৰিৱেশ তন্ত্ৰক সমৰ্থন কৰে, কিন্তু ইয়াৰ নিজৰ কোনো সমল উৎস পেকেজ হিচাপে নাথাকে।</string>
     <string name="welcome_intro_concepts_title">তিনিটা ধাৰণা, ৩০ ছেকেণ্ডত</string>
     <string name="welcome_intro_repo_label">ৰিপ\'জিটৰী</string>

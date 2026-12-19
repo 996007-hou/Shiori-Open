@@ -29,10 +29,10 @@ a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9  LICENSE
 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  LICENSE-GPL-3.0
 7f45dad148aeffe69f6550e71d2531111c1c2f0d54e4dde5fcaa387e43eae82b  NOTICE
 d31f8e40aa8f606df520201d3b259e3eaed5002e76a83af5937269c38a1619b1  OMITTED_FILES.txt
-39c79a75999f8b61dab3689fdba06fc8a0507a6ae0504fa7d296f2eed555688e  PUBLIC_SOURCE.md
+b696f99860f4acda342ecda3842d0e33de7e68cb9951cdbeda76c76c54dd987d  PUBLIC_SOURCE.md
 001435b21b0c653aa276d8a37a956abe403aa9db8b30826aec7aaa6fff27a9b0  README.md
 5b46eb48d96e8571e8c93e4ef4f6ffbe6807b6d7350664a36a064e1167a32718  app/.gitignore
-f999c50da34fd34f6dec40965701e6c75a870dc18f5255ebb4d2c1663114206a  app/build.gradle
+5434f2f53e3bf1caa298d52fe962e979580cbb0721d2db9124250be7ea3acbe7  app/build.gradle
 60df53a273677f6ad9059a045d0945e2f767a1de245fcaa92131d79ce33d2ad1  app/compose-stability.conf
 e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700  app/libs/.gitkeep
 b225bf549d1856db391bbce6132bf8985aba29e6abc90f38f77dd18a1d237e3f  app/libs/jlibtorrent-2.0.12.9.NOTICE.md
@@ -1864,9 +1864,8 @@ dce7686ad521d53f551dad819b4e2816c2fe23966b312e9eb8bd32266b603a9a  app/src/main/k
 46b757be1a8bb664de3cb7b3d0094d6c2bb9d875d4a36f2f8861c41ae9ca2b5a  app/src/main/kotlin/org/skepsun/kototoro/local/epub/EpubImageExtractor.kt
 fc6e12b3279613e8aa51d65d1f2b29086b6efa781c66d2eb42f4163b7b8c8180  app/src/main/kotlin/org/skepsun/kototoro/local/epub/EpubLoadingProgress.kt
 d21415e8a566a487a0b5ff88cc72946c4635d0002df90658f0da7082888cb058  app/src/main/kotlin/org/skepsun/kototoro/local/epub/EpubModule.kt
-1f20d5721ef46e8d06ccd188db04fb93bc285c33fe358b70809ed7474f3d9344  app/src/main/kotlin/org/skepsun/kototoro/local/epub/EpubReader.kt
+23b0becccb4dae9312157fde9ab7cb28a05ed36b4dc58a395687e2ee2b41c23d  app/src/main/kotlin/org/skepsun/kototoro/local/epub/EpubReader.kt
 fc6ca1a3bb8c688d68656b6da08b9edb08931d883a6f02a1af8523003015343e  app/src/main/kotlin/org/skepsun/kototoro/local/epub/EpubStorageManager.kt
-153ee0abc250371e9735b92607e5a349d92e5d980dce23aa2a004e8dd1502211  app/src/main/kotlin/org/skepsun/kototoro/local/epub/EpubTest.kt
 55ad2038967302ec462f7d9b2cab7b1080bee4c1c009b27500772a1b736c3f46  app/src/main/kotlin/org/skepsun/kototoro/local/epub/LazyEpubContent.kt
 2f8fa8bd4bde19f84e6379e680132a4b925fe2fc2cda3fe9f2c82e4c7738c425  app/src/main/kotlin/org/skepsun/kototoro/local/epub/LegacyEpubMigration.kt
 8ec2f75b89d23d9ada3999458bc06ea222ca9193ff266bab3447da2e216b625d  app/src/main/kotlin/org/skepsun/kototoro/local/epub/LocalEpubParser.kt
@@ -3034,7 +3033,7 @@ c643cc8e04bb666b2554108b28912ed8e369b614ccd8cf4ac444689bcce9e5c3  app/src/main/r
 09c2e0ac16d2022024a33b4dd44b21721d73d1b18113cc45e39d945ddd0c8af9  app/src/main/res/drawable/ic_source_empty.xml
 ad70a390e9bca790ebad6d6a7766eed5dc37281d2c67ced2e7719e594e509790  app/src/main/res/drawable/ic_source_ireader.xml
 479c531690e38de1c0e2934803ac1c6ebc7a24c37619777fbceaf2abecbb9b5b  app/src/main/res/drawable/ic_source_js.xml
-10a6abfcebe6b5b6f5ad576dfc9abc8a5b343f4b85d0315f2d5eea490db57625  app/src/main/res/drawable/ic_source_legado.xml
+09c2e0ac16d2022024a33b4dd44b21721d73d1b18113cc45e39d945ddd0c8af9  app/src/main/res/drawable/ic_source_legado.xml
 cc1e9b2b1f514e176be7cef537e5a5783fa3941ed4760983aba186343f01b054  app/src/main/res/drawable/ic_source_lnreader.xml
 69880e18f299701aff6debbc8b67c63129fdddb7e5cd29e9b7838f9801c252b7  app/src/main/res/drawable/ic_source_mihon.xml
 c5b2cdedc92b93dc9df754b7fb60fcb3e5712bc6bb1fac048c5a6ad7e1a39a19  app/src/main/res/drawable/ic_source_tsundoku.xml
@@ -3098,7 +3097,7 @@ a5ad22c6bd9d165f0a6a95c7ad648641988a8035ab8ada7480a4ada5daa90c26  app/src/main/r
 a5ad22c6bd9d165f0a6a95c7ad648641988a8035ab8ada7480a4ada5daa90c26  app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
 4ae198502f2e06db4cdf1137feb3ee9de06d308bfa40fec44ec4ed18c16897cd  app/src/main/res/raw/keep.xml
 ff7bd933bee07691e85ddd9219983459177ea05c5dfa7f995a5f0654a3326d8f  app/src/main/res/values-ab/plurals.xml
-a66a63ddea73c96711332e9f7856c68a64fafe259bd94f9abee209571bb2e76f  app/src/main/res/values-ab/strings.xml
+efabaf2b95bbf6d98ca262b5751cc0abf8d87aac7fec66b05b9685cd5b6d7ec5  app/src/main/res/values-ab/strings.xml
 f0255b012ab8f5f7dec94619673fc1efcfe63cc899a450b519071b4962f1fe94  app/src/main/res/values-ab/strings_book_notes.xml
 79d711cfece865f76d6905d0de0f96a60fd976225fc86a70f2ee58e29edb9b8c  app/src/main/res/values-ab/strings_discover_categories.xml
 5c81a9ad0fe0c7b857afca898dafc17a85de396cc64f3c8f1e63300e47edc649  app/src/main/res/values-ab/strings_explore_tabs.xml
@@ -3108,7 +3107,7 @@ a0800d3a3300e824ee4d3104790cf698ca5fb7d21dfff75bd72e7406c32bf659  app/src/main/r
 308e2f2871583628ae9c5fb272003e1116d2de9ba7c06d63201f7db5ffee9f8f  app/src/main/res/values-ab/strings_subtitle_settings.xml
 6d8f63a64d31ea890fb8426294b74d5c65ab8e03c8d55cab8b91647ddb91565c  app/src/main/res/values-ab/strings_sync.xml
 ef8a87dbb796fe4c42ba58f1f50ad33c0df03c14b12d02bba4095469f6900dc1  app/src/main/res/values-ar/plurals.xml
-dedb222805c8c52b60f49efe993263e5ae5ebe5c01216d3d53c2574f23095603  app/src/main/res/values-ar/strings.xml
+8af51edb3bd9845391df40a14435e1d3d1f0df7bacaed34f31bd368038e24ea6  app/src/main/res/values-ar/strings.xml
 ae60f08249670c862cfdb120a08de6738ccfefd71f8e57ad546fd1ec0a425a7e  app/src/main/res/values-ar/strings_book_notes.xml
 0c78081cf76d0b7e750d9a7d7b3a2f6bf5d87e4d27afaf8c6190a3658661450c  app/src/main/res/values-ar/strings_discover_categories.xml
 76e077bcede8d3f81c4797046c789d0923d2ef90273ebd9c4d4c5dc9549395fb  app/src/main/res/values-ar/strings_explore_tabs.xml
@@ -3118,7 +3117,7 @@ c787bc8a68449005a5b437f1430d4f2be780ad2787b24e5fb13a3eff4c58a483  app/src/main/r
 fed3fd25ee1fdcd108e7dffe6ca5d2614da5a7f2d421e728aafa6e2869ea597a  app/src/main/res/values-ar/strings_subtitle_settings.xml
 b66788b5b397d247a2e3f547bf9b8f3b1198ce38fd1336c15fef7715f7deb3e9  app/src/main/res/values-ar/strings_sync.xml
 39c4bd14b13062203d9cbdc064af6e958b7cfde7a77ae3d18030ad3a5da7cb13  app/src/main/res/values-arq/plurals.xml
-112552b7230810cb74602df00c0d8b53070e2e00bb341e5f58200383ff0825ae  app/src/main/res/values-arq/strings.xml
+2095739a4e21c142dc0ea5a1facc867fdf3b907daeb3ad8f655ff1d58fbdc700  app/src/main/res/values-arq/strings.xml
 d69c8ef3728d6b026f9ec290483e2410d77f2685865621fd382b8f9da13e270c  app/src/main/res/values-arq/strings_book_notes.xml
 c0dfaf0f7fe5d6654f67fc73226170fae34881c4014c8734470602457f9a26c8  app/src/main/res/values-arq/strings_discover_categories.xml
 76e077bcede8d3f81c4797046c789d0923d2ef90273ebd9c4d4c5dc9549395fb  app/src/main/res/values-arq/strings_explore_tabs.xml
@@ -3128,7 +3127,7 @@ b589a442ecd58f2a83bafa45033bd21114cb13b7f0229069ce5f1b4a304ef5f6  app/src/main/r
 64de6b6955b21bd1638a2072fa792598b400d5d1938625267a9d2892a3307ace  app/src/main/res/values-arq/strings_subtitle_settings.xml
 ba57bc78c6403a0589c383f9fda97eb6a4c123fe03ccd4a6d066a5c836db25ec  app/src/main/res/values-arq/strings_sync.xml
 f02109b6c214f245773c2a6e637efbefa4dd9dc29373dc13368c318912d4fafe  app/src/main/res/values-arz/plurals.xml
-6de327f9a407f33674a08521f2f9bf344015901ba94cb68925079c871ae81ec3  app/src/main/res/values-arz/strings.xml
+3ffc8bdc7d56b653a7f5a0ac964e302cb931532eb7c77cf6d55911dcbdb6aa0d  app/src/main/res/values-arz/strings.xml
 592b474bcfa1f7c67c6efb60e58eead8c0e7d73ec6c4e851b5a14b66be45b98a  app/src/main/res/values-arz/strings_book_notes.xml
 2e0fa6e74711ad0225aca10dea20b53cb629760efaba520018d11db8d640bb37  app/src/main/res/values-arz/strings_discover_categories.xml
 76e077bcede8d3f81c4797046c789d0923d2ef90273ebd9c4d4c5dc9549395fb  app/src/main/res/values-arz/strings_explore_tabs.xml
@@ -3138,7 +3137,7 @@ cf66d837ef5c1cc3b97cca2534afc193f54126cc1b3179482454c55e0a3296bf  app/src/main/r
 f0dace7cf35b92a647942d95acba2014f3911f191c68570536b471aad7331de3  app/src/main/res/values-arz/strings_subtitle_settings.xml
 7d5841150cb37f2f205d98f37e0dd8d59700ef3620a937cabcbebf536a667186  app/src/main/res/values-arz/strings_sync.xml
 f0836d2696c9f117262a50c9c18e4e89b159c6613e0f3b4771eddbd477a26ab7  app/src/main/res/values-as/plurals.xml
-cc9e31344f110d3650e91145d02b54f11d30063317ea7795e772c2c346b6e754  app/src/main/res/values-as/strings.xml
+3ebffc79021531c4a0e7e7b2fd02f04abc2c8470cb1f4f613415a5c797d15687  app/src/main/res/values-as/strings.xml
 11a03d7f1f9953b955f00ca71ba2c37194651336a74f0e09012682a6efbbacfc  app/src/main/res/values-as/strings_book_notes.xml
 cb9fc9b3f1c559b3fe5a55ab01adea5ba509c3d6fa53337e5851b197533b1213  app/src/main/res/values-as/strings_discover_categories.xml
 cda6ea355bf4d979ac1bdee1ca89e9841636a2b852a0b0d34de980a7a5977dec  app/src/main/res/values-as/strings_explore_tabs.xml
@@ -3148,7 +3147,7 @@ cda6ea355bf4d979ac1bdee1ca89e9841636a2b852a0b0d34de980a7a5977dec  app/src/main/r
 5b276b0f51c375fe32ecfe36e2736a5b4e2b7f32f05e5c9e99c1b11dd1a2a401  app/src/main/res/values-as/strings_subtitle_settings.xml
 5790a2a1480b161940b95604db033db0440da13d4965fa91d964f7fcfbf30f98  app/src/main/res/values-as/strings_sync.xml
 7bed462c629d7cff38dcbd3fad9df832ed44cce67e1a8cb06520c81f5a466953  app/src/main/res/values-b+yue+Hant/plurals.xml
-fc6c92ff3d14eb0f93ba9e01d26bccf55ece747b4babae1bcf84be37621a6b84  app/src/main/res/values-b+yue+Hant/strings.xml
+07aae1a80786fba6c9b5c40bd2ee5448d55e42adf1ff85285cc33d41291709a5  app/src/main/res/values-b+yue+Hant/strings.xml
 4baf0943e60344ba50f772aee5e393ddccbf4dcd8f0ab29c1ff0ade9b1de3c26  app/src/main/res/values-b+yue+Hant/strings_book_notes.xml
 77301de5ecf6599ac42e041b2af6386cdd0345ada6ab5a4286720341fcb4f909  app/src/main/res/values-b+yue+Hant/strings_discover_categories.xml
 e5537740d2627869e112c6843086035bbebd629bad4e19df80a5ebac5c0eada7  app/src/main/res/values-b+yue+Hant/strings_explore_tabs.xml
@@ -3158,7 +3157,7 @@ d6c5e14041f3c374469e87de0b639e69495eee6d34ff51ca2d03b261df1fb3ce  app/src/main/r
 da0d180fde54ab512c661da45fe2b336f61886cc120d78a61ffd1d6fb710d368  app/src/main/res/values-b+yue+Hant/strings_subtitle_settings.xml
 5386693eaaf66cf7aeaef0373e607200d1c01676217eb12c9a4e76e917350f3b  app/src/main/res/values-b+yue+Hant/strings_sync.xml
 f70d314baeb50474d20effd1a6d42374b8e51817b7c87053bc51ed96df608767  app/src/main/res/values-bci/plurals.xml
-19ddc970d3c9c8427227c4183630aaa5209de1f338c23809e1808cae34879660  app/src/main/res/values-bci/strings.xml
+acf96e86ee71b6dc9f98baf958ed917d3c868ca72bd33a1034d50975ab772ba1  app/src/main/res/values-bci/strings.xml
 7dd01df3b33a0129320604ad27c96ac5a584a8eb65eae23b2559e5eaf928262b  app/src/main/res/values-bci/strings_book_notes.xml
 23204fbc6fe13acc2bc4134001d1c292feb5505dee67504327a62184d8ac5c45  app/src/main/res/values-bci/strings_discover_categories.xml
 4624333b9b8e960718575214b273af787a659f0b23df7640f0f4c9d8abfd7baa  app/src/main/res/values-bci/strings_explore_tabs.xml
@@ -3168,7 +3167,7 @@ d4b288ad88657baaa10d7d15d9a4a64860662af5d2a97d06f67756f4ebca8cc1  app/src/main/r
 a0fdecafa893964724c88f853f1a8eeb4f0716f36f6fb6ab394ba38fd945b3b3  app/src/main/res/values-bci/strings_subtitle_settings.xml
 ecc14867f5cf408eced1f62ab3e122ce0ba31135dccd22bdedc69cb7cdd8c3c0  app/src/main/res/values-bci/strings_sync.xml
 95a6861a2b4a3cb600d937db5ef8c665eb2912ef41d7a16fd177465062e5cd9d  app/src/main/res/values-be/plurals.xml
-1fbc4e8f8c42eff8e0e53cf4c4600c7577aafd0a62d9bcc17e5510fb36cc0db5  app/src/main/res/values-be/strings.xml
+834718d3e848124c368a3c02a723bb154b2a2c8f31c23767e717e82f89b69fee  app/src/main/res/values-be/strings.xml
 6e801ccd9d815fd3225f5489ef559d23f9e1427ff5fb812516513f405e37a8b2  app/src/main/res/values-be/strings_book_notes.xml
 2ab7ced87c7e8bb3416a210d4b644910b68de0500956f11982cf376e9803883c  app/src/main/res/values-be/strings_discover_categories.xml
 860146da0906ac038395ccae8841c51988d24408149943ce3c03c0f775f036e0  app/src/main/res/values-be/strings_explore_tabs.xml
@@ -3178,7 +3177,7 @@ e3f5828d395b45964f7ffa8f671892f059d2632c704578bedaca30491e01eb81  app/src/main/r
 d9b0ca3646b769fa734ffb65bf9bc541fe7db5376928eed7a85124a0532b77c9  app/src/main/res/values-be/strings_subtitle_settings.xml
 b650d4f883a97861eae374806dfe4aca25d25d75248dc48d07932e9be808387e  app/src/main/res/values-be/strings_sync.xml
 964008b23f75faa1a7c4b9b641771da912d816799267e5ab96e92602ed6585c5  app/src/main/res/values-bn/plurals.xml
-48c0a6add066ca0644fbce3920713f7ec4da2bf523a96174a515ce6c5e32ce67  app/src/main/res/values-bn/strings.xml
+df92a2a7653120ce8af88a759fe9c9256a5c0fa5bc7289075a5a42d9384ffde6  app/src/main/res/values-bn/strings.xml
 27d2a1e15fe9f9921c2612877707b2980dbc740ae1b2ade471a2bd6c8fbbe684  app/src/main/res/values-bn/strings_book_notes.xml
 41a9e620f459178d85df4b27c3928145d8d4021772dbe8d81724cc6bdd9d8ae2  app/src/main/res/values-bn/strings_discover_categories.xml
 f648d794b33f74ac869edd15135ac11deda8545fb92eeee8f20f01c7e1aee825  app/src/main/res/values-bn/strings_explore_tabs.xml
@@ -3188,7 +3187,7 @@ e9bf7425eb0e1c6cf3d95f4f62a3fe78fd533e726229b211776d30d6b79f42a4  app/src/main/r
 c92a092b0a23d51d9f397771a6bd2efdc24deab005f11a246c59d911c95140c2  app/src/main/res/values-bn/strings_subtitle_settings.xml
 df82f458af42fdf5c0d1a523e200bed9dbf12d16030542fdf28d350cb2d86532  app/src/main/res/values-bn/strings_sync.xml
 36c8478af4b6ac584b90089797fa01e4f598172dd557785eb3b32baaaa7ef68e  app/src/main/res/values-ca/plurals.xml
-36c99f376ef73dd634d1b7efdd0ebf4ea94fd4c30dd3e9c106153dbaf55a1ab5  app/src/main/res/values-ca/strings.xml
+12ca6967f787f0596a6da186d360c440c96ccd9612929c07d3edb8b1b4e02102  app/src/main/res/values-ca/strings.xml
 fc095549f281221bc24292f3c982d9d3d097a241abc0a3b497bae33cf4e00a1b  app/src/main/res/values-ca/strings_book_notes.xml
 2cf04fee463b8b81315ebe40465a963070749031396854d7f0eb82a482f33d9a  app/src/main/res/values-ca/strings_discover_categories.xml
 8b20504b13c8744fe16e79596034b08e099750c56952814278bf6050fa017888  app/src/main/res/values-ca/strings_explore_tabs.xml
@@ -3198,7 +3197,7 @@ cccfabca07bc41ca772c93b5125047176edbfe1388a36f849728c42c54d04d8b  app/src/main/r
 94d866f90a43ca2f2100456f242ef210375b0039fc6d340983aa4443c2297b1f  app/src/main/res/values-ca/strings_subtitle_settings.xml
 1c661a66a25151e8fdfe6d9dc210aec3e4f1b2455dc2636fec775385d4848356  app/src/main/res/values-ca/strings_sync.xml
 650e749d4b6ac0624311dc04d92e10f7808a8f85667ab299c072263b58e3d2c0  app/src/main/res/values-ckb/plurals.xml
-ff934850a0d2f45a722c4ce878474604906acf0dd66bb371d91974f7a7a1e135  app/src/main/res/values-ckb/strings.xml
+8089b8efd324bc28cc2862ea619fa0b8aa69962855b0880fda9dec00d17b8cf8  app/src/main/res/values-ckb/strings.xml
 e8ed7e01d69cfacd21241850facb77b5bcc4fb2f087677a8a9bacf29b660d85d  app/src/main/res/values-ckb/strings_book_notes.xml
 cd4befad76fd1f4165da6cb3d97a96d19570426b30c0a75fb36125d950d459d6  app/src/main/res/values-ckb/strings_discover_categories.xml
 c60fb84bffadd052bbdd5bc53976cbada578667dd0fe05ecf1a01b895c4fedf1  app/src/main/res/values-ckb/strings_explore_tabs.xml
@@ -3208,7 +3207,7 @@ c60fb84bffadd052bbdd5bc53976cbada578667dd0fe05ecf1a01b895c4fedf1  app/src/main/r
 c36b00bf3215c4a88b56ee756d26773c104ffe4f36698e4c7e8126de818a128a  app/src/main/res/values-ckb/strings_subtitle_settings.xml
 50432af7dccb157871c2c9a0754ad4060450fcc9a24d638d8f1e5dee27b139f4  app/src/main/res/values-ckb/strings_sync.xml
 316a22f0ab682d4617198f464e05b96e4950beb09a15cc92323b44bd74c0ac8f  app/src/main/res/values-cs/plurals.xml
-1a0b06ffc36ba8ea660b1063ec91fe98fb06972b15a45f5e5adca0bcaf88adbb  app/src/main/res/values-cs/strings.xml
+c908accf0867d0d67113829dce4cd30ef504cce4e122261eab928d24b90e7bf6  app/src/main/res/values-cs/strings.xml
 d3b3c8e87743dace4f0e3fc146b932360c6e12937dcd04f3a9a91094296657b2  app/src/main/res/values-cs/strings_book_notes.xml
 6e0ceaf60deaf92d3d70b693ccc149ca50a4e47484f9bb6ddc38fb9a133e640f  app/src/main/res/values-cs/strings_discover_categories.xml
 715c63fb164f1e48567c6b299f8fadf41e82931ddc27717671dc0b10395c1785  app/src/main/res/values-cs/strings_explore_tabs.xml
@@ -3218,7 +3217,7 @@ d3b3c8e87743dace4f0e3fc146b932360c6e12937dcd04f3a9a91094296657b2  app/src/main/r
 dbbee2e890b5f80fd051d9a975ad1d1c84fa8e4f7167b22598471f1e8ed2eab2  app/src/main/res/values-cs/strings_subtitle_settings.xml
 f3bb85e5ee8a20a22b6a44f5d85eff54437bb94ccdb98504e3ed5e590367d331  app/src/main/res/values-cs/strings_sync.xml
 d92e5ecd5ad1d0a229f4ed416aba0157aedaf0eae2f28c324293629880604d35  app/src/main/res/values-de/plurals.xml
-2f32c7e0105edd573f433773bfe6f69e25d5b5ca02ca7c6bbb5bb8be07b9d958  app/src/main/res/values-de/strings.xml
+5055b51689800e957e500b079cac53bd5508ac6d70dbb7f2e97c92f061e81e31  app/src/main/res/values-de/strings.xml
 07c7ad4bcd25f9e963f67c671439a3d2141ad4a84dfa7b708be6e875c3f989bd  app/src/main/res/values-de/strings_book_notes.xml
 c433ba533aff397bb05b1e28e78800d7d41ab5c835004080b103f3bbf9a5624f  app/src/main/res/values-de/strings_discover_categories.xml
 d758826787eb0ce0a49ea8bd52ad2d3c82c2a4181be454bb9c56589317bdfcbe  app/src/main/res/values-de/strings_explore_tabs.xml
@@ -3228,7 +3227,7 @@ c78a4205b221a566272c3c7bf43fd4a78381f8701fda896873f673c76423932b  app/src/main/r
 688fc8a28a06120ba60a71625bddd617f8a9caad2d8cb478bcf257683f7ea64c  app/src/main/res/values-de/strings_subtitle_settings.xml
 00251552d5ce474c81ca27f7da72ba76bd46b65f1624b5d17d57c232ce841ee2  app/src/main/res/values-de/strings_sync.xml
 caf1f3abaf6f89811eb89d59161c872749c0830cfc1542fe0d1469e1995c2827  app/src/main/res/values-el/plurals.xml
-aa35523ed0f9614c6c43a0fbb8d355e010eb490cc52581ece9249ae814d57ccd  app/src/main/res/values-el/strings.xml
+f07002b974f7449bfdbd4c7407c2d3704055856c248d228f18eb9bc1fe3158a6  app/src/main/res/values-el/strings.xml
 cc5c8ccf6ff0b234584b91045c53166f721883ae9dfc3ea561f8ea8a19211a34  app/src/main/res/values-el/strings_book_notes.xml
 19be38c878403e17d49d3e85373872a63e7f79935cf03ebb5dbf0325478961a1  app/src/main/res/values-el/strings_discover_categories.xml
 4449d9d933b2bc06ade8f9e5272f0a78528b4c8e96af449b80b8e640881e974b  app/src/main/res/values-el/strings_explore_tabs.xml
@@ -3238,7 +3237,7 @@ cc5c8ccf6ff0b234584b91045c53166f721883ae9dfc3ea561f8ea8a19211a34  app/src/main/r
 6ffca4e46aeeaa13aa1219066cc9168a2d8b65b276185509b1e1642935e2d655  app/src/main/res/values-el/strings_subtitle_settings.xml
 da590ae40ac9ebeed0aedfd6b7f7459e62d4a3d58b29b3a9ba9cd107900773a3  app/src/main/res/values-el/strings_sync.xml
 24d46202e54bb5f2588ccc0e69a5e1226047df65044d31e8253f0fe17e03b3a1  app/src/main/res/values-en-rGB/plurals.xml
-305cba90db5263683a89cfff5374e0ccb6f9fdf78a3dbb4542f2f95fa2cce257  app/src/main/res/values-en-rGB/strings.xml
+779f89a0915e2b3ba6fb7bebf53914e2d65e6ff88207ea8e1dd15dbb87b95acf  app/src/main/res/values-en-rGB/strings.xml
 dca67fa21e3fb1bc63ac4ed2b3fd3105efff47970d05a34bbc357218267f53d0  app/src/main/res/values-en-rGB/strings_book_notes.xml
 23204fbc6fe13acc2bc4134001d1c292feb5505dee67504327a62184d8ac5c45  app/src/main/res/values-en-rGB/strings_discover_categories.xml
 4624333b9b8e960718575214b273af787a659f0b23df7640f0f4c9d8abfd7baa  app/src/main/res/values-en-rGB/strings_explore_tabs.xml
@@ -3248,7 +3247,7 @@ dca67fa21e3fb1bc63ac4ed2b3fd3105efff47970d05a34bbc357218267f53d0  app/src/main/r
 51a359380cfabd022b83f61a1a733b26486681e9a28cebc8532b184a61ee18e8  app/src/main/res/values-en-rGB/strings_subtitle_settings.xml
 d7f43c636d145a3f445ab671324e66dae188235677f38feda788d28b73cc3102  app/src/main/res/values-en-rGB/strings_sync.xml
 bff0d9b8fcc084348150077371ca109bf9c3339b9ccf04cb7a75b01c5608eaff  app/src/main/res/values-enm/plurals.xml
-0aa0f5edfebc1ad66c982c713dffe8da19779fde8f664442d961dba483cd3cbb  app/src/main/res/values-enm/strings.xml
+e8bf3860d8f32d30cfda556b4fed448ddce1028a7786d76a4568ae831d6a65a0  app/src/main/res/values-enm/strings.xml
 5b5f8a1eed9afcae5915c030287ca193bbb7407f46343879eb91a6733ad6df7d  app/src/main/res/values-enm/strings_book_notes.xml
 da1a0b82ab3e1036f00c137394b98b9dff8bb1d1646e9064a8a5b4785ce2ad2f  app/src/main/res/values-enm/strings_discover_categories.xml
 1f1a591a0f5d9350b02cacf2495d43e8946bbb6cc71c571d37286a32255cd6c5  app/src/main/res/values-enm/strings_explore_tabs.xml
@@ -3258,7 +3257,7 @@ d2bc248291a020813a275e99d85cec28b90bd6f603636b85a41ec014ca1bfb2f  app/src/main/r
 895e59f17b4112e33b4bc347b971a83f8eacc742c05bf81024b40a0016163459  app/src/main/res/values-enm/strings_subtitle_settings.xml
 dac65949db5d83d7e4c0619a0d8361532ba7b54e8b020f1c2dd294a2dfd89caf  app/src/main/res/values-enm/strings_sync.xml
 8f7e1812927af6a35fa2ccd1fb7d92de39b2a238d854df898606838b08078c6e  app/src/main/res/values-es/plurals.xml
-e1a1ae231604b5925b4922907326f8819c25ee8ea51618aacee07969d031fabe  app/src/main/res/values-es/strings.xml
+d4dfbd6dcd5d03a530c1eacda75202735648d0ff22e94bb54fbd49ba2589e2ed  app/src/main/res/values-es/strings.xml
 81ba9e33707e44d4c4dcaafa34e9ac4203eb9eead75b2f8d7cc6806af3da0fa0  app/src/main/res/values-es/strings_book_notes.xml
 eae773f468b742d83ad23c12245c3e6d9eb9ae07995a773addd7117b3d0fa0f8  app/src/main/res/values-es/strings_discover_categories.xml
 17bd0bd57a4fc15c521facd9ab6fcfcf099fbde34797585b60902af9ee91107c  app/src/main/res/values-es/strings_explore_tabs.xml
@@ -3268,7 +3267,7 @@ e2a66ea484ff36278b9ea0bb045849c35fa965dda9d71356e29945ae5fc3c79b  app/src/main/r
 397c8104eefd83f39fb79819b47a248192580acad6133d460aee75d17d5b5f56  app/src/main/res/values-es/strings_subtitle_settings.xml
 9c5dec26572677fd5f4a4c5b4174b6bf8d53ee8e40a04efaa56871bc44b908b9  app/src/main/res/values-es/strings_sync.xml
 84777352ca1c2867af0bcd6441b28d8fc2454b3af723018128938c9852f9e2e1  app/src/main/res/values-et/plurals.xml
-84799bb2e1616a9189360b16307f7e4b2f301d414d90aa6e0b0574374d3478ab  app/src/main/res/values-et/strings.xml
+c6597d8c2d8a84956ab101541f011cd823417ebe8228e6a718dddfd03a77a175  app/src/main/res/values-et/strings.xml
 1139ff7831fac1d341b805cc6b4fd0ee8f24c7adf647fc393b83a27b077f6af0  app/src/main/res/values-et/strings_book_notes.xml
 fe05101370b31eff57b02146d29357c6ca54b5789bd792b1622ccca6e38183a4  app/src/main/res/values-et/strings_discover_categories.xml
 8e71a29b4473622cba0108bcfda1f9a8e423716f6ef31cef101ccbe93af595d2  app/src/main/res/values-et/strings_explore_tabs.xml
@@ -3278,7 +3277,7 @@ e237476dd46615f4c83aa8f6b1a8d26e56cf3da10e31b6f5495ef7ea1ba8f4b7  app/src/main/r
 b3ff554075933f335512161ff3f0e5e760f148de08728da62eb2969e027da3a0  app/src/main/res/values-et/strings_subtitle_settings.xml
 a44e401c29021d2f6f5cdb7be230415afe01a1c15556e138ccfb6a1cb4dec21d  app/src/main/res/values-et/strings_sync.xml
 65ae45d4d5237c2571b030b1903a604309839e957a133503fcd99bbd4983e590  app/src/main/res/values-eu/plurals.xml
-14928dcf4dc39f866fca47ee76ae5de4851a4990b638d6511dd19a657210c656  app/src/main/res/values-eu/strings.xml
+38a83a91cb89a03808513c3e5f2aba0156f21b60cd12d1e06bf7c20e6e222ed9  app/src/main/res/values-eu/strings.xml
 c92704ba3853414107f586f985c31c2dd56cb180d0e68df1e0a2cfeefbc32eec  app/src/main/res/values-eu/strings_book_notes.xml
 d1b99db01af90253e5ec45e7e22c546477a1f26ff94ebfed7cf4808076bece9e  app/src/main/res/values-eu/strings_discover_categories.xml
 416fe260acded52528788da3949ce4e661d07d52e87a50c4b008e143175f2c39  app/src/main/res/values-eu/strings_explore_tabs.xml
@@ -3288,7 +3287,7 @@ e70157a4129fecb037a48629a2584f2df74ac571f45da344eaaa17e86fb77869  app/src/main/r
 11f446e506bcf49793942b097b574d832fb23b0f97faeafe3463ecf8c9406782  app/src/main/res/values-eu/strings_subtitle_settings.xml
 61bee3fb2343c9e15db113a47a434f214906b8eb70e94f1cbfd9c17e339bae0c  app/src/main/res/values-eu/strings_sync.xml
 c5d88f91de082e20ca06d0306ac64534f81c021d87e92c809d0f69d37f970536  app/src/main/res/values-fa/plurals.xml
-389a3d25032ad2e3dbf704638a92bae9ba67487dda49539b7978ddaa6e390f6f  app/src/main/res/values-fa/strings.xml
+2e617f5242415671e8a8d2d92dd4fd2cdec5630515c54efd913bbffbb7621631  app/src/main/res/values-fa/strings.xml
 1d5a80a099d3533d5dd542d991763c9df5c155fed096282a1300b886ee3ccfcb  app/src/main/res/values-fa/strings_book_notes.xml
 b735e9d87cbefa91efbd3d221082a025a2a583b905bd9226b6376e9565309c38  app/src/main/res/values-fa/strings_discover_categories.xml
 5c9776432e3da0a2d6bc96a15c58b8d260c447d57a06707c0b1e9efe3a0229f0  app/src/main/res/values-fa/strings_explore_tabs.xml
@@ -3298,7 +3297,7 @@ a0f67610573ab9a1142a6d01dddedadb7815aa725c803e483853d04055f4e754  app/src/main/r
 bdaa49ade9ba87b0e3b903c76c69754f131f54795b152576176de03df0dc1559  app/src/main/res/values-fa/strings_subtitle_settings.xml
 85ec533c2201a31072e34740e01ad440bd7da06a101b4f59d80c1c2e5cf6507a  app/src/main/res/values-fa/strings_sync.xml
 823bab11eb1a8e028df50d0540ab178c7add62b884c64a793715107e16a0f401  app/src/main/res/values-fi/plurals.xml
-2789f023bc6b202715b0048bdf5524abef6b5e26a832edb9484d5496a98bfe88  app/src/main/res/values-fi/strings.xml
+25581033864930cb21cdb2e9896cb7c0fc94dbdc58533a7ac8313eb9435fe5f2  app/src/main/res/values-fi/strings.xml
 3c5537d39cec96ffc298ac2bc696e459aeb1cf10008a4a97f8250876e75e7b7d  app/src/main/res/values-fi/strings_book_notes.xml
 d17453d51330b9982046f820e3c11ef62e384c208730e03afcf7a5db902ded45  app/src/main/res/values-fi/strings_discover_categories.xml
 764407f60244a5f0ec309adf08b048986507e63c659cd1ea08545660d83d4d51  app/src/main/res/values-fi/strings_explore_tabs.xml
@@ -3308,7 +3307,7 @@ deb6b966c55496e7857ff1d2ab2d2270654089d35450560ea2ba9cf6195a1288  app/src/main/r
 cfd5a7da96e3fde971d812fe8f9234735ff7a5bc4ea895d6eb587db186a6c580  app/src/main/res/values-fi/strings_subtitle_settings.xml
 3eab4f0e9e6d9d67119ff384b4706c247d97ce6f789701a5b868f12d955371c2  app/src/main/res/values-fi/strings_sync.xml
 bcbad074c9dad9b05cfdacd6547990f17650cd988a92d482201fbeb58f77eacd  app/src/main/res/values-fil/plurals.xml
-bfb2476e136e9ebfae421c14bdae6bd911e513a645e6f3f178fe944e2e39259e  app/src/main/res/values-fil/strings.xml
+4535ce3eed07f0e2b418a828c3c560b07db75b32c55c4b53b49e14407c15e11b  app/src/main/res/values-fil/strings.xml
 54496ea53fcf2d75e135a1f494137a892e77ca85ff4d7e54909f7e07501cbb9a  app/src/main/res/values-fil/strings_book_notes.xml
 0268625edb15c0d75488fc2035710cd0bb17c0a3b13480d2387944811b36fb72  app/src/main/res/values-fil/strings_discover_categories.xml
 7bdb3810fe815ea0270b266a3ee99e4540996e1ef078c7487ca9cc10f55d1df8  app/src/main/res/values-fil/strings_explore_tabs.xml
@@ -3318,7 +3317,7 @@ bfb2476e136e9ebfae421c14bdae6bd911e513a645e6f3f178fe944e2e39259e  app/src/main/r
 fa70ccd08cb2881881fb13b58e02abb7a853a7ab508e54a3e059d54196e44702  app/src/main/res/values-fil/strings_subtitle_settings.xml
 74cb214eec2df0ccacac2ac6afe853193deb59e836ae0828e49f8ecd692fbd58  app/src/main/res/values-fil/strings_sync.xml
 bea871a811a1b668a3a3cd6c979d970f6850b16af5995ef6c734ce55bda6b905  app/src/main/res/values-fr/plurals.xml
-1b181f193e918d0ebbfe98f32cbc602db3361ab0f5abc1ee54a52373924f2395  app/src/main/res/values-fr/strings.xml
+e83faffde95879c524022491ec3c4d04552f3d22076441f0f0d1793ede22b36c  app/src/main/res/values-fr/strings.xml
 724137cd8a22c56eae9421175ffa544e6c4b9ee81cdcaf15a912965153586090  app/src/main/res/values-fr/strings_book_notes.xml
 c38950ec26b3d6f5444686bbc03c0960082db6381c0cfc7029107d5be0d80ea0  app/src/main/res/values-fr/strings_discover_categories.xml
 03dd5d58cab416f022522377e62dda64e7a35525a6e134c7a13f65886ae1a9f3  app/src/main/res/values-fr/strings_explore_tabs.xml
@@ -3328,7 +3327,7 @@ c38950ec26b3d6f5444686bbc03c0960082db6381c0cfc7029107d5be0d80ea0  app/src/main/r
 f8871c666ed2a81b256598d96631a9b274588af4ab9277a2ab607e87d947579c  app/src/main/res/values-fr/strings_subtitle_settings.xml
 8c5a6b575dc9278250f2afea5d4d2158b5c8fd08cf0c9e184c0139f9e4324f36  app/src/main/res/values-fr/strings_sync.xml
 12ca7e2e7d9ade076e70a445bc623017ff9b52166893fbaa8ab9cb52da899f8d  app/src/main/res/values-frp/plurals.xml
-9100aa809a229c109e3ac542dd3c0c494cb4826c882ede06d385a6820046f39e  app/src/main/res/values-frp/strings.xml
+e253cf3c506c3ba8cd3c38c650c1f5e62df1f2fb0c4f2b5e614c4b240fca3a97  app/src/main/res/values-frp/strings.xml
 f37f91353fda81639b0142cd8f19a30898217039e44edf7fd017e5fc81c732b4  app/src/main/res/values-frp/strings_book_notes.xml
 04cff8243fdd415c75b2d7494a1f792e916efe2131df12582f547df4cdd36219  app/src/main/res/values-frp/strings_discover_categories.xml
 ddd534e0b9c4b94c1e0bbd05e629b2ccafdd5d3bcbfb3e75a1f5f8ae21024f64  app/src/main/res/values-frp/strings_explore_tabs.xml
@@ -3338,7 +3337,7 @@ db8a83b8bd357909c7f9412cec695ce1bcda39bf9a371d10080c8e424f002e14  app/src/main/r
 0953142df226e206e1f966833fd14e0d55a6d3a4bde8a7f7843ba4c107d304f6  app/src/main/res/values-frp/strings_subtitle_settings.xml
 5eef9a65c608502bfa1d137a81281bf7d534681bd5b8b4f34515057416d067b2  app/src/main/res/values-frp/strings_sync.xml
 f551f02224d541603e5f72d4e4d2f67a0aa17654936db61a0032c21482bf8bd1  app/src/main/res/values-got/plurals.xml
-50de3dd54f8c4475a21d222b7a2f2075e4e9f462ab98634aabea7b0e3c72468b  app/src/main/res/values-got/strings.xml
+60a376602c89cafa9aeebab36a7123dc93f0487c8225228d53689ea2e330f350  app/src/main/res/values-got/strings.xml
 5abc3e184bbef003f00e9cfffc4e6f2051db3f48da4c6c9935960f469c65dee9  app/src/main/res/values-got/strings_book_notes.xml
 fb9639c47e9659debb8110b0195d449309ccba9f2e0847c9d4411ffd051cb3b4  app/src/main/res/values-got/strings_discover_categories.xml
 3a9827462829087d86983512a3867d2f9d7bb90f4bda187c4e58b995e0d5d496  app/src/main/res/values-got/strings_explore_tabs.xml
@@ -3348,7 +3347,7 @@ fb9639c47e9659debb8110b0195d449309ccba9f2e0847c9d4411ffd051cb3b4  app/src/main/r
 55fe3135a61522299317460409e3e8b70b5054ee3169896925d0a30ba0cc82b2  app/src/main/res/values-got/strings_subtitle_settings.xml
 51a7fd83a8d85e3837e344811c334736e6f9d8240aef54005b5e4aab5f8caecd  app/src/main/res/values-got/strings_sync.xml
 ecdce263a847809d9d5677c67f0beefeaa237729082c64cac42f6e4b1b5f3bf9  app/src/main/res/values-gu/plurals.xml
-923cdb73477cea206c5a8fc5144f8d6070fb27d948df11e23978962bdb3bca2a  app/src/main/res/values-gu/strings.xml
+515bc683d21e874effe936ccbea57931418a86702f7869f81558aa2c6aa04110  app/src/main/res/values-gu/strings.xml
 8d89f9d55621584809f09b799c3bda9f321c4a3dde0f61cc4bdf7e41a12ce679  app/src/main/res/values-gu/strings_book_notes.xml
 24164b90cf560a3e728b2ce79d51bbd29fcf4cba05cad95df0ddb9a5243d98d2  app/src/main/res/values-gu/strings_discover_categories.xml
 c3c942c6a2a8f8dbf06d0988a2b448fd32920d6bac20111271f3cb79a7c85482  app/src/main/res/values-gu/strings_explore_tabs.xml
@@ -3358,7 +3357,7 @@ ddd96a31041ff5b2a6489ea5a2e4f47f151bf36d6fedd0f444d7799e83e9fe4b  app/src/main/r
 090d674a0f3961b42fb3d274f54d718a667ddbd8acff101a656985af8168bce2  app/src/main/res/values-gu/strings_subtitle_settings.xml
 99894d9bbee3c8f927bf72aa1e97c92e721eed2c699f35a8c934fde58d6a2c0e  app/src/main/res/values-gu/strings_sync.xml
 411e28a88049428222ea759d6586451a5b7425ef241206175ca0a1f9f6ec2337  app/src/main/res/values-hi/plurals.xml
-197c90f17845b3e22957278d91a720e5d89589d51941acb10e0f286e2db41e49  app/src/main/res/values-hi/strings.xml
+c7f36dc0f5be50d18b349de5d224e66837c1a487516ce42acd23f287f15395f1  app/src/main/res/values-hi/strings.xml
 a2ef31f3f7cd47ad2699368d4a5d07fdcd02d770dc7401340cfd8f3393790202  app/src/main/res/values-hi/strings_book_notes.xml
 8247a8db8f47edfd6c4468e35c2bb97d6b33679991c86333e25a165b6d80378d  app/src/main/res/values-hi/strings_discover_categories.xml
 d614344af468c648a8a51b584ade38201bc8d4616bd8c74f3c2c9f1d68b27ae2  app/src/main/res/values-hi/strings_explore_tabs.xml
@@ -3368,7 +3367,7 @@ d614344af468c648a8a51b584ade38201bc8d4616bd8c74f3c2c9f1d68b27ae2  app/src/main/r
 ce43978fac9e556e1bcb8f58f4080ebcde5cde601f698d0e619467865f417c9b  app/src/main/res/values-hi/strings_subtitle_settings.xml
 61fee5f2c4906a6cb4b41c2ae95a85f8ad7b507255066c07d9dbde924a7befa5  app/src/main/res/values-hi/strings_sync.xml
 991f8bf3d86ca6de20893c5225fdadff3345f6b2966abdfe08a86eec5f79a5ce  app/src/main/res/values-hr/plurals.xml
-2509393cab56010492a6d10cc9cf2e598016841dca76bf9764f7c44af14f1450  app/src/main/res/values-hr/strings.xml
+aee11bd901b81c9f038df31b6c44ebdfc1d7a7dee9de6144aa921e7f4d882e87  app/src/main/res/values-hr/strings.xml
 2bf7805142f0bb8db641212da76bfe1d07849ca0bb908e92d39879f4f625d8e6  app/src/main/res/values-hr/strings_book_notes.xml
 c9f5fbe19d7118bf2c8ad1aa443592330d38528c14e08bd8b438f9c08727e056  app/src/main/res/values-hr/strings_discover_categories.xml
 753bbff515da5824d118f8c8d0ac8f1a7362bc8521bce468bc36f9a0e31e59b3  app/src/main/res/values-hr/strings_explore_tabs.xml
@@ -3378,7 +3377,7 @@ e9eae9c1d05d1403034ac72f6ee85e05e2024cefde230679cb1d51e3cd679a6f  app/src/main/r
 9d1fce93dfa7f7233741bc71baa41bb6151cb66e8c4f54a1965d61121c797450  app/src/main/res/values-hr/strings_subtitle_settings.xml
 cdbcdeeaa0da78e55f4e90c625eb8823e216e2ca00c845c036c60c938de76c4d  app/src/main/res/values-hr/strings_sync.xml
 6a7e3cc27c3acc74d6d71b9d636e922290f96fd0ea1538a4762fa22e04f39a33  app/src/main/res/values-hu/plurals.xml
-d1659b00d5ece95a5c078338d72cf1c5b87bb68ca6017c910ed0abc1cb90246c  app/src/main/res/values-hu/strings.xml
+9759bcc6e2cd6a88568aa49e0280a2c3b6231a73bd8bdb00b81ebe7db21bda2f  app/src/main/res/values-hu/strings.xml
 90b1922925ffa1bfca3fbf5e123e0ee129d1daf1777219039688ce760aca0244  app/src/main/res/values-hu/strings_book_notes.xml
 d39bb95feab14bef8dcf5efb47227132077ac02b67f8887b2107fdd06e77e689  app/src/main/res/values-hu/strings_discover_categories.xml
 f326dc4fac422fa66f07cb3f6f648af53e3e5ecf7cb2615de3ec38886f176edb  app/src/main/res/values-hu/strings_explore_tabs.xml
@@ -3388,7 +3387,7 @@ a7c42b0ee1f7c93eef1b7434b64e71a5c9e25375201bdc9afe2e563556a0cb18  app/src/main/r
 48bc721f7a08b2295e886a921f2a8ddcb798ebcda14d54ab214d2a700f56a8d0  app/src/main/res/values-hu/strings_subtitle_settings.xml
 0792f81ba2cb48a18c527343eaf1c144b0ba71a4707ccb52fd546a7545f59e2a  app/src/main/res/values-hu/strings_sync.xml
 0af1e20e20b3c70cf5425300a25011e5b1596d89be6ad3086d9efec709117073  app/src/main/res/values-in/plurals.xml
-57797d2ceed108dd50b963b370a8ccf46494bdc4e2e83a5baa17dd37c3434406  app/src/main/res/values-in/strings.xml
+6425720376a82212436001a81ef297214c751e4f5f046e913ef27cbc74a4bb6d  app/src/main/res/values-in/strings.xml
 12cb5612e9447ebc63522c73be87513a059db8da49d6c622be3246445d1755e8  app/src/main/res/values-in/strings_book_notes.xml
 79ca695ce0c5991f8d8748a76be759419f6ab65f36b7fa5351565f12965b5b30  app/src/main/res/values-in/strings_discover_categories.xml
 7110419d34068493252f7dfb36be092f23bbb1ca4dc7cbdc316c80b2d13ed84a  app/src/main/res/values-in/strings_explore_tabs.xml
@@ -3398,7 +3397,7 @@ a4ac4e972eec26d898cf140703f41ad889db76ce7da26b7c3abae2b37771067f  app/src/main/r
 2ef7aecfad9206d5ed9e28d0a86fcfa36e97c03c406ef9b7caf292d197eeea5b  app/src/main/res/values-in/strings_subtitle_settings.xml
 05ffbf234050194266c04eb6608fc4b9e574e4a96ad87111c5152d034a757132  app/src/main/res/values-in/strings_sync.xml
 1d5bc8ce5bfcbb65a5d0683663f16233dc8feb5a2f965d8e754b65d025eeaee0  app/src/main/res/values-it/plurals.xml
-289fb4eb54c6ce913f9111178ba984ba875a8cf2ee5eb1c03ba068ea1b822118  app/src/main/res/values-it/strings.xml
+39b81c72d9bacbbdb342efb91f30f8540e394cea86af32f8988620c5f8645b1b  app/src/main/res/values-it/strings.xml
 c4bbbd75958a6656f415412480049ff463aaf0a67ff23087ac713e872ea1d60a  app/src/main/res/values-it/strings_book_notes.xml
 242fb56661ec82337a19519e5a69fad51b5ce10b5a33ac7b558ad3341fee412a  app/src/main/res/values-it/strings_discover_categories.xml
 a4560fbd09d341ea625ee72c57761349939f9bfe8229251d54217f2c552b9d16  app/src/main/res/values-it/strings_explore_tabs.xml
@@ -3408,7 +3407,7 @@ a7d052a7da484592fafd9263eae8bb553afca604a093847f5af03581d51f52c4  app/src/main/r
 d4e781a15b7fcf1e6eb2bb6d44e6842edbc26322f2c987d53756aceca7fe5fdb  app/src/main/res/values-it/strings_subtitle_settings.xml
 f2204c9cee771e535deb4b3d96813a0774329eff4ef339f62432b9e937ef1af0  app/src/main/res/values-it/strings_sync.xml
 36fec644f9ca19b36b3c261f859a25ac3b048b9e82f4a7d1ca80cf654731b51c  app/src/main/res/values-iw/plurals.xml
-f283d62aedf97bbf1644807516975ed0b03668c199717e7e508e1bf30d59deba  app/src/main/res/values-iw/strings.xml
+d7254bafaeeab190018868d34666cf907cf6e7a0c56843c63dc4855b81212edb  app/src/main/res/values-iw/strings.xml
 aff304418463618a4b9453e504a78e2ab945f03433221a9cdfce08443b744e9e  app/src/main/res/values-iw/strings_book_notes.xml
 4e81c8f83b535e077f6bd29cc48adfaccb16cab3f6d80147ca0875309b28d0fd  app/src/main/res/values-iw/strings_discover_categories.xml
 3071f2951d4302592ffe73f686811e918f258fdc641e1168bdff8f8bf2431d53  app/src/main/res/values-iw/strings_explore_tabs.xml
@@ -3418,7 +3417,7 @@ e2cb5fd4e2c9a1fdcc344e137f23928bba131eaf055bb488a4d9bd4dac6b0134  app/src/main/r
 9bd4fe1d396cd662b8f87b7c703fb0d5e3cb68ee931736d24b0a37349fc67fa8  app/src/main/res/values-iw/strings_subtitle_settings.xml
 e0e2c5f9a36cd7b0cf44e02e39780dededede03bb62dcaf6c4051c1ebc366684  app/src/main/res/values-iw/strings_sync.xml
 ffa6539945a260a810560315dd8ea848fe362573b27d7cf2e6ad92c34ed00bd2  app/src/main/res/values-ja/plurals.xml
-4fd5fd8afe9effd23e3d8fa0655a33fcb994a0ad383153888acf0d8c0f024437  app/src/main/res/values-ja/strings.xml
+02cb101eae1aacc94a838c4b153e1522b887657b4d9e0d2d3a83f01453195252  app/src/main/res/values-ja/strings.xml
 ae3c932e73929e446ff5112a053615ac058055125997939d7c6b12a9de245d66  app/src/main/res/values-ja/strings_book_notes.xml
 7811e5492b21776a37d2664cde7306f88587e218178897a5516e23b795018cfd  app/src/main/res/values-ja/strings_discover_categories.xml
 0182c853a43edae78068fcd69247ac3a64129612cbbe1752c45b586e03819f39  app/src/main/res/values-ja/strings_explore_tabs.xml
@@ -3428,7 +3427,7 @@ fe52094c1f43c06a672b49d874f618b949ab4f0e8301798a9076aa458252d8b7  app/src/main/r
 4a78a345076f0a8caaa4917ca8e02a35d93dc2ede0a3e385e179033f42df1bf5  app/src/main/res/values-ja/strings_subtitle_settings.xml
 0ea8abd021e9265b6ed4e28621734b0c30457c5c2e54bb9582b3de870ff4857e  app/src/main/res/values-ja/strings_sync.xml
 8050383aea9e502eca5a081e52b2c82d3eac37e3cfa367fceeb28a315e21fb41  app/src/main/res/values-jv/plurals.xml
-02ffe2060bb99413409dd3a11a3af68e3b53024d54882b3ae47825fcfe2311ce  app/src/main/res/values-jv/strings.xml
+2eb49bacf686eba36277f081778c8a81d7c1dd53a381209a92061f87cb445fba  app/src/main/res/values-jv/strings.xml
 08c48bba01a1dd0a8745bbd9a1025ea1739d080e6dd98d81ff854c4bc69fb9a0  app/src/main/res/values-jv/strings_book_notes.xml
 6f29c551c09a9f3febf0e7d8de58adea1f24dd31ef6c61c62eb1e9a933eafd8c  app/src/main/res/values-jv/strings_discover_categories.xml
 7110419d34068493252f7dfb36be092f23bbb1ca4dc7cbdc316c80b2d13ed84a  app/src/main/res/values-jv/strings_explore_tabs.xml
@@ -3438,7 +3437,7 @@ fe52094c1f43c06a672b49d874f618b949ab4f0e8301798a9076aa458252d8b7  app/src/main/r
 9332fb47cbd983616148cde0abdde6f2d498f0e5931ef6cb02570f68e7e3bbef  app/src/main/res/values-jv/strings_subtitle_settings.xml
 43803e00d5edddec721e60f5ad87e16bf2e0e1ba7c89cad606820d103cce1a63  app/src/main/res/values-jv/strings_sync.xml
 04a4fd066f7911b5a93ac84445556311a20eee0a8d7ebd76f403189ae2f57499  app/src/main/res/values-kk/plurals.xml
-db58a0d1e44d135217640c276ad693926772123ad8c505b4fd15458cb66dbc8f  app/src/main/res/values-kk/strings.xml
+cca848c25ba0137007dad0c19df55ae151bbe460101a7781e6726edcd5d516e8  app/src/main/res/values-kk/strings.xml
 4f419e0505b6de3f4b39fd71feff4a8fe5ec3a7303af96cd427804f5219d8dcb  app/src/main/res/values-kk/strings_book_notes.xml
 1556a0e48e369bfe67942ef8d68304ea0fa9160d6a79ffe9370c9e9f351ebad9  app/src/main/res/values-kk/strings_discover_categories.xml
 d2147a6184f92e440d96145cc40959ccfd4053a03ef828a261ce6e647a36a07f  app/src/main/res/values-kk/strings_explore_tabs.xml
@@ -3448,7 +3447,7 @@ f758404b057649263b70718ecfc75be8a29f968665e1facd31e36bb1ee5b7d91  app/src/main/r
 0791bcc0e318aa37870ecfbfb1df06477b379c4dd4dcc87796e415f648aeccf1  app/src/main/res/values-kk/strings_subtitle_settings.xml
 22c65161b05750a7c158d9791709a4464097c518996cd33403bec3a400889fa0  app/src/main/res/values-kk/strings_sync.xml
 27fc545d02e020cb6ec504cfcbdbe913c992d6747a99db4b37b597a3d2233970  app/src/main/res/values-km/plurals.xml
-5581ff1f04bf035da5943f5d8319c9bff95c6ba605b5ed18f5a6227f51dca8c8  app/src/main/res/values-km/strings.xml
+da342191875c90d94e3190afe0853529b15fd46ea13b9c8ebe654b8885c9b8e2  app/src/main/res/values-km/strings.xml
 b0f6acf975fcc8545f0bf1a3158f878715aaa4010cd98004827610d11c84ecaa  app/src/main/res/values-km/strings_book_notes.xml
 03cf4d9f0a9e154afb06361ee526e72e8d9036f02c384a0822bd9fcfe4e1579f  app/src/main/res/values-km/strings_discover_categories.xml
 64e2ce679330be1d4f7eef6f51c7e5eecb6d7f4885ddb322524724420748f51d  app/src/main/res/values-km/strings_explore_tabs.xml
@@ -3458,7 +3457,7 @@ b0f6acf975fcc8545f0bf1a3158f878715aaa4010cd98004827610d11c84ecaa  app/src/main/r
 f56665d45c8a4fcd7699bd744ab95465867fcb47fa55425d1531996935d5fc26  app/src/main/res/values-km/strings_subtitle_settings.xml
 cc8773e5c6dfc738df1aa36557f5e1851118148d54228ed7f8139e0324e93b68  app/src/main/res/values-km/strings_sync.xml
 c6a6637d96e8d1470f8adc3099a12be2c1e35c9537549c4b1e40705cdba43f94  app/src/main/res/values-ko/plurals.xml
-5b547634737b154b00f756c595e184416417b5df516663b991b2fef6c119e904  app/src/main/res/values-ko/strings.xml
+512ad8519056bbdb7508b6eb02f7ee3572c623c8dfeff2d9ed0bbd8f2bf78f1a  app/src/main/res/values-ko/strings.xml
 886b44d689923558dadfa88f4cdefea3a587a52aa9f10b809dbf654139617e68  app/src/main/res/values-ko/strings_book_notes.xml
 29aa73c8a98a8f00a9ae21472f77583e5eddc313b687320f3493dfb0d8bf8dea  app/src/main/res/values-ko/strings_discover_categories.xml
 4faf9132b1aef49f275dc2ca3a8c59ad6324f137563f5d432ca7b2f2cf0d5bed  app/src/main/res/values-ko/strings_explore_tabs.xml
@@ -3469,7 +3468,7 @@ f938860da66bc87af2fe5fbe66e6e6a78a7146522ca67e4a49f76cf054dffc15  app/src/main/r
 717cfbbdf773ad5c3ce83a67cb9cc23c9bfbfa0d267bd9457d8dba827c3c65af  app/src/main/res/values-ko/strings_sync.xml
 f64caa0c9d603bf9d0016efbe72697388b6d616636a6f5b07547cc7399ecf6b4  app/src/main/res/values-ldrtl/strings.xml
 286a0c9665d86bca8f3d12845a11cc602b7604717dc67441cfd01b17c6700fbb  app/src/main/res/values-lt/plurals.xml
-0841d7f534ffebd1b9335e899fc6241b35595b921c66168c384204c7345b2e9f  app/src/main/res/values-lt/strings.xml
+e29fef581559055604dfcbfe562e8196e995fd145d936099adc4061d33b687db  app/src/main/res/values-lt/strings.xml
 4e3767c875bb5ad5de7d5733e30224559fa20048b934f05f575d75434b2c6e5e  app/src/main/res/values-lt/strings_book_notes.xml
 27ee240308bf9e1fde21a99d33d7de68dd8b72c5d8694309b1b2a5b17efe6d6a  app/src/main/res/values-lt/strings_discover_categories.xml
 238a0f04231dd3f2a0f6e84ca65e9f7647549269b3aa891d33e92fb3cb2a8f0e  app/src/main/res/values-lt/strings_explore_tabs.xml
@@ -3479,7 +3478,7 @@ f64caa0c9d603bf9d0016efbe72697388b6d616636a6f5b07547cc7399ecf6b4  app/src/main/r
 f13ff67856e50a8b57271f1f46932d921f1f046588e401c13f1288a53c1b4c1a  app/src/main/res/values-lt/strings_subtitle_settings.xml
 4a7f690129efae524955b599a0a73269ec5345eb30e23e19da1de373828b7077  app/src/main/res/values-lt/strings_sync.xml
 194da5ea5651ea2da63d792d1a6774843db0d75cb33b5ed4a9552a22abba81b4  app/src/main/res/values-lv/plurals.xml
-344f8b3d23d681a45c095aa34560fe24a7672f12a8ec3604e85edc4c04745dc7  app/src/main/res/values-lv/strings.xml
+d0f360155f34d90f5c911b460816e8e17e8b3a1a61ef2f0bb82bd17447e366b4  app/src/main/res/values-lv/strings.xml
 418038fedd38fbbd5acb2e8366d0e1d09bf30b27447935815fa1f374fcc0610f  app/src/main/res/values-lv/strings_book_notes.xml
 c50003f4fb82959181fa5d8159528d4835d4bfbc746a1ad82cdb0c0e7da5696b  app/src/main/res/values-lv/strings_discover_categories.xml
 5a79bfdd88f0ccce4872caf98f9d94981db847505e686dedb8b4817eaad5ee49  app/src/main/res/values-lv/strings_explore_tabs.xml
@@ -3489,7 +3488,7 @@ c50003f4fb82959181fa5d8159528d4835d4bfbc746a1ad82cdb0c0e7da5696b  app/src/main/r
 86b0aec0c165803d16938671756eedc652ad59d035f6d14d672d509f0bf014fe  app/src/main/res/values-lv/strings_subtitle_settings.xml
 c171528cdc8ca64295a460c3edfa6ea3c5959c940d16060e6a5157b5acfe925d  app/src/main/res/values-lv/strings_sync.xml
 c1a8c4905370ce7ad5ae5247983da23ef53c1ab5c8b373a4995b5ce995c1b6cb  app/src/main/res/values-lzh/plurals.xml
-a47fcdf47c863289e2e78f56d05c0f1e7ce6706ee8722e3f54d948738297d75c  app/src/main/res/values-lzh/strings.xml
+0b5bfc6641c2de54d47a696b6f83a988dcb8a0871e6b99e0768c6835b20caaf6  app/src/main/res/values-lzh/strings.xml
 82064896d0733e70f2589076d87337c5a05223729ada41e8829d607197b6a35d  app/src/main/res/values-lzh/strings_book_notes.xml
 5b6db6c13148ea1a8af523bccf4f755b59017294faaeac33e38e0502e906aaf8  app/src/main/res/values-lzh/strings_discover_categories.xml
 9f505d73b39bcefb3f510b670beef3794c8185b5f26fbd6ea40629697e28afc1  app/src/main/res/values-lzh/strings_explore_tabs.xml
@@ -3499,7 +3498,7 @@ e64ecd4b730183c75c9cc18629088cbccbcea078bfeb52ebdc079e72c58dd24f  app/src/main/r
 3c33a7085917b6cf062239fbf355aa6ee176876b004adf75ab8847b9e0d1aacb  app/src/main/res/values-lzh/strings_subtitle_settings.xml
 2850fb697b65a098c23d6f7cca4ce89624461a60a1ac2332108b70352fabdc8b  app/src/main/res/values-lzh/strings_sync.xml
 1f4b002fe59f0740126168d602b3502751211aba1dba19a55e6107e6a87a4814  app/src/main/res/values-ml/plurals.xml
-a503b210fbccf86e61118c43c3d11d15d060b12547b5a547b1b2c064d3be4024  app/src/main/res/values-ml/strings.xml
+36cad3192ab30acc5af94f2df06a5c33fa998a2f434a81fdba036e1fe14bb35a  app/src/main/res/values-ml/strings.xml
 626054f92ade13e42ca3454c8fd0cede71bfd5c79c6976e254690d43993c6530  app/src/main/res/values-ml/strings_book_notes.xml
 42131d062512eef73b307e8437760aed86f914e1a8c37d79c072b273dd99a3bc  app/src/main/res/values-ml/strings_discover_categories.xml
 ecd5d1ead3ea43a22712adae41b5acfe026a65b9a8def3a5f21808dc6bc26f7a  app/src/main/res/values-ml/strings_explore_tabs.xml
@@ -3509,7 +3508,7 @@ fb5a5d4f78fdd40720faa19b2929fa13a6e541fba263fa841eceaad4401040ad  app/src/main/r
 c1a290331dde021004ac50412bd59f7d62834bcb97cf53d5ee4151603f188a63  app/src/main/res/values-ml/strings_subtitle_settings.xml
 988ba3c2734ea05fb9f672c20fe475c83b8100c90aa9232065a09f58e1ab00c9  app/src/main/res/values-ml/strings_sync.xml
 9cc41e8f32bdebbee8348c814cbbc61177adae796566b3c51d522868475283b8  app/src/main/res/values-ms/plurals.xml
-da975b09a9497dfde884986da9c35cfd53f718fd6b43c6c69d7f71bd46216c8a  app/src/main/res/values-ms/strings.xml
+6bc376b14ce10e8cc096890dd16d2c2bc4751307384d40a6963860888d958521  app/src/main/res/values-ms/strings.xml
 f0cc948fba9baa54fbd6ce19920b14e618cf7075b6f8438bb27a2e51f1ac3901  app/src/main/res/values-ms/strings_book_notes.xml
 3082769c06b9a7981dc2ee4a090fa1555c400561e2f3d082e081e551aa687b6f  app/src/main/res/values-ms/strings_discover_categories.xml
 8ae0479df75a1844cbf39408644f1b6e89c050c0f2c1319f2f6440aa64917813  app/src/main/res/values-ms/strings_explore_tabs.xml
@@ -3519,7 +3518,7 @@ f2d986c7f11b84a474b3e66218e11e6777e1f5818726bbbbac8e6d292e5339fa  app/src/main/r
 d9c28b587a9eaa2d3eedb2705fd3be173251a4dd7956fa9c93942821f3398772  app/src/main/res/values-ms/strings_subtitle_settings.xml
 579cd79de9a95f7c8ca678dff0e287cab5a80435b2351a9e0cc506bd2b14a2db  app/src/main/res/values-ms/strings_sync.xml
 b5547c6abc9d8f174dcf7f29521f39870c2296df2501b65b06beefadc27ecbfc  app/src/main/res/values-my/plurals.xml
-4687fd41283dc56250656dda4f8194e73b1c8333c1a9be0b24cbd8f1a0629a1a  app/src/main/res/values-my/strings.xml
+9bca6761d0376adcc8d465a1169fa2956c6309a8dca73333699b7e4bd56379ac  app/src/main/res/values-my/strings.xml
 e32ad4cc28a6651a4ecc7175d5ec5de4168032933ec5128dab4fb7dcf157fd61  app/src/main/res/values-my/strings_book_notes.xml
 fbc82fc640716e4a4ca96994cfe99a2d8f7956c4bde73d53746c44566e6a774c  app/src/main/res/values-my/strings_discover_categories.xml
 538c142d9d3de9259b960e75bdba0743b427a127c420adaa50d05b58805cd102  app/src/main/res/values-my/strings_explore_tabs.xml
@@ -3529,7 +3528,7 @@ c853d79b4e058072002dd61d5bc93eca913e493014e6fa591dd9a58d6e9db2d4  app/src/main/r
 93a4859517b41d788de35e6204e23ac122c9a08d1b09876ec383bdce1868ce4a  app/src/main/res/values-my/strings_subtitle_settings.xml
 ab17040ef6ca095da288c4b21054d822ff2d9acecfbf8d33b116d2551af7e387  app/src/main/res/values-my/strings_sync.xml
 8a454defc28491f7a110f68c1937792b144e3c0629b9b754596b0142be4415ef  app/src/main/res/values-nb-rNO/plurals.xml
-b898f5434c4eeb8a77adf87e01a6d57b75719c8ec4b3748e6883ad51164918d8  app/src/main/res/values-nb-rNO/strings.xml
+f348c6c60bf28955b4f4c626a3ce7e3c98e02ffc1ade0654886479a2c370f829  app/src/main/res/values-nb-rNO/strings.xml
 a1f3803397bea3f77971b44f8ea94c20b0ed73cfa1740f45b2ff57dca2b90166  app/src/main/res/values-nb-rNO/strings_book_notes.xml
 360ee74691e519d48e57937cf4e2e7c44c458ce3264e35631d63a7561915eb7d  app/src/main/res/values-nb-rNO/strings_discover_categories.xml
 d4c791085b2dccf583855d01959eebf87ae3238084911888a722984d4e4ccc61  app/src/main/res/values-nb-rNO/strings_explore_tabs.xml
@@ -3539,7 +3538,7 @@ f1f994ab61410a5ce776b414678d83bfeb35a4c9460b3da5b6326c3cbf883a6b  app/src/main/r
 8a4f7602f304b072af3bf305abe45b15c2d614098e6b4dc398bb631bbd5ea496  app/src/main/res/values-nb-rNO/strings_subtitle_settings.xml
 d25f4d83605c10eb99f585d50e92557d152112c058308eaae74308ec1520aca1  app/src/main/res/values-nb-rNO/strings_sync.xml
 16f67c1ced2bf5fee50b8ab97aaf307fb5a6b18d8ac8314ced88e57a31f9479b  app/src/main/res/values-ne/plurals.xml
-81b4875f16757f9c7d9461de6e659e94c65d0a7a38b8ac3e2a50e770fc73861a  app/src/main/res/values-ne/strings.xml
+8fbea7d399281c85c1006b72e6a1c171b47dff138874ff297fb4928b1c7eb02a  app/src/main/res/values-ne/strings.xml
 6c15c5483cf146bdf4ccb9c4da3cb062d6232b0ffcaabba5ab3f0a23caf76699  app/src/main/res/values-ne/strings_book_notes.xml
 9943daca5ed79ac9a1c441fc754638615f6519f777259800364d488ea66234ff  app/src/main/res/values-ne/strings_discover_categories.xml
 f9d805a07ff11d007cacc50092d11b30ab6ad1e00001587e0e531b2d731003d4  app/src/main/res/values-ne/strings_explore_tabs.xml
@@ -3556,7 +3555,7 @@ a32d9b8f1070caaf7bca815aff63b5c7afeb67a7bbee740e8cd97a62286cb2b8  app/src/main/r
 e5148b8b1ca10be00ffba351b22a445c784972d0e9abae3dc7976b3b3aa60cfb  app/src/main/res/values-night/ic_launcher_background.xml
 672f67e6f0ff7c900235a1311df8f04f8ed63e608c0279cc9ccadbfbd6fcbb40  app/src/main/res/values-night/themes.xml
 73081fcb7d6a6b97f745639d2d1cb9fcbb0c300e6c06ae7dda9d5141b866ae6d  app/src/main/res/values-nl/plurals.xml
-0b6bb31b9dbcda4a13bdc992c5e0f1c9ca0a09130d019188dd0210354aba2f77  app/src/main/res/values-nl/strings.xml
+b255a80e7fbf296e16599f655ad1485c74fbd7435ee3da652e9c22a442ef4fd0  app/src/main/res/values-nl/strings.xml
 e22aa114bccabcfcbc84d4937505aa1d8ff508aea77e2d2a572df2ebeabafbb6  app/src/main/res/values-nl/strings_book_notes.xml
 3047f904f1bff19fdd37731ffa62bc71f148347f1ef5c346685f52b37bea54d7  app/src/main/res/values-nl/strings_discover_categories.xml
 f7d4506e24680a011166f3c463ff2636164d05f5019d52d8ea147b1284e89e44  app/src/main/res/values-nl/strings_explore_tabs.xml
@@ -3566,7 +3565,7 @@ d3c07a3e01378da7922ac05ff4da67698b5b8997477cdf769a6b200bd3d0c794  app/src/main/r
 c85141c99b47a7d7b8299d1e0ba6284afef5876e2eebe6808b3a7338d2aa5e4c  app/src/main/res/values-nl/strings_subtitle_settings.xml
 acb91a6d5516f9e4f943d44154f410c3d79e6fe1bd4f5570cc002af5d4e72309  app/src/main/res/values-nl/strings_sync.xml
 da8cf95fd9f43ac206c09a285f7c6489ee85d6839f199d5197264b5b4e1b2090  app/src/main/res/values-nn/plurals.xml
-7c70f6a9b72bf56459633ecd51aaedbaf43915562fa5905489f02f17c9ab2487  app/src/main/res/values-nn/strings.xml
+3703e63c0ce383ffaabbb31617823f87f77199d491f9775a30b31e067a1c3637  app/src/main/res/values-nn/strings.xml
 2de1b3dda5930d30cc2a8c5540a0a98e52ec54a7aa4559822721d8c660ccac1a  app/src/main/res/values-nn/strings_book_notes.xml
 5a8bdb35feb0909b64d9dd1b2d94e49bb9ca1b4ff92cd5ecc7251e0d1ebf9cb5  app/src/main/res/values-nn/strings_discover_categories.xml
 f0795dd7e3164a43ac50917f571c0d3bf63382596a1caa60ac3a611b2a49bf5e  app/src/main/res/values-nn/strings_explore_tabs.xml
@@ -3576,7 +3575,7 @@ b36a1fe1a60127cbc559628bb39923bffd81243796d358ada1bddb8f5221338e  app/src/main/r
 9bee07c192a503ce66b7fd79b19d89607272227aaf88a8e068ee8097c5437b6d  app/src/main/res/values-nn/strings_subtitle_settings.xml
 5098b88b3b6f4764b161b9dc77dafcdb638cd520e2ddd46588aed67cf88282db  app/src/main/res/values-nn/strings_sync.xml
 26d52d26e92b1c1f828cedd12402b443c931ef1e3848d7b7269a6f1595478dd9  app/src/main/res/values-or/plurals.xml
-d3b6c1d885aa29c4604582df810d79a923ef1483665ae4bf2fc418d3cc399faf  app/src/main/res/values-or/strings.xml
+353256b1a277503b98cf97805a30a4fbc6c8371ad12b97683f5da6139fb88764  app/src/main/res/values-or/strings.xml
 34d19975a70e6e4ff242ba909ee2f6ff99a693b43801710ffc4de2ce8e0cb4c1  app/src/main/res/values-or/strings_book_notes.xml
 081a46ae328f1f2951cab25cb054c91c633fb350aee0886fc63588469f2f1e15  app/src/main/res/values-or/strings_discover_categories.xml
 f565c57c96b165f9ec7becd01c75124e694eecae448a4dca83e76cf6e0cef2a4  app/src/main/res/values-or/strings_explore_tabs.xml
@@ -3586,7 +3585,7 @@ f565c57c96b165f9ec7becd01c75124e694eecae448a4dca83e76cf6e0cef2a4  app/src/main/r
 38a8c9d5992479cdf6c300ce69bae7f7a3cccea7034d50264e412b555bdffe76  app/src/main/res/values-or/strings_subtitle_settings.xml
 ec4cd705a61808f1081e3b1b7ec3a21289a20c04b901e7734806ed3176724604  app/src/main/res/values-or/strings_sync.xml
 d7963a3cb63c9732412d33cc7f4e3a814db6a841a35bd9ed8fd29d7f15064858  app/src/main/res/values-pa-rPK/plurals.xml
-b70f0d190f89d0f93112279d7ee2602a8e3ef966cf80eb7924602e95176f5a3a  app/src/main/res/values-pa-rPK/strings.xml
+03e0184f98e398293077e733d53acb70c552bdcbb9980d5d3056442b1d7e447d  app/src/main/res/values-pa-rPK/strings.xml
 3d625d692879673e4d331c397e528ac055a0f98ec742e94ce5f9664107b7eea1  app/src/main/res/values-pa-rPK/strings_book_notes.xml
 e6671065b6e98aaa7704f2ce0780f85c1ec52f2b6f3bf13895290fcf7bbc47d0  app/src/main/res/values-pa-rPK/strings_discover_categories.xml
 17022ddee66cec113f4c5457fa83205ca4612020483d53b1edddf48b4a84fad6  app/src/main/res/values-pa-rPK/strings_explore_tabs.xml
@@ -3596,7 +3595,7 @@ d589e4e154a43de4d069827652c86e74079c140ec909006652b08afdd0b3737a  app/src/main/r
 3e0885e737b54e1a2159565e02a4574b1f9a05db827467a5a6f546c767ad0564  app/src/main/res/values-pa-rPK/strings_subtitle_settings.xml
 26a3f62db72c84f63ad45c88b48aaa70f9269ab1191b53f4c3aeefa141bebd2d  app/src/main/res/values-pa-rPK/strings_sync.xml
 563e3d467e0736b17e930e4067d1b68e82e2f4a6603442ccea730cbf1c0951fe  app/src/main/res/values-pa/plurals.xml
-655e3648c603ccb3d707a9f7501ca792a3548d42bb92bdfcfdddb09c90f3277f  app/src/main/res/values-pa/strings.xml
+bb08e2f7c1fed72abbd35380d6e654aedbe7cfea3bed8fbe53f6d16029011ee4  app/src/main/res/values-pa/strings.xml
 041c8fbea8603a33320dcf7ef563fec433c790435aae05f15119622353e3e3e7  app/src/main/res/values-pa/strings_book_notes.xml
 52f2f270aaeaf2e632c1d7be129d06ef6d0c49a63be5e452f7f291adf0ac72b3  app/src/main/res/values-pa/strings_discover_categories.xml
 17022ddee66cec113f4c5457fa83205ca4612020483d53b1edddf48b4a84fad6  app/src/main/res/values-pa/strings_explore_tabs.xml
@@ -3606,7 +3605,7 @@ b61d7e40bc147b8d2a0b1b49f31d581381c2f93105b5ece4555d42d1257ca668  app/src/main/r
 12849e6c8673a0db54e743c107cc2ceb5e47270737ae17bf0b46b7666312de4b  app/src/main/res/values-pa/strings_subtitle_settings.xml
 0910b3784c7dd29357c04c4a635d351d9288018c4b49d39461702d222ab5740f  app/src/main/res/values-pa/strings_sync.xml
 24ca3067784cac6f03f60d2a7788c9218d89e5bf0a502589babd750331e99cc2  app/src/main/res/values-pl/plurals.xml
-846c14780722c91d2a6109dac45e81f743a84c493a5c1ea4dff40c994fc2ddc8  app/src/main/res/values-pl/strings.xml
+785238780d0613cf8443524eb3722f98ae2f815d61e8de31fb84dadc73989b92  app/src/main/res/values-pl/strings.xml
 4f21365f4a051a30904f579a46268db1c17b4fe6f387c372353ce2f442982bbf  app/src/main/res/values-pl/strings_book_notes.xml
 3ad13ceffa148414f29cd971ce6ecfb85b634b39221e3c557ceb159310825d7e  app/src/main/res/values-pl/strings_discover_categories.xml
 07c51872bf7108cca2084aa4b074e40c26317bd6825792acc9d4bc4a12089d74  app/src/main/res/values-pl/strings_explore_tabs.xml
@@ -3616,7 +3615,7 @@ b61d7e40bc147b8d2a0b1b49f31d581381c2f93105b5ece4555d42d1257ca668  app/src/main/r
 1a0b0cc3322a3664a43239aee1083386a6e6d0ecc86d915044167bbd80f875fa  app/src/main/res/values-pl/strings_subtitle_settings.xml
 e04a1f2de3cd3b91c57bb74376198a93fba39f6388fc7a7a53e6ca3bf85a6813  app/src/main/res/values-pl/strings_sync.xml
 05fb78ab36f54e24d0fbe441303adcfdbe0c9300fd80a0181d0d87cbfed126ab  app/src/main/res/values-pt-rBR/plurals.xml
-244a5716d7000fa92ee7eb17908f2236266f192b6ed183ab09c370b048fad099  app/src/main/res/values-pt-rBR/strings.xml
+fc436b665d3c4192ebcb02c09e97514ff1d4b1c604fe2561d4fa956513646b7b  app/src/main/res/values-pt-rBR/strings.xml
 dc543b94b915928d68a16128ffea38671eec33fb7dca81079a9cd1881e71f547  app/src/main/res/values-pt-rBR/strings_book_notes.xml
 50047179e3d3cdbcc05c4966fca6a999cfe0a78623198f022aabd3e8350d2977  app/src/main/res/values-pt-rBR/strings_discover_categories.xml
 4cf9a8b0838fbc8fad1c2a6a7de216dd01dabc9a10e1ab841e160d5bde38bac3  app/src/main/res/values-pt-rBR/strings_explore_tabs.xml
@@ -3626,7 +3625,7 @@ e93d0e1c4b704189a547e2723eaf269ef746d6c3c569b9ba15223bc596b098da  app/src/main/r
 6576891861e519d486b0bc8f28c4fbbab79eec8d581d000cb2e692b398ae1707  app/src/main/res/values-pt-rBR/strings_subtitle_settings.xml
 3eda1ba9053df00b47ea6b0f34bad7a902f7e984e9039f5964db8a137ad11d7d  app/src/main/res/values-pt-rBR/strings_sync.xml
 f6c820db23aafa2ea4394bb8c6615a15b66bcde03cae33427c4f62fec8786bda  app/src/main/res/values-pt/plurals.xml
-b37bea062dce29ed88d2d1cfd39ff5d9eb50f05d00cebea46af6079b63018fd1  app/src/main/res/values-pt/strings.xml
+b95d9d15324bf6958877f9838d9291d0d0740a3910d7b21b648f4a14a4c18eb4  app/src/main/res/values-pt/strings.xml
 3fc9dc545c5b68390c9709e066ee57e9d37949cbc2abe6e1750c9ffa5bb60fcc  app/src/main/res/values-pt/strings_book_notes.xml
 bdfb25ef015e7ac08648542b26b3a36bc0b93f4590555700bc5764b0a5a45466  app/src/main/res/values-pt/strings_discover_categories.xml
 a526bc0cb9b6031be20747fc658d0e6fb4a70b63374a547fdf29627ae7115bde  app/src/main/res/values-pt/strings_explore_tabs.xml
@@ -3636,7 +3635,7 @@ aa7ff800b4ef557c52bf09e8fd5b4da602d4e6921f3c2166c784c1eccbd11233  app/src/main/r
 6419c6b110e06b3980f8ecd752521973cd3eacbb42ebfd6e054d9d80a1054edf  app/src/main/res/values-pt/strings_subtitle_settings.xml
 54639128587a95164cb5c85017268f14cc3be6e4f1457cb412de6a4563d3a939  app/src/main/res/values-pt/strings_sync.xml
 014ad369dbb8012a53e1038aa75cdf4f949bf7c00bd49236c5d7000f390c0958  app/src/main/res/values-ro/plurals.xml
-36caefa157bea981e8e71c7fe248cd0cc3c10a54015e71b8dab6121ab01a7f57  app/src/main/res/values-ro/strings.xml
+22c018f6bf89e20df26f5bfa35d3e3ff8e054888f02f67e0794472e4d4f66c37  app/src/main/res/values-ro/strings.xml
 63b49dc8044345c6ca18794d372e73f25520ce437e3291df43387e27b3b80c4b  app/src/main/res/values-ro/strings_book_notes.xml
 4c4c606afca1918b03eb976976a0dbd8fa72b698140915ebce904aab9c8350e9  app/src/main/res/values-ro/strings_discover_categories.xml
 d68080d8382dc43ed963e161b5e2060fa91c4dc11b98e5bf6c298f89c70b39c5  app/src/main/res/values-ro/strings_explore_tabs.xml
@@ -3646,7 +3645,7 @@ e70379a202dd845ea22a87cd1e243f4873ed07e3e5f5eefe17be9ce6af66dcd6  app/src/main/r
 1924595060f2c876c1e905e417a55231eb501a72fb71c35aa1d1b63773369b82  app/src/main/res/values-ro/strings_subtitle_settings.xml
 266ab7873cef4cdf51f7c3c2124fcbd3066e1c8b5883216355c7b9c184745a04  app/src/main/res/values-ro/strings_sync.xml
 ec44fe7eb8997079618c3c1dbd5bfbe5a0513aa62675c0e06e9a583e04b702b5  app/src/main/res/values-ru/plurals.xml
-857685e62a60d4cb8f0c84bcc283f3f7e331a6c2ea932bba98dc12737ffdc41e  app/src/main/res/values-ru/strings.xml
+14d454c1790f38dda6c92c692988676c1ed58ecf87ae866ee07844878d29d560  app/src/main/res/values-ru/strings.xml
 016ffd03f61d43cebdaaadd2b80bdb0958c9b9ec72c485e8956fa63c8fcf4c98  app/src/main/res/values-ru/strings_book_notes.xml
 a9f24a4a349a28d15384eaa8f8c37d98d5c6947fcd850d5fce516fbebde79f60  app/src/main/res/values-ru/strings_discover_categories.xml
 e224fe4d53125c6df83863eb69836fd2057bcbeb3f9a4258eb135b6393373dfa  app/src/main/res/values-ru/strings_explore_tabs.xml
@@ -3656,7 +3655,7 @@ aa5f8462928e21a6195e58212c6078545a2779c36c777a2bc024ef7a83da475e  app/src/main/r
 7ef4a86af9588d880dfefc827d4333069a72f1ea1cdfbe01f1123d36a85cbc0a  app/src/main/res/values-ru/strings_subtitle_settings.xml
 54bc1a7d02b0f732a9d2870cdbfd5e3ad0cec2642f011b226123dd4a206ea707  app/src/main/res/values-ru/strings_sync.xml
 4ead9d3e883f4269342283eaee511a438124834f198e2f44e4355eb9f8f05eec  app/src/main/res/values-si/plurals.xml
-4b5840e7b82ffe63cf00ddf07f4d40966f89c2060fccaca5dc88ad454f88f113  app/src/main/res/values-si/strings.xml
+68b89a48f9ae1712bac63f6f64176a70df15e83e4b8bcd7e87d2bf178853ae1f  app/src/main/res/values-si/strings.xml
 bd4c82cc9cb1ff8a165801eb9f09b6a6ca035e4ab208788f170e170e0bff10d1  app/src/main/res/values-si/strings_book_notes.xml
 11f38558c3596fc8ca936d2f1d5b173e9dc483b2b96c22f4e34ae31c843fdd25  app/src/main/res/values-si/strings_discover_categories.xml
 11dd92d8228aea98a3a22c96ffab1f851b6c8b4e502fbe2c08f3190b3b5cc99c  app/src/main/res/values-si/strings_explore_tabs.xml
@@ -3666,7 +3665,7 @@ bd4c82cc9cb1ff8a165801eb9f09b6a6ca035e4ab208788f170e170e0bff10d1  app/src/main/r
 cfa135187b30e4ab7283277340f74dff154bdbd7c6facfad88ff578eee36b0ee  app/src/main/res/values-si/strings_subtitle_settings.xml
 4704a7e23ea4245ee05f53db0c45f3f92da47d5ffa63d43c19aa78f5e3bde1b9  app/src/main/res/values-si/strings_sync.xml
 974a1ca1af61cf8111dc8d2ad309c6ec8a44a0b1dc289c894e4447c456a0487f  app/src/main/res/values-sr/plurals.xml
-e23ad7effa56f961f7cbf39af46be8fb1044493816e9f88c424542017d55c1fd  app/src/main/res/values-sr/strings.xml
+9bb57c84e91d46f00ca59bdba8c5dea045c36f8c04f669d25ddbc7378b44e4f6  app/src/main/res/values-sr/strings.xml
 0101e6affa35784786abaff9d062e7309f7f1e96d5e1884d58cd11730fa97eb5  app/src/main/res/values-sr/strings_book_notes.xml
 f9fd6a2b581982f13501891f2ccf8693325c2a17d6dacee04882ef37815df14e  app/src/main/res/values-sr/strings_discover_categories.xml
 f556c4ed53a26734469597c05c4662683ab99a21a78e030f290f1482c2d7a9f2  app/src/main/res/values-sr/strings_explore_tabs.xml
@@ -3676,7 +3675,7 @@ ea816e083f7f60069b36eac506ef9ba0a11cc27cee1689bd0e93e1792760e28e  app/src/main/r
 0a88a5abb679ca805f8c9e864063ac9980085246c9491e7b3bd839fb4a7c68fd  app/src/main/res/values-sr/strings_subtitle_settings.xml
 58d490710311fe9cb126c5978bb7e608a0d69967303b0483260e80ac4ca31df3  app/src/main/res/values-sr/strings_sync.xml
 85d2bf327b359acd8cf4a79d7477b3096c774176688c17b2fec2a706b10fe1b0  app/src/main/res/values-sv/plurals.xml
-4fadfcb05e434638b43426c71f58a2569d338dff995b6493cf806703672b0934  app/src/main/res/values-sv/strings.xml
+4bdf076885e357cc46d0fbe37c3316617d5b8c99e96a11a3d136f64f7e2a9aa2  app/src/main/res/values-sv/strings.xml
 646e023f5775743cff14787b47f5575995f8937ede015b419f88b22703898773  app/src/main/res/values-sv/strings_book_notes.xml
 f66c6c105f9fc0192d5cb104aca376d6123e0229baedf8ae2aa2ad977b28564e  app/src/main/res/values-sv/strings_discover_categories.xml
 e631b4002ff38e729957630c8f08e4edfc86abef47c6c93392e170285b28a22e  app/src/main/res/values-sv/strings_explore_tabs.xml
@@ -3687,7 +3686,7 @@ a992e2dc240e8647f56b4c2b6a4a71a1189542aa481675f8815f09a443dd3ed6  app/src/main/r
 e683d1ab35bf35c2c42dc7c6a30a4e7cdc62b010bab60fdd9e464948cea4f3a3  app/src/main/res/values-sv/strings_sync.xml
 8ec827451642b27b5f68359fdc78715899007506a68de5e370227a0ed3393e01  app/src/main/res/values-sw360dp/bools.xml
 088e50ab56242821571e4b3a9adea7d8438ad89bd4fdd775f1429fe33a1b8878  app/src/main/res/values-ta/plurals.xml
-959d73fc5dd5ad1d56ac1cb9473638a1e3cfa59ec1d57e46f236543cb0c1516d  app/src/main/res/values-ta/strings.xml
+b20f1554c0c2aa9852085b35bb80d3b9601bc8857067b71a31634453537745df  app/src/main/res/values-ta/strings.xml
 4682c9d5d282e3633e212565fb4583cb690b145b7d956284bc77da355e95f17e  app/src/main/res/values-ta/strings_book_notes.xml
 a7e06158069af79dead7cb9da4355fd4c7f5f21fd46ecc7f2da0e742f17f4671  app/src/main/res/values-ta/strings_discover_categories.xml
 4dbdc116e89e2e6181c7b522eeec0782df703deec367d94c0e8bbb87f84ea2c0  app/src/main/res/values-ta/strings_explore_tabs.xml
@@ -3697,7 +3696,7 @@ d4a3a354d7eb1ac62517855030e0f9b0f0f56c111df59b574d33666d7db93724  app/src/main/r
 6c790513b2899c588f47979fcdfce335c25f9b91d5ad14efa454f7aabd44fde6  app/src/main/res/values-ta/strings_subtitle_settings.xml
 a3a7aeab557138f52060baea3b6229724e5b2faf87d900d128d82ee7b869b4ba  app/src/main/res/values-ta/strings_sync.xml
 95763b71431447d7f9c660a5791fdd0e15d4329f2c1f8e9037c61efb236136f4  app/src/main/res/values-te/plurals.xml
-c4dc18e88a5adf110d3c0b85b3acde95558b8f78871c347246134f1264639851  app/src/main/res/values-te/strings.xml
+e58faec620a80234c242b4b056a1dbbe7201d2e9d660691040f59cb902419461  app/src/main/res/values-te/strings.xml
 1b73625d92ed4e5574287919f23c5176b7bedefd6b464bb90ba6d485b7435209  app/src/main/res/values-te/strings_book_notes.xml
 de66ac4160ec265a56eba33709c1f44380b74f0b1992ffb469e85dec3009ea0b  app/src/main/res/values-te/strings_discover_categories.xml
 0dbb7eb5038327d322faef054b69565d328b4317d17b191699af4c74cc3ec037  app/src/main/res/values-te/strings_explore_tabs.xml
@@ -3707,7 +3706,7 @@ b47620c84d81e53261deb4f7268878b2eb00ed5e63b4c1375ddfeb3219e1bdf0  app/src/main/r
 9badd5e34a38c8b522e30dd6a2687337c0ee82fddd154c73ffa478d36094c282  app/src/main/res/values-te/strings_subtitle_settings.xml
 78f5b4e66ea7096ff1144313f69e583aa014858530e43457a025fa5cfa3a2c4c  app/src/main/res/values-te/strings_sync.xml
 e68e7286516583299f221b336983ca928ec4d3aba8afe670b0b46c752b1c83ae  app/src/main/res/values-th/plurals.xml
-a70bcc1adfafd66ad63ff719204169b337580443b14cac1100812e3d4adab7ff  app/src/main/res/values-th/strings.xml
+353eaa4ba7cc0e73107d216c7b1f1c6ac5574b5690b2f798772c19b1dace5021  app/src/main/res/values-th/strings.xml
 ba5d0fc3c0cad66c702cda6e3d22eb104102b64cccd6111fe22a1302a1b989cc  app/src/main/res/values-th/strings_book_notes.xml
 6b62f789415658e8eff60c64bc92d181478ada91b9b268bf6f11f7812b6ce5b7  app/src/main/res/values-th/strings_discover_categories.xml
 0d7b9ac717ce7b94c7d6b73a25e39558276f3a6f776d8674f011b5aa2247b289  app/src/main/res/values-th/strings_explore_tabs.xml
@@ -3717,7 +3716,7 @@ f1bd63492703551ca3189589def1d3800840868d15a4fbeb86730f19f176d7bd  app/src/main/r
 f01b6d2c0c4b0fd5d42c9741ed250d74bccd7c2dcb32d8729132be88f5044bd1  app/src/main/res/values-th/strings_subtitle_settings.xml
 6824f2a8723ee7473bc5a37017384cb9ff24e3181461b4414bafdbaf6643c951  app/src/main/res/values-th/strings_sync.xml
 6003d49ad18e152e1a74f8e21938c2feba1b85f697d596c13348bf551a6562fd  app/src/main/res/values-tr/plurals.xml
-c0f6b17dc015e55a12a78188267ab3ae474d9216f437d1f05da4a82d5ab2e580  app/src/main/res/values-tr/strings.xml
+7e4e8a5b2985c7249921a9c8be058e4e196934452e2a0fcbad40488ed4fcdf79  app/src/main/res/values-tr/strings.xml
 adc262c171b393d025514a3fc2881abd6a94df4ddaf75db7d80ce6c68d39e8fe  app/src/main/res/values-tr/strings_book_notes.xml
 c2bbdaaa70deb019198a1fa6d1c751c157e930467f0a2968e1dbde3a89ea3521  app/src/main/res/values-tr/strings_discover_categories.xml
 dd1b2e40b2873b6a939701de468b25db3a5302110623651cf3eabeaf117fb368  app/src/main/res/values-tr/strings_explore_tabs.xml
@@ -3727,7 +3726,7 @@ dd1b2e40b2873b6a939701de468b25db3a5302110623651cf3eabeaf117fb368  app/src/main/r
 091fd477ba9e4c6f4d4fb39c75e624684285b3e7cc9d5b922101d96101506a90  app/src/main/res/values-tr/strings_subtitle_settings.xml
 7851a2ed7d1324b6ecd430231830501e98b3a2eb45de5a86760d13ed66bc9199  app/src/main/res/values-tr/strings_sync.xml
 c42157057df061dd96596b16639c93f1988e769999298fff1f15c9979078c541  app/src/main/res/values-uk/plurals.xml
-2899dd959634677f5b7b18efc0337981c8a1a162d2bca65af99603827e868005  app/src/main/res/values-uk/strings.xml
+8576083ecacbfc6001e61a550aaca149d7137906739ff366dbb1abd4fe09fbd3  app/src/main/res/values-uk/strings.xml
 d373d84ba7f1b71d4e0f9bab7ba2c51ff061502b94fa9ccaf7eeade3c4997ec1  app/src/main/res/values-uk/strings_book_notes.xml
 591532eb1423825fce63658a3f2858e89b2967fba065b4f640684821f971d479  app/src/main/res/values-uk/strings_discover_categories.xml
 42d2f7daa88fe5bfcf5f691a6bf265ae464bb511770c7cf6408296b94565fb85  app/src/main/res/values-uk/strings_explore_tabs.xml
@@ -3744,7 +3743,7 @@ d1b09614248c54fe6a91a1007b51183e22838d9fc44689a1aa527b982a0693c0  app/src/main/r
 3043f1089a4dd1f3979b214f82bafa4e3977ff385d4e6e52539b59db1379e0ec  app/src/main/res/values-v31/themes.xml
 391b08fcba316f4d8357d9109e757ca953dfc3d49238fefcdb9b391d707b7b66  app/src/main/res/values-v33/bools.xml
 83d73b2c00c0227af2b6754865a17bc7990de2d63cc72ff2bd88d6ba2fa4d6b0  app/src/main/res/values-vi/plurals.xml
-905d8b50e0d4aefa62707a2f56ec444c14b5613f439ab0915c9ea802ad7375d2  app/src/main/res/values-vi/strings.xml
+f26515c137415e4088c6a052e4d9ea74ef9976274cd5fd2d4e30dfa77554a89f  app/src/main/res/values-vi/strings.xml
 c62e3e6aa1974be65b9548ea843174ef5d2a06a65aa1dc483a3bf4d02b0f3531  app/src/main/res/values-vi/strings_book_notes.xml
 c9a20f80db972d6659df18c932a65623dd7de54645b6c78e70d2e40273820dad  app/src/main/res/values-vi/strings_discover_categories.xml
 2a7070f1ad5579be7dd7d68781d3545bf883bb2955612f5a68b21003bf6023c0  app/src/main/res/values-vi/strings_explore_tabs.xml
@@ -3757,7 +3756,7 @@ d9ee6a25829dff326e584f6ee188f6fc77e614e18f4365694d33a4cc12c1ac5c  app/src/main/r
 d7f7670fa941c4bbf4bdd8aa372cb305eac98aab534002c3d611a7812c18a643  app/src/main/res/values-w600dp-land/dimens.xml
 f12a787eee9e077a4d0f820aa13fc3c7fa95581fe451f318ba8c0d852bc09ce6  app/src/main/res/values-w600dp-land/integers.xml
 0dcefe4281d554e477049fff3b5164c2900c4d59d35e826c07f976a4cce7241d  app/src/main/res/values-zh-rCN/plurals.xml
-89ce9d35b0bf510d51027d2177a755bd79a9ebafd032e64428da83de7f8f2316  app/src/main/res/values-zh-rCN/strings.xml
+5d864420ed1279450c676f2eacf0190d70aa68eb10d661580ec8dbf7d2bd4b32  app/src/main/res/values-zh-rCN/strings.xml
 6eae4263d4c96bf273b66afe4d60612d19f7921074f7f481b3f725c148ca1a11  app/src/main/res/values-zh-rCN/strings_book_notes.xml
 864e4c83e350ba504cd84a3e9f9414cdc4623e4a032403c752b62508319dcf64  app/src/main/res/values-zh-rCN/strings_discover_categories.xml
 6bc88eab310249ef679ca803ab374aea704478d47d7c5e9f3ab417dfaa0e9ca6  app/src/main/res/values-zh-rCN/strings_filters.xml
@@ -3766,7 +3765,7 @@ c5014e945bf48393321a06eee29c907a798109fd58b17314a742e01c69052ef6  app/src/main/r
 146d220fba85d74c5ee99112485350b1017ae494b25596303fd046c353871ab7  app/src/main/res/values-zh-rCN/strings_subtitle_settings.xml
 83831d345ec5b922b813562abbba283a385d0c66f8f33ebd81925f9611e2c208  app/src/main/res/values-zh-rCN/strings_sync.xml
 d8432423cea7b92270edcd5926cce88004166797484a5359ccf590846cf609bc  app/src/main/res/values-zh-rTW/plurals.xml
-9fa87b7f00954e274d94c285f4beb5b0a97ac545e39784b966875b192f5bd8ba  app/src/main/res/values-zh-rTW/strings.xml
+5fdaeb0e2c668386b607d5750d401a2233437596a0414d7dac7efdcdba510d90  app/src/main/res/values-zh-rTW/strings.xml
 55a6f1f3258734810e3ab6dff624d825dcd5949176c69da64b36f1ed729e60d1  app/src/main/res/values-zh-rTW/strings_book_notes.xml
 c3f1dc04a723f2033434a533227e1ce81ebe6ed485bdeeaede5f0c3c24cba004  app/src/main/res/values-zh-rTW/strings_discover_categories.xml
 156f9c44225f8d217a13b4f79ac0602e3bb995632fba1dc1f79eed417ed6ea4f  app/src/main/res/values-zh-rTW/strings_filters.xml
@@ -3775,7 +3774,7 @@ f7ed1aee121954ad88c2ba4d2e6404d3930642e85b21c283b26b560700e9c03b  app/src/main/r
 28691e4c3c159c51907e617119042743e465318554a04ebbbfc60fd3ebc99f7d  app/src/main/res/values-zh-rTW/strings_subtitle_settings.xml
 34bdcd51b7e2dc772f091856270e30f079bcf4cfeda399c7f48b309f82f14244  app/src/main/res/values-zh-rTW/strings_sync.xml
 4c7244418b3cb864af2fc195102bd36dfbac2b6b9d1effea93fc926f5be3eaf1  app/src/main/res/values-zh/plurals.xml
-0c9cd31dd3bbc187131b25d28a0f2e893ad7cfd098ae25cfbec2c9d8a56917c6  app/src/main/res/values-zh/strings.xml
+546e413b2d2c05477365b0b5ceaa85834a393dd3802cb629c312a88a80f6b5ad  app/src/main/res/values-zh/strings.xml
 186be5d67d5052a9dd39902c39da676097ed597088414822b4d3939e9bd2c21e  app/src/main/res/values-zh/strings_book_notes.xml
 73448f041cdaa7399721f20cda6067008674c405d50511ff69d328d312229a49  app/src/main/res/values-zh/strings_discover_categories.xml
 2ad76a803b1dc3dd8a1614127b4e7c69d6a6960fe089697bf76d22d3bc21dc58  app/src/main/res/values-zh/strings_explore_tabs.xml
@@ -3798,7 +3797,8 @@ da8691b43b0b188e2a4eb0b9e70a141a1224c7b04a999ffb8ac2e2bf00b108ba  app/src/main/r
 9ad00cd117c57b9be33b8d59e41f9fedf892297c29a4de88e95cf00aced81665  app/src/main/res/values/ids.xml
 31d4dcb875c6636f6aa8e5e102a633ecafabf8dd82143ea7e539d86508e490ac  app/src/main/res/values/integers.xml
 3a197a1c06c2b43b17f68d3223842b32938923623c0abffeec8acd60524543c8  app/src/main/res/values/plurals.xml
-1e398f65cb4aa0f1c3cf1ca4a8f4152eeea5d3a4f72b6b91fef90fb3eece762f  app/src/main/res/values/strings.xml
+70dbbd28352574f269e5fbeab3c943f3d203d91a11d0cc8b7c079eee2dd4712d  app/src/main/res/values/shiori_source_drawables.xml
+2bfbaef11bfa248a235bd5efb734fc5127fd0b1d1946374eaa26a2c3f84287dd  app/src/main/res/values/strings.xml
 dca67fa21e3fb1bc63ac4ed2b3fd3105efff47970d05a34bbc357218267f53d0  app/src/main/res/values/strings_book_notes.xml
 4db8b08f96f1caa070d8be4be598b6086eb254ddd2a1bc0e36bda3727d39f5d8  app/src/main/res/values/strings_discover_categories.xml
 0d31e8cdd26ca42e66c7e4001b4ffcc556d6e696daa27d77a414c70f8e21e97f  app/src/main/res/values/strings_explore_tabs.xml
@@ -4195,6 +4195,7 @@ a5cfd9513719af803cb7c44ca746be4d963f49102b6f305c363a148676ca5f09  app/src/test/k
 b54866dbad2b31e8660935d83bde6562e08ea16f27501fc9c6a07831e2072dd2  app/src/test/kotlin/org/skepsun/kototoro/local/epub/LoadFailureErrorMessagesPropertyTest.kt
 497bab8b6d530f95f0be7ce1976b6b627022aa769596b73b22209e77275b6928  app/src/test/kotlin/org/skepsun/kototoro/local/epub/OldChapterIdMigrationPropertyTest.kt
 d6bf5378b5ed5090f75f7449a1403d5b5ab6aa5b6888da9c7c8847864e8778cc  app/src/test/kotlin/org/skepsun/kototoro/local/epub/ParseFailureErrorMessagesPropertyTest.kt
+06d1652ea9dc610172269129abed89188f95a0ad35d43c684521b076fe27213f  app/src/test/kotlin/org/skepsun/kototoro/local/epub/SharedEpubReaderTest.kt
 e9b3655d42cea7ce1f0c415fd3a1c9032f6384f631b0ba8a83d2b76791b3a8e7  app/src/test/kotlin/org/skepsun/kototoro/local/ui/LocalDownloadStorageViewModelTest.kt
 7e0a66112e02937f8190add9eabe35810911b63c8a587ed0ac05c42b22b4a250  app/src/test/kotlin/org/skepsun/kototoro/local/ui/compose/LocalDownloadSummaryTest.kt
 ba09cf3371fe065dcb806805aff109aca06043574c8493d3c5cdedf9732efec4  app/src/test/kotlin/org/skepsun/kototoro/main/ui/MainActivityImmersiveRestoreTest.kt
@@ -6142,7 +6143,7 @@ fd3538df3d5f5417cf9ca979c25e334a8877a6b1c312cf934520fe74f01402a1  fixtures/tsund
 64c30ff60ae36d10de0e11adce48126ebc9d32dd42f473e350da505ad28de9d5  fixtures/tsundoku-ambiguous/src/main/java/eu/kanade/tachiyomi/novelextension/zh/kototoro_fixture_ambiguous/AmbiguousNovel.java
 a8c9e17206f0b8e596756ee89648fa5572af82a6599d2f667a4c61436f6e1902  gradle.properties
 44cdf911b6cb6dc548e86536669996bcb29bf2b21dff623df375806e69ef5abe  gradle/gradle-daemon-jvm.properties
-2058dadea13b311ddce8a12f229ffee93a26d77cc31b707d0ab170e8a7459b5d  gradle/libs.versions.toml
+047ffa651790087b1bc87d990b9d994be13d6b42d57eac73f40e9c826fc730bb  gradle/libs.versions.toml
 ae5d398462774639f9b0ca10c0a138ba37cc7094c42362f5d2c206f7f5480bdb  gradle/wrapper/gradle-wrapper.properties
 8c4c04dd98db1f00d49456dd162418a39312c5cb13d6865d783deb483bd1ed22  gradlew
 2f18fc6abd50803de7b3a225038d284268904c9d13caa6cf81f99365dc876479  gradlew.bat

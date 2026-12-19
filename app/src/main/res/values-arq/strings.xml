@@ -2890,7 +2890,7 @@
     <string name="welcome_install_kinds_empty">لا توجد مستودعات مكونة بعد. ارجع وأضف المستودعات أولاً.</string>
     <string name="welcome_install_nsfw_title">تضمين محتوى NSFW</string>
     <string name="welcome_install_nsfw_summary">معطل افتراضياً — تتم تصفية الحزم المخصصة للبالغين من قائمة التثبيت.</string>
-    <string name="welcome_intro_app_title">Kototoro · قارئ مفتوح المصدر</string>
+    <string name="welcome_intro_app_title">Shiori · قارئ مفتوح المصدر</string>
     <string name="welcome_intro_body">Shiori هو قارئ ومشغل وسائط متعددة مفتوح المصدر. وهو يدعم نظاماً بيئياً واسعاً من إضافات المجتمع، ولكنه لا يضم أي مصادر محتوى خاصة به.</string>
     <string name="welcome_intro_concepts_title">ثلاثة مفاهيم، في 30 ثانية</string>
     <string name="welcome_intro_repo_label">مستودع</string>

@@ -2890,7 +2890,7 @@
     <string name="welcome_install_kinds_empty">Nog geen opslagplaatsen geconfigureerd. Ga terug en voeg eerst opslagplaatsen toe.</string>
     <string name="welcome_install_nsfw_title">NSFW-inhoud opnemen</string>
     <string name="welcome_install_nsfw_summary">Standaard uitgeschakeld — pakketten voor volwassenen worden gefilterd uit de installatielijst.</string>
-    <string name="welcome_intro_app_title">Kototoro · Open-source lezer</string>
+    <string name="welcome_intro_app_title">Shiori · Open-source lezer</string>
     <string name="welcome_intro_body">Shiori is een open-source multimedialezer / speler. Het ondersteunt een breed ecosysteem van community-extensies, maar bevat zelf geen inhoudsbronnen.</string>
     <string name="welcome_intro_concepts_title">Drie concepten in 30 seconden</string>
     <string name="welcome_intro_repo_label">Opslagplaats</string>

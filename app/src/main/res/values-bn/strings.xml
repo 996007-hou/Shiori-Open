@@ -2890,7 +2890,7 @@
     <string name="welcome_install_kinds_empty">এখনো কোনো রিপোজিটরি কনফিগার করা হয়নি। ফিরে গিয়ে প্রথমে রিপোজিটরি যোগ করুন।</string>
     <string name="welcome_install_nsfw_title">NSFW কন্টেন্ট অন্তর্ভুক্ত করুন</string>
     <string name="welcome_install_nsfw_summary">ডিফল্টভাবে বন্ধ — শুধুমাত্র প্রাপ্তবয়স্কদের জন্য তৈরি প্যাকেজগুলো ইনস্টলেশন তালিকা থেকে ফিল্টার করে বাদ দেওয়া হয়।</string>
-    <string name="welcome_intro_app_title">Kototoro · ওপেন-সোর্স রিডার</string>
+    <string name="welcome_intro_app_title">Shiori · ওপেন-সোর্স রিডার</string>
     <string name="welcome_intro_body">Shiori একটি ওপেন-সোর্স মাল্টিমিডিয়া রিডার/প্লেয়ার। এটি কমিউনিটি এক্সটেনশনের একটি বিশাল ইকোসিস্টেম সমর্থন করে, তবে এটি নিজস্ব কোনো কন্টেন্ট সোর্স বান্ডিল করে না।</string>
     <string name="welcome_intro_concepts_title">তিনটি ধারণা, ৩০ সেকেন্ডে</string>
     <string name="welcome_intro_repo_label">রিপোজিটরি</string>

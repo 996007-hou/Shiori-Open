@@ -2892,7 +2892,7 @@
     <string name="welcome_install_kinds_empty">هنوز هیچ مخزنی پیکربندی نشده است. ابتدا به عقب برگردید و مخازن را اضافه کنید.</string>
     <string name="welcome_install_nsfw_title">شامل محتوای نامناسب (NSFW)</string>
     <string name="welcome_install_nsfw_summary">به طور پیش‌فرض خاموش است - بسته‌های مخصوص بزرگسالان از فهرست نصب فیلتر می‌شوند.</string>
-    <string name="welcome_intro_app_title">Kototoro · کتابخوان متن‌باز</string>
+    <string name="welcome_intro_app_title">Shiori · کتابخوان متن‌باز</string>
     <string name="welcome_intro_body">Shiori یک کتابخوان و پخش‌کننده چندرسانه‌ای متن‌باز است. این برنامه از اکوسیستم گسترده‌ای از افزونه‌های انجمن پشتیبانی می‌کند، اما هیچ منبع محتوایی به‌طور پیش‌فرض در خود ندارد.</string>
     <string name="welcome_intro_concepts_title">سه مفهوم، در ۳۰ ثانیه</string>
     <string name="welcome_intro_repo_label">مخزن</string>

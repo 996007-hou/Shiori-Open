@@ -2889,7 +2889,7 @@
     <string name="welcome_install_kinds_empty">هێشتا هیچ یەدەگێک ڕێکنەخراوە. بگڕێوە دواوە و سەرەتا یەدەگەکان زیاد بکە.</string>
     <string name="welcome_install_nsfw_title">لەخۆگرتنی ناوەڕۆکی نەشیاو (NSFW)</string>
     <string name="welcome_install_nsfw_summary">لە بنەڕەتدا ناچالەکە - پاکەتە تایبەتەکان بە پێگەیشتووان لە لیستی دامەزراندن دەپاڵێورێن.</string>
-    <string name="welcome_intro_app_title">Kototoro · خوێنەری سەرچاوە کراوە</string>
+    <string name="welcome_intro_app_title">Shiori · خوێنەری سەرچاوە کراوە</string>
     <string name="welcome_intro_body">Shiori خوێنەر/یاریکەری فرەپێکهاتەی سەرچاوە کراوەیە. پشتگیری لە ژینگەیەکی فراوانی پاشکۆ کۆمەڵگەیی دەکات، بەڵام هیچ سەرچاوەیەکی ناوەڕۆکی تایبەت بە خۆی لەگەڵدا نییە.</string>
     <string name="welcome_intro_concepts_title">سێ چەمک، لە ٣٠ چرکەدا</string>
     <string name="welcome_intro_repo_label">یەدەگ</string>

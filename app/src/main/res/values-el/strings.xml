@@ -2896,7 +2896,7 @@
     <string name="welcome_install_kinds_empty">Δεν έχουν διαμορφωθεί αποθετήρια ακόμα. Ππιστρέψτε και προσθέστε αποθετήρια πρώτα.</string>
     <string name="welcome_install_nsfw_title">Συμπερίληψη περιεχομένου NSFW</string>
     <string name="welcome_install_nsfw_summary">Ανενεργό από προεπιλογή — τα πακέτα μόνο για ενηλίκους φιλτράρονται από τη λίστα εγκατάστασης.</string>
-    <string name="welcome_intro_app_title">Kototoro · Πρόγραμμα ανάγνωσης ανοιχτού κώδικα</string>
+    <string name="welcome_intro_app_title">Shiori · Πρόγραμμα ανάγνωσης ανοιχτού κώδικα</string>
     <string name="welcome_intro_body">Το Shiori είναι ένα πρόγραμμα ανάγνωσης / αναπαραγωγής πολυμέσων ανοιχτού κώδικα. Υποστηρίζει ένα ευρύ οικοσύστημα κοινοτικών επεκτάσεων, αλλά δεν περιλαμβάνει δικές του πηγές περιεχομένου.</string>
     <string name="welcome_intro_concepts_title">Τρεις έννοιες, σε 30 δευτερόλεπτα</string>
     <string name="welcome_intro_repo_label">Αποθετήριο</string>

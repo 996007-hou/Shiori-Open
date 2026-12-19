@@ -2900,7 +2900,7 @@
     <string name="welcome_install_kinds_empty">Ще не налаштовано жодного репозиторію. Поверніться назад і спочатку додайте їх.</string>
     <string name="welcome_install_nsfw_title">Включно з контентом 18+</string>
     <string name="welcome_install_nsfw_summary">Вимкнено за типом — пакети для дорослих фільтруються зі списку встановлення.</string>
-    <string name="welcome_intro_app_title">Kototoro · Читалка з відкритим кодом</string>
+    <string name="welcome_intro_app_title">Shiori · Читалка з відкритим кодом</string>
     <string name="welcome_intro_body">Shiori — це мультимедійний читач / програвач із відкритим кодом. Він підтримує широкий екообмін спільноти розширень, але не містить власних джерел контенту.</string>
     <string name="welcome_intro_concepts_title">Три поняття за 30 секунд</string>
     <string name="welcome_intro_repo_label">Репозиторій</string>

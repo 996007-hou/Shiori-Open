@@ -2890,7 +2890,7 @@
     <string name="welcome_install_kinds_empty">Encara no hi ha repositoris configurats. Torneu enrere i afegiu-ne primer.</string>
     <string name="welcome_install_nsfw_title">Inclou contingut NSFW</string>
     <string name="welcome_install_nsfw_summary">Desactivat per defecte: els paquets només per a adults es filtren de la llista d\'instal·lació.</string>
-    <string name="welcome_intro_app_title">Kototoro · Lector de codi obert</string>
+    <string name="welcome_intro_app_title">Shiori · Lector de codi obert</string>
     <string name="welcome_intro_body">Shiori és un lector/reproductor multimèdia de codi obert. Admet un ampli ecosistema d\'extensions de la comunitat, però no inclou cap font de contingut pròpia.</string>
     <string name="welcome_intro_concepts_title">Tres conceptes, en 30 segons</string>
     <string name="welcome_intro_repo_label">Repositori</string>

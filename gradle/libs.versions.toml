@@ -93,7 +93,6 @@ libarchive = "1.1.6"
 danmakuRenderEngine = "0.1.0"
 quickjsAndroid = "0.1.0"
 quickjsKt = "1.0.15"
-epublib = "0.0.1"
 injekt = "1.16.1"
 rxjava = "1.3.8"
 rxjava2 = "2.2.21"
@@ -257,7 +256,6 @@ rhino = { module = "org.mozilla:rhino", version.ref = "rhino" }
 libarchive = { module = "me.zhanghai.android.libarchive:library", version.ref = "libarchive" }
 quickjsAndroid = { module = "com.github.seven332:quickjs-android", version.ref = "quickjsAndroid" }
 quickjsKt = { module = "io.github.dokar3:quickjs-kt", version.ref = "quickjsKt" }
-epublib = { module = "com.github.ag2s20150909:EpubLib", version.ref = "epublib" }
 injekt-core = { module = "uy.kohesive.injekt:injekt-core", version.ref = "injekt" }
 rxjava = { module = "io.reactivex:rxjava", version.ref = "rxjava" }
 rxjava2 = { module = "io.reactivex.rxjava2:rxjava", version.ref = "rxjava2" }

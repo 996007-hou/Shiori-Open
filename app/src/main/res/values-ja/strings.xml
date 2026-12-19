@@ -3268,7 +3268,7 @@
     <string name="welcome_install_kinds_empty">リポジトリがまだ設定されていません。戻ってリポジトリを先に追加してください。</string>
     <string name="welcome_install_nsfw_title">NSFWコンテンツを含める</string>
     <string name="welcome_install_nsfw_summary">デフォルトではオフ — アダルト専用パッケージはインストールリストから除外されます。</string>
-    <string name="welcome_intro_app_title">Kototoro · オープンソースリーダー</string>
+    <string name="welcome_intro_app_title">Shiori · オープンソースリーダー</string>
     <string name="welcome_intro_body">Shioriはオープンソースのマルチメディアリーダー / プレーヤーです。コミュニティ拡張機能の幅広いエコシステムをサポートしていますが、コンテンツソース自体はバンドルされていません。</string>
     <string name="welcome_intro_concepts_title">3つのコンセプトを30秒で</string>
     <string name="welcome_intro_repo_label">リポジトリ</string>

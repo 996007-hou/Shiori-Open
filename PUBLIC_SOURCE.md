@@ -10,3 +10,7 @@
 ## 本地准备 Android C++ 运行库
 
 从 [Android NDK](https://developer.android.com/ndk/downloads/revision_history) 解包官方 r28。在仓库根目录运行 `python scripts/prepare_ndk_libcxx.py --ndk <NDK目录> --output app/src/main/jniLibs --abi arm64-v8a`。脚本检查官方文件的 SHA-256 并避免覆盖不同的文件。这个步骤处理 C++ 运行库来源，完整 Android 构建仍需其他构建输入。
+
+Android 图标和小组件预览在源码快照中复用已有矢量图，省略的上游图片不会作为构建输入恢复。
+
+公开源码已改用项目内共享 EPUB 读取器。2.6.9 内部签名候选 APK 仍对应先前构建。
