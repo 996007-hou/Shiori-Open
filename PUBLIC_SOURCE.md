@@ -6,3 +6,7 @@
 - 部分代码和文档引用省略的资产。直接构建完整应用及运行依赖相应样本的测试会失败。恢复可公开构建需要重新取得已核对的依赖、补齐可公开的替代素材，并处理发行依赖审查中的未确认条款。
 - 此包没有漫画、小说或视频文件，也没有附加第三方依赖的源码压缩包。项目的内容政策和上游署名保留在原有文档中。
 - 现有完整 Android APK 与本快照分开管理。它包含需要复核分发授权的组件，详见 docs/ANDROID_DEPENDENCY_AUDIT.md。
+
+## 本地准备 Android C++ 运行库
+
+从 [Android NDK](https://developer.android.com/ndk/downloads/revision_history) 解包官方 r28。在仓库根目录运行 `python scripts/prepare_ndk_libcxx.py --ndk <NDK目录> --output app/src/main/jniLibs --abi arm64-v8a`。脚本检查官方文件的 SHA-256 并避免覆盖不同的文件。这个步骤处理 C++ 运行库来源，完整 Android 构建仍需其他构建输入。
