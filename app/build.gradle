@@ -545,7 +545,7 @@ dependencies {
 	implementation libs.gson
 	// TVBox spider settings commonly render login/cookie QR codes through the host ABI.
 	implementation libs.zxing.core
-	implementation libs.google.play.services.auth
+
 
 	// Foldable/Window layout
 	implementation libs.androidx.window
@@ -631,12 +631,12 @@ dependencies {
 	implementation libs.libass.media
 	implementation libs.bytedance.danmaku.render.engine
 	implementation libs.nanohttpd
-	implementation libs.mlkit.text.recognition
-	implementation libs.mlkit.text.recognition.japanese
-	implementation libs.mlkit.text.recognition.chinese
-	implementation libs.mlkit.text.recognition.korean
-	implementation libs.mlkit.translate
-	implementation libs.mlkit.language.id
+
+
+
+
+
+
 	implementation libs.onnxruntime.android
 	implementation libs.opencv.android
 	implementation libs.djl.tokenizers
@@ -653,7 +653,7 @@ dependencies {
 	implementation libs.cryptography.core
 	implementation libs.cryptography.provider.optimal
 	implementation libs.djl.sentencepiece
-	implementation 'com.github.akari39:RealCUGAN-ncnn-Android:1.1'
+
 
 	implementation libs.acra.dialog
 

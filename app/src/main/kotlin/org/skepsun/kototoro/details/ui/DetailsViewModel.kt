@@ -76,7 +76,6 @@ import org.skepsun.kototoro.core.prefs.TriStateOption
 import org.skepsun.kototoro.core.prefs.observeAsFlow
 import org.skepsun.kototoro.core.prefs.observeAsStateFlow
 import org.skepsun.kototoro.core.ui.util.ReversibleAction
-import org.skepsun.kototoro.core.util.ext.awaitCancellable
 import org.skepsun.kototoro.core.util.ext.call
 import org.skepsun.kototoro.core.util.ext.computeSize
 import org.skepsun.kototoro.core.util.ext.onEachWhile
@@ -4323,48 +4322,10 @@ class DetailsViewModel @Inject constructor(
         clearInMemoryTranslationState()
     }
 
-    private suspend fun translateViaMlKit(text: String, sourceLang: String, targetLang: String): String {
-        val resolvedSource = if (sourceLang.trim().lowercase() == "auto") {
-            detectLanguageViaMlKit(text) ?: "en"
-        } else {
-            sourceLang
-        }
-        val mlSource = resolveMlKitLang(resolvedSource) ?: return ""
-        val mlTarget = resolveMlKitLang(targetLang) ?: return ""
+    private suspend fun translateViaMlKit(text: String, sourceLang: String, targetLang: String): String =
+        throw UnsupportedOperationException("Google offline translation is unavailable in this build")
 
-        val options = com.google.mlkit.nl.translate.TranslatorOptions.Builder()
-            .setSourceLanguage(mlSource)
-            .setTargetLanguage(mlTarget)
-            .build()
-        val translator = com.google.mlkit.nl.translate.Translation.getClient(options)
-        return try {
-            withTimeout(60_000) {
-                translator.downloadModelIfNeeded().awaitCancellable()
-            }
-            withTimeout(15_000) {
-                translator.translate(text).awaitCancellable()
-            }
-        } finally {
-            translator.close()
-        }
-    }
-
-    private suspend fun detectLanguageViaMlKit(text: String): String? {
-        return try {
-            val identifier = com.google.mlkit.nl.languageid.LanguageIdentification.getClient()
-            val lang = withTimeout(5_000) {
-                identifier.identifyLanguage(text).awaitCancellable()
-            }
-            if (lang == "und") null else lang
-        } catch (_: Exception) {
-            null
-        }
-    }
-
-    private fun resolveMlKitLang(lang: String): String? {
-        val normalized = lang.trim().lowercase().replace("-", "_")
-        return com.google.mlkit.nl.translate.TranslateLanguage.fromLanguageTag(normalized)
-    }
+    private suspend fun detectLanguageViaMlKit(text: String): String? = null
 
     private fun restorePersistedTranslation(details: ContentDetails) {
         val content = details.toContent()

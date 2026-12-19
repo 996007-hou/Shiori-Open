@@ -17,3 +17,18 @@ Cloudstream 重建见 scripts/build_cloudstream_runtime.sh；Tsuki 由 app/build
 ## Kermit Android release 依赖
 
 正式构建使用 Maven Central 的 co.touchlab:kermit-android:2.0.8 与 co.touchlab:kermit-core-android:2.0.8（Apache-2.0）。两个 AAR 及 sources JAR 均已比对官方 Gradle 模块元数据中的 SHA-256，源码 JAR 保存在发行准备附件。
+
+
+## 公开 Android 发行候选新增归档
+
+以下源码归档对应候选使用的 GPL 组件及 Nextlib 官方 FFmpeg 构建脚本中的版本。实际二进制复现仍需进一步验证。
+
+| 归档文件 | 上游 | SHA-256 |
+| --- | --- | --- |
+| NiceHttp-0.4.18.tar.gz | Blatzar/NiceHttp 0.4.18 | ee6eef081959e87be3141fd01a2023db4bc142de64a78405b41ef1f5f1fa0e33 |
+| OAuth2-RPC-1.0.2.tar.gz | UsagiApp/OAuth2-RPC 1.0.2 | ca8c3e8ba526e3de56354a267aa6513dc34855212c6ff0f356dd4114915ef765 |
+| NewPipeExtractor-v0.26.3.tar.gz | TeamNewPipe/NewPipeExtractor v0.26.3 | 4b8dfaf7073248eab1fd137b5f2469688984ef0c10d675e8a551b104b1ec34b3 |
+| nextlib-v1.9.3-0.12.0.tar.gz | anilbeesetti/nextlib v1.9.3-0.12.0 | 0a817b794be2c706847e2f160bf6749139e053dc5b30f52fdaffaa7348b32f1 |
+| ffmpeg-6.0.tar.gz | FFmpeg 6.0 | f4ccf961403752c93961927715f524576d1f4dd02cd76d8c76aed3bbe6686656 |
+| libvpx-1.13.0.tar.gz | WebM libvpx v1.13.0 | cb2a393c9c1fae7aba76b950bb0ad393ba105409fe1a147ccd61b0aaa1501066 |
+| mbedtls-3.4.1.tar.gz | Mbed TLS v3.4.1 | a420fcf7103e54e775c383e3751729b8fb2dcd087f6165befd13f28315f754f5 |

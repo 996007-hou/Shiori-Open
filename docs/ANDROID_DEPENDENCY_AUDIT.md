@@ -10,3 +10,18 @@
 - 本地原生二进制单独登记于[原生依赖来源](NATIVE_PROVENANCE.md)。继承的 libc++ 运行库与官方 r28 发行包不匹配，须继续确认精确来源或替换后验证兼容性。
 
 这份资料用于审核候选版本。签名和编译成功属于技术验证，公开 APK 还需完成上述分发审查。
+
+
+## 公开 Android 发行候选的变更
+
+- 移除了 Google ML Kit 与 Play Services Auth 直接依赖，Google OCR、离线翻译及 Google Drive 授权调用显式停止使用。
+- 移除了没有代码调用的 RealCUGAN-ncnn-Android 1.1 依赖，随该 AAR 打包的预置模型不再作为构建输入。
+- 此候选沿用已验证的共享 EPUB 实现及官方 NDK r28 ARM64 运行库。
+- 已取得 NiceHttp、OAuth2-RPC、NewPipeExtractor、Nextlib 的固定版本源代码及 Nextlib 构建脚本指定的 FFmpeg、libvpx 和 Mbed TLS 源码。见 [对应源码归档](DEPENDENCY_SOURCE_ARCHIVES.md)。
+
+以上是发行候选的输入变更；需检查最终 APK 的实际内容、签名、运行状态及对应源码交付。
+
+
+### 候选 APK 技术验证
+
+ARM64 Release 构建成功，签名方案 v2/v3 均验证通过，证书与之前签发的 Shiori 2.6.9 一致。APK ZIP 完整性及 16 KB 对齐通过。最终依赖报告未发现 Google ML Kit、Play Services、EpubLib 或 RealCUGAN-ncnn-Android；APK 未发现这些库的原生实现或预置模型文件。按常见媒体扩展名检查也未发现漫画、电子书或视频归档。真机启动和实际使用尚未验证。

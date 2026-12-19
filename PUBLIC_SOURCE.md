@@ -28,10 +28,21 @@ gradle :app:assembleDebug -PshioriArm64Only=true
 
 该脚本从固定版本的上游下载或使用已校验的本地缓存，验证 Cloudstream、jlibtorrent、ncnn、官方 libc++ 和 DJL 的 SHA-256。Cloudstream 对应的上游源码提交及本地重建方法见 [依赖源码说明](docs/DEPENDENCY_SOURCE_ARCHIVES.md)。Gradle 另会解析公开 Maven 仓库的编译依赖。
 
-输出在 app/build/outputs/apk/debug/。该构建用于开发验证，仍包含当前未完成公开分发审查的 SDK 或模型。暂勿重新分发生成的 APK。公开发行所需的依赖隔离及审核见 [依赖审查](docs/ANDROID_DEPENDENCY_AUDIT.md)。
+输出在 app/build/outputs/apk/debug/。该命令生成开发包。Google OCR、Google 离线翻译、Google Drive 授权及未确认授权的预置超分模型已从公开构建输入中移除，详见 [依赖审查](docs/ANDROID_DEPENDENCY_AUDIT.md)。
 
 ### 构建验证
 
 已从独立检出的公开源码副本补齐固定版本输入，使用官方 NDK r28 的 ARM64 libc++，执行 :app:assembleDebug 并成功生成 APK。该结果使用本地缓存的 Gradle 依赖，尚未在无缓存的其他计算机复现。发行授权审查仍适用于生成的 APK。
 
 准备脚本支持 --cache 复用已下载输入，以及 --djl-native-dir 使用官方的四个 ABI 的 libdjl_tokenizer.so（目录结构见脚本）。所有对应文件均检查固定 SHA-256。
+
+
+## Android ARM64 Release 构建
+
+使用相同依赖准备步骤，执行：
+
+```sh
+gradle :app:assembleRelease -PshioriArm64Only=true
+```
+
+ARM64 安装包在 `app/build/outputs/apk/release/app-arm64-v8a-release-unsigned.apk`。发行者使用自己的 Android 签名配置签名，官方 Shiori 的私有发行密钥不随源码提供。候选发行包已完成 R8 构建、APK v2/v3 签名、16 KB ZIP 对齐、包名与 ABI 检查，并核对依赖报告和资源中不存在上述移除组件。已安装私人版本的设备未覆盖更新，真机运行仍需验证。
