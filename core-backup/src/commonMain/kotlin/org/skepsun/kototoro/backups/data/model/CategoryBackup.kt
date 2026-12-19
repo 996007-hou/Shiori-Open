@@ -1,0 +1,42 @@
+// Shiori change (Kototoro devel fork): carry is_vault so backups preserve the private vault category.
+package org.skepsun.kototoro.backups.data.model
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import org.skepsun.kototoro.favourites.data.FavouriteCategoryEntity
+
+@Serializable
+class CategoryBackup(
+    @SerialName("category_id") val categoryId: Int,
+    @SerialName("created_at") val createdAt: Long,
+    @SerialName("sort_key") val sortKey: Int,
+    @SerialName("title") val title: String,
+    @SerialName("order") val order: String = BACKUP_DEFAULT_CATEGORY_ORDER,
+    @SerialName("track") val track: Boolean = true,
+    @SerialName("show_in_lib") val isVisibleInLibrary: Boolean = true,
+    @SerialName("is_vault") val isVault: Boolean = false,
+) {
+
+    constructor(entity: FavouriteCategoryEntity) : this(
+        categoryId = entity.categoryId,
+        createdAt = entity.createdAt,
+        sortKey = entity.sortKey,
+        title = entity.title,
+        order = entity.order,
+        track = entity.track,
+        isVisibleInLibrary = entity.isVisibleInLibrary,
+        isVault = entity.isVault,
+    )
+
+    fun toEntity() = FavouriteCategoryEntity(
+        categoryId = categoryId,
+        createdAt = createdAt,
+        sortKey = sortKey,
+        title = title,
+        order = order,
+        track = track,
+        isVisibleInLibrary = isVisibleInLibrary,
+        deletedAt = 0L,
+        isVault = isVault,
+    )
+}

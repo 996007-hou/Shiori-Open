@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shiori fork icon (original artwork for this fork; not derived from upstream
+     Kototoro icons). Outline bookmark on adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillType="evenOdd"
+        android:fillColor="#FFF6E8"
+        android:pathData="M38,26 h32 a6,6 0 0 1 6,6 v48 l-22,-14 l-22,14 v-48 a6,6 0 0 1 6,-6 z M46,34 h16 v27 l-8,-5 l-8,5 z" />
+</vector>

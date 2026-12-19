@@ -1,0 +1,514 @@
+﻿Group,Artifact,Version,License from metadata,License URL,Evidence
+ai.djl,api,0.38.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0,POM
+ai.djl.huggingface,tokenizers,0.38.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0,POM
+ai.djl.sentencepiece,sentencepiece,0.38.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0,POM
+androidx.activity,activity,1.12.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.activity,activity-compose,1.12.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.activity,activity-ktx,1.12.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.annotation,annotation,1.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.annotation,annotation-experimental,1.5.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.annotation,annotation-jvm,1.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.appcompat,appcompat,1.7.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.appcompat,appcompat-resources,1.7.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.arch.core,core-common,2.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.arch.core,core-runtime,2.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.autofill,autofill,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.biometric,biometric,1.4.0-alpha04,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.cardview,cardview,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.collection,collection,1.6.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.collection,collection-jvm,1.6.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.collection,collection-ktx,1.6.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose,compose-bom,2026.11.01,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.animation,animation,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.animation,animation-android,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.animation,animation-core,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.animation,animation-core-android,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.foundation,foundation,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.foundation,foundation-android,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.foundation,foundation-layout,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.foundation,foundation-layout-android,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.material,material-icons-core,1.7.8,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.material,material-icons-core-android,1.7.8,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.material,material-icons-extended,1.7.8,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.material,material-icons-extended-android,1.7.8,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.material,material-ripple,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.material,material-ripple-android,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.material3,material3,1.5.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.material3,material3-android,1.5.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.material3,material3-ripple,1.5.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.material3,material3-ripple-android,1.5.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.runtime,runtime,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.runtime,runtime-android,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.runtime,runtime-annotation,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.runtime,runtime-annotation-android,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.runtime,runtime-retain,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.runtime,runtime-retain-android,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.runtime,runtime-saveable,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.runtime,runtime-saveable-android,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.ui,ui,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.ui,ui-android,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.ui,ui-geometry,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.ui,ui-geometry-android,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.ui,ui-graphics,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.ui,ui-graphics-android,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.ui,ui-text,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.ui,ui-text-android,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.ui,ui-text-google-fonts,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.ui,ui-tooling-preview,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.ui,ui-tooling-preview-android,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.ui,ui-unit,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.ui,ui-unit-android,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.ui,ui-util,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.compose.ui,ui-util-android,1.13.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.concurrent,concurrent-futures,1.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.concurrent,concurrent-futures-ktx,1.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.constraintlayout,constraintlayout,2.2.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.constraintlayout,constraintlayout-core,1.1.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.coordinatorlayout,coordinatorlayout,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.core,core,1.19.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.core,core-ktx,1.19.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.core,core-remoteviews,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.core,core-viewtree,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.cursoradapter,cursoradapter,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.customview,customview,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.customview,customview-poolingcontainer,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.databinding,viewbinding,9.3.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.datastore,datastore,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.datastore,datastore-core,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.datastore,datastore-preferences,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.datastore,datastore-preferences-core,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.documentfile,documentfile,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.drawerlayout,drawerlayout,1.1.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.dynamicanimation,dynamicanimation,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.emoji2,emoji2,1.7.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.emoji2,emoji2-views-helper,1.7.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.exifinterface,exifinterface,1.4.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.fragment,fragment,1.8.9,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.fragment,fragment-ktx,1.8.9,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.glance,glance,1.1.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.glance,glance-appwidget,1.1.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.glance,glance-appwidget-external-protobuf,1.1.1,BSD-3-Clause,https://opensource.org/licenses/BSD-3-Clause,POM
+androidx.glance,glance-appwidget-proto,1.1.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.graphics,graphics-path,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.graphics,graphics-shapes,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.graphics,graphics-shapes-android,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.hilt,hilt-common,1.3.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.hilt,hilt-lifecycle-viewmodel,1.3.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.hilt,hilt-lifecycle-viewmodel-compose,1.3.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.hilt,hilt-navigation-compose,1.3.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.hilt,hilt-work,1.3.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.interpolator,interpolator,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-common,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-common-java8,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-common-jvm,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-livedata,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-livedata-core,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-livedata-core-ktx,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-livedata-ktx,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-process,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-runtime,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-runtime-android,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-runtime-compose,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-runtime-compose-android,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-runtime-ktx,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-runtime-ktx-android,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-service,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-viewmodel,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-viewmodel-android,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-viewmodel-compose,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-viewmodel-compose-android,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-viewmodel-ktx,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-viewmodel-navigation3,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-viewmodel-navigation3-android,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-viewmodel-savedstate,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.lifecycle,lifecycle-viewmodel-savedstate-android,2.10.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.loader,loader,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.media3,media3-common,1.9.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.media3,media3-container,1.9.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.media3,media3-database,1.9.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.media3,media3-datasource,1.9.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.media3,media3-datasource-okhttp,1.9.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.media3,media3-decoder,1.9.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.media3,media3-effect,1.9.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.media3,media3-exoplayer,1.9.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.media3,media3-exoplayer-dash,1.9.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.media3,media3-exoplayer-hls,1.9.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.media3,media3-extractor,1.9.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.media3,media3-ui,1.9.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.navigation,navigation-common,2.9.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.navigation,navigation-common-android,2.9.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.navigation,navigation-compose,2.9.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.navigation,navigation-compose-android,2.9.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.navigation,navigation-runtime,2.9.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.navigation,navigation-runtime-android,2.9.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.navigation3,navigation3-runtime,1.1.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.navigation3,navigation3-runtime-android,1.1.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.navigation3,navigation3-ui,1.1.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.navigation3,navigation3-ui-android,1.1.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.navigationevent,navigationevent,1.1.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.navigationevent,navigationevent-android,1.1.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.navigationevent,navigationevent-compose,1.1.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.navigationevent,navigationevent-compose-android,1.1.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.paging,paging-common,3.5.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.paging,paging-common-android,3.5.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.paging,paging-common-ktx,3.5.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.paging,paging-compose,3.5.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.paging,paging-compose-android,3.5.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.paging,paging-runtime,3.5.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.preference,preference,1.2.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.preference,preference-ktx,1.2.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.profileinstaller,profileinstaller,1.4.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.recyclerview,recyclerview,1.4.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.resourceinspection,resourceinspection-annotation,1.0.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.room,room-common,2.8.4,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.room,room-common-jvm,2.8.4,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.room,room-ktx,2.8.4,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.room,room-paging,2.8.4,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.room,room-paging-android,2.8.4,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.room,room-runtime,2.8.4,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.room,room-runtime-android,2.8.4,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.savedstate,savedstate,1.5.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.savedstate,savedstate-android,1.5.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.savedstate,savedstate-compose,1.5.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.savedstate,savedstate-compose-android,1.5.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.savedstate,savedstate-ktx,1.5.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.slidingpanelayout,slidingpanelayout,1.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.sqlite,sqlite,2.6.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.sqlite,sqlite-android,2.6.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.sqlite,sqlite-framework,2.6.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.sqlite,sqlite-framework-android,2.6.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.startup,startup-runtime,1.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.swiperefreshlayout,swiperefreshlayout,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.tracing,tracing,1.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.tracing,tracing-ktx,1.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.transition,transition,1.6.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.transition,transition-ktx,1.6.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.vectordrawable,vectordrawable,1.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.vectordrawable,vectordrawable-animated,1.2.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.versionedparcelable,versionedparcelable,1.1.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.viewpager,viewpager,1.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.viewpager2,viewpager2,1.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.webkit,webkit,1.16.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.window,window,1.5.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.window,window-core,1.5.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.window,window-core-android,1.5.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.work,work-runtime,2.10.5,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+androidx.work,work-runtime-ktx,2.10.5,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+ch.acra,acra-core,5.13.1,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+ch.acra,acra-dialog,5.13.1,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+co.touchlab,kermit,2.0.8,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+co.touchlab,kermit-android,2.0.8,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+co.touchlab,kermit-core,2.0.8,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+co.touchlab,kermit-core-android,2.0.8,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+co.touchlab,stately-concurrency,2.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+co.touchlab,stately-concurrency-jvm,2.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+co.touchlab,stately-concurrent-collections,2.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+co.touchlab,stately-concurrent-collections-jvm,2.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+co.touchlab,stately-strict,2.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+co.touchlab,stately-strict-jvm,2.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.airbnb.android,lottie,6.6.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0,POM
+com.caverock,androidsvg-aar,1.4,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.fasterxml.jackson,jackson-bom,2.15.2,"Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.fasterxml.jackson.core,jackson-annotations,2.15.2,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.fasterxml.jackson.core,jackson-core,2.15.2,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.fasterxml.jackson.core,jackson-databind,2.15.2,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.fasterxml.jackson.module,jackson-module-kotlin,2.15.2,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.fleeksoft.charset,charset,0.0.5,Apache-2.0,https://opensource.org/licenses/Apache-2.0,POM
+com.fleeksoft.charset,charset-android,0.0.5,Apache-2.0,https://opensource.org/licenses/Apache-2.0,POM
+com.fleeksoft.io,io,0.0.5,Apache-2.0,https://opensource.org/licenses/Apache-2.0,POM
+com.fleeksoft.io,io-android,0.0.5,Apache-2.0,https://opensource.org/licenses/Apache-2.0,POM
+com.fleeksoft.io,io-core,0.0.5,Apache-2.0,https://opensource.org/licenses/Apache-2.0,POM
+com.fleeksoft.io,io-core-android,0.0.5,Apache-2.0,https://opensource.org/licenses/Apache-2.0,POM
+com.fleeksoft.io,kotlinx-io,0.0.5,Apache-2.0,https://opensource.org/licenses/Apache-2.0,POM
+com.fleeksoft.io,kotlinx-io-android,0.0.5,Apache-2.0,https://opensource.org/licenses/Apache-2.0,POM
+com.github.Blatzar,NiceHttp,0.4.18,GNU General Public License v3.0,https://api.github.com/licenses/gpl-3.0,POM
+com.github.TeamNewPipe,nanojson,e9d656ddb49a412a5a0a5d5ef20ca7ef09549996,Apache-2.0,https://github.com/TeamNewPipe/nanojson/blob/e9d656ddb49a412a5a0a5d5ef20ca7ef09549996/src/main/java/com/grack/nanojson/JsonParser.java,pinned Java source file headers; package-info is Javadoc only
+com.github.UsagiApp,OAuth2-RPC,1.0.2,GNU General Public License v3.0,https://api.github.com/licenses/gpl-3.0,POM
+com.github.ag2s20150909,EpubLib,0.0.1,,,manual review
+com.github.akari39,RealCUGAN-ncnn-Android,1.1,MIT License,https://api.github.com/licenses/mit,POM
+com.github.bytedance,danmaku-render-engine,0.1.0,Apache-2.0,https://github.com/bytedance/DanmakuRenderEngine/blob/v0.1.0/LICENSE,upstream license at pinned version
+com.github.mihon,unifile,08f224c8f9,Apache License 2.0,https://www.apache.org/licenses/LICENSE-2.0,POM
+com.github.mihonapp,image-decoder,e03b81e18a,MPL-2.0,https://github.com/mihonapp/image-decoder/blob/e03b81e18a/LICENSE,upstream license at pinned version
+com.github.solkin,disk-lru-cache,1.5,MIT,https://github.com/solkin/disk-lru-cache/blob/v1.5/LICENSE,upstream license at pinned version
+com.github.teamnewpipe,NewPipeExtractor,v0.26.3,GNU General Public License v3.0 or later,https://www.gnu.org/licenses/gpl-3.0.txt,POM
+com.github.yalantis,ucrop,2.2.8,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0,POM
+com.google.accompanist,accompanist-drawablepainter,0.37.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.android.datatransport,transport-api,2.2.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.android.datatransport,transport-backend-cct,2.3.3,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.android.datatransport,transport-runtime,2.2.6,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.android.gms,play-services-auth,21.6.0,Android Software Development Kit License,https://developer.android.com/studio/terms.html,POM
+com.google.android.gms,play-services-auth-api-phone,18.0.2,Android Software Development Kit License,https://developer.android.com/studio/terms.html,POM
+com.google.android.gms,play-services-auth-base,18.0.10,Android Software Development Kit License,https://developer.android.com/studio/terms.html,POM
+com.google.android.gms,play-services-base,18.5.0,Android Software Development Kit License,https://developer.android.com/studio/terms.html,POM
+com.google.android.gms,play-services-basement,18.9.0,Android Software Development Kit License,https://developer.android.com/studio/terms.html,POM
+com.google.android.gms,play-services-fido,20.0.1,Android Software Development Kit License,https://developer.android.com/studio/terms.html,POM
+com.google.android.gms,play-services-mlkit-text-recognition,19.0.1,ML Kit Terms of Service,https://developers.google.com/ml-kit/terms,POM
+com.google.android.gms,play-services-mlkit-text-recognition-chinese,16.0.1,ML Kit Terms of Service,https://developers.google.com/ml-kit/terms,POM
+com.google.android.gms,play-services-mlkit-text-recognition-common,19.1.0,ML Kit Terms of Service,https://developers.google.com/ml-kit/terms,POM
+com.google.android.gms,play-services-mlkit-text-recognition-japanese,16.0.1,ML Kit Terms of Service,https://developers.google.com/ml-kit/terms,POM
+com.google.android.gms,play-services-mlkit-text-recognition-korean,16.0.1,ML Kit Terms of Service,https://developers.google.com/ml-kit/terms,POM
+com.google.android.gms,play-services-tasks,18.2.0,Android Software Development Kit License,https://developer.android.com/studio/terms.html,POM
+com.google.android.material,material,1.14.0-alpha05,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.android.odml,image,1.0.0-beta1,Android Software Development Kit License,https://developer.android.com/studio/terms.html,POM
+com.google.auto,auto-common,1.2.1,Apache 2.0,http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.auto.service,auto-service,1.1.1,Apache 2.0,http://www.apache.org/licenses/LICENSE-2.0.txt,parent POM
+com.google.auto.service,auto-service-annotations,1.1.1,Apache 2.0,http://www.apache.org/licenses/LICENSE-2.0.txt,parent POM
+com.google.code.findbugs,jsr305,3.0.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.code.gson,gson,2.13.2,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.dagger,dagger,2.60.1,Apache 2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.dagger,dagger-lint-aar,2.60.1,Apache 2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.dagger,hilt-android,2.60.1,Apache 2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.dagger,hilt-core,2.60.1,Apache 2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.errorprone,error_prone_annotations,2.48.0,Apache 2.0,http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.firebase,firebase-annotations,16.0.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.firebase,firebase-components,16.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.firebase,firebase-encoders,16.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.firebase,firebase-encoders-json,17.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.guava,failureaccess,1.0.3,"Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,parent POM
+com.google.guava,guava,33.4.8-android,"Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,parent POM
+com.google.guava,listenablefuture,9999.0-empty-to-avoid-conflict-with-guava,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,parent POM
+com.google.j2objc,j2objc-annotations,3.0.0,"Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.google.mlkit,common,18.11.0,ML Kit Terms of Service,https://developers.google.com/ml-kit/terms,POM
+com.google.mlkit,language-id,17.0.5,ML Kit Terms of Service,https://developers.google.com/ml-kit/terms,POM
+com.google.mlkit,language-id-common,16.1.0,ML Kit Terms of Service,https://developers.google.com/ml-kit/terms,POM
+com.google.mlkit,text-recognition,16.0.1,ML Kit Terms of Service,https://developers.google.com/ml-kit/terms,POM
+com.google.mlkit,text-recognition-bundled-common,17.0.0,ML Kit Terms of Service,https://developers.google.com/ml-kit/terms,POM
+com.google.mlkit,text-recognition-chinese,16.0.1,ML Kit Terms of Service,https://developers.google.com/ml-kit/terms,POM
+com.google.mlkit,text-recognition-japanese,16.0.1,ML Kit Terms of Service,https://developers.google.com/ml-kit/terms,POM
+com.google.mlkit,text-recognition-korean,16.0.1,ML Kit Terms of Service,https://developers.google.com/ml-kit/terms,POM
+com.google.mlkit,translate,17.0.3,ML Kit Terms of Service,https://developers.google.com/ml-kit/terms,POM
+com.google.mlkit,vision-common,17.3.0,ML Kit Terms of Service,https://developers.google.com/ml-kit/terms,POM
+com.google.mlkit,vision-interfaces,16.3.0,ML Kit Terms of Service,https://developers.google.com/ml-kit/terms,POM
+com.google.protobuf,protobuf-javalite,4.35.0,BSD-3-Clause,https://opensource.org/licenses/BSD-3-Clause,parent POM
+com.google.zxing,core,3.5.4,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,parent POM
+com.hannesdorfmann,adapterdelegates4,4.3.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.hannesdorfmann,adapterdelegates4-kotlin-dsl,4.3.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.hannesdorfmann,adapterdelegates4-kotlin-dsl-viewbinding,4.3.2,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.jayway.jsonpath,json-path,2.8.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.microsoft.onnxruntime,onnxruntime-android,1.24.3,MIT License,https://opensource.org/licenses/MIT,POM
+com.squareup.okhttp3,okhttp,5.4.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.squareup.okhttp3,okhttp-android,5.4.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.squareup.okhttp3,okhttp-brotli,5.4.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.squareup.okhttp3,okhttp-dnsoverhttps,5.4.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.squareup.okhttp3,okhttp-tls,5.4.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.squareup.okhttp3,okhttp-zstd,5.4.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.squareup.okio,okio,3.17.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.squareup.okio,okio-jvm,3.17.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.squareup.zstd,zstd-kmp,0.4.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.squareup.zstd,zstd-kmp-android,0.4.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.squareup.zstd,zstd-kmp-okio,0.4.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+com.squareup.zstd,zstd-kmp-okio-android,0.4.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+commons-codec,commons-codec,1.19.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,parent POM
+commons-io,commons-io,2.20.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,parent POM
+dev.drewhamilton.poko,poko-annotations,0.18.7,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.drewhamilton.poko,poko-annotations-jvm,0.18.7,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-bigint,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-bigint-jvm,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-bom,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-core,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-core-jvm,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-provider-base,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-provider-base-jvm,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-provider-jdk,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-provider-jdk-jvm,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-provider-optimal,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-provider-optimal-jvm,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-random,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-random-jvm,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-serialization-asn1,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-serialization-asn1-jvm,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-serialization-asn1-modules,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-serialization-asn1-modules-jvm,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-serialization-pem,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+dev.whyoleg.cryptography,cryptography-serialization-pem-jvm,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+fr.acinq.secp256k1,secp256k1-kmp,0.15.0,Apache License v2.0,https://www.apache.org/licenses/LICENSE-2.0,POM
+fr.acinq.secp256k1,secp256k1-kmp-jni-android,0.15.0,Apache License v2.0,https://www.apache.org/licenses/LICENSE-2.0,POM
+fr.acinq.secp256k1,secp256k1-kmp-jni-common,0.15.0,Apache License v2.0,https://www.apache.org/licenses/LICENSE-2.0,POM
+fr.acinq.secp256k1,secp256k1-kmp-jvm,0.15.0,Apache License v2.0,https://www.apache.org/licenses/LICENSE-2.0,POM
+io.coil-kt.coil3,coil,3.4.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.coil-kt.coil3,coil-android,3.4.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.coil-kt.coil3,coil-compose,3.4.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.coil-kt.coil3,coil-compose-android,3.4.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.coil-kt.coil3,coil-compose-core,3.4.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.coil-kt.coil3,coil-compose-core-android,3.4.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.coil-kt.coil3,coil-core,3.4.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.coil-kt.coil3,coil-core-android,3.4.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.coil-kt.coil3,coil-gif,3.4.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.coil-kt.coil3,coil-network-core,3.4.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.coil-kt.coil3,coil-network-core-android,3.4.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.coil-kt.coil3,coil-network-okhttp,3.4.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.coil-kt.coil3,coil-network-okhttp-android,3.4.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.coil-kt.coil3,coil-svg,3.4.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.coil-kt.coil3,coil-svg-android,3.4.0,"The Apache License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.github.anilbeesetti,nextlib-media3ext,1.9.3-0.12.0,GNU General Public License v3.0,https://www.gnu.org/licenses/gpl-3.0.html,POM
+io.github.dokar3,quickjs-kt,1.0.15,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.github.dokar3,quickjs-kt-android,1.0.15,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.github.ireaderorg,ksoup,0.2.5,Mozilla Public License 2.0,https://www.mozilla.org/en-US/MPL/2.0/,POM
+io.github.ireaderorg,ksoup-android,0.2.5,Mozilla Public License 2.0,https://www.mozilla.org/en-US/MPL/2.0/,POM
+io.github.ireaderorg,ksoup-io,0.2.5,Mozilla Public License 2.0,https://www.mozilla.org/en-US/MPL/2.0/,POM
+io.github.ireaderorg,ksoup-io-android,0.2.5,Mozilla Public License 2.0,https://www.mozilla.org/en-US/MPL/2.0/,POM
+io.github.ireaderorg,ksoup-kotlinx,0.2.5,Mozilla Public License 2.0,https://www.mozilla.org/en-US/MPL/2.0/,POM
+io.github.ireaderorg,ksoup-kotlinx-android,0.2.5,Mozilla Public License 2.0,https://www.mozilla.org/en-US/MPL/2.0/,POM
+io.github.ireaderorg,ksoup-network,0.2.5,Mozilla Public License 2.0,https://www.mozilla.org/en-US/MPL/2.0/,POM
+io.github.ireaderorg,ksoup-network-android,0.2.5,Mozilla Public License 2.0,https://www.mozilla.org/en-US/MPL/2.0/,POM
+io.github.ireaderorg,source-api,1.5.1,Mozilla Public License 2.0,https://www.mozilla.org/en-US/MPL/2.0/,POM
+io.github.ireaderorg,source-api-android,1.5.1,Mozilla Public License 2.0,https://www.mozilla.org/en-US/MPL/2.0/,POM
+io.github.kyant0,shapes,1.2.0,"The Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.github.kyant0,shapes-android,1.2.0,"The Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.github.peerless2012,ass-kt,0.5.1,MIT License,https://www.mit-license.org,POM
+io.github.peerless2012,ass-media,0.5.1,MIT License,https://www.mit-license.org,POM
+io.insert-koin,koin-core,4.1.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.insert-koin,koin-core-jvm,4.1.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-client-android,3.3.2,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-client-android-jvm,3.3.2,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-client-content-negotiation,3.3.2,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-client-content-negotiation-jvm,3.3.2,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-client-core,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-client-core-jvm,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-client-okhttp,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-client-okhttp-jvm,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-events,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-events-jvm,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-http,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-http-cio,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-http-cio-jvm,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-http-jvm,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-io,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-io-jvm,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-network,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-network-jvm,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-serialization,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-serialization-gson,3.3.2,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-serialization-gson-jvm,3.3.2,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-serialization-jvm,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-serialization-kotlinx,3.3.2,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-serialization-kotlinx-json,3.3.2,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-serialization-kotlinx-json-jvm,3.3.2,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-serialization-kotlinx-jvm,3.3.2,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-sse,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-sse-jvm,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-utils,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-utils-jvm,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-websocket-serialization,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-websocket-serialization-jvm,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-websockets,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.ktor,ktor-websockets-jvm,3.5.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.reactivex,rxjava,1.3.8,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.reactivex.rxjava2,rxjava,2.2.21,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+io.reactivex.rxjava3,rxjava,3.1.10,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+jakarta.inject,jakarta.inject-api,2.0.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+javax.inject,javax.inject,1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+me.saket.telephoto,annotations,0.19.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+me.saket.telephoto,annotations-android,0.19.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+me.saket.telephoto,sub-sampling-image,0.19.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+me.saket.telephoto,sub-sampling-image-android,0.19.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+me.saket.telephoto,zoomable,0.19.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+me.saket.telephoto,zoomable-android,0.19.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+me.saket.telephoto,zoomable-image,0.19.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+me.saket.telephoto,zoomable-image-coil3,0.19.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+me.zhanghai.android.libarchive,library,1.1.6,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+net.java.dev.jna,jna,5.17.0,LGPL-2.1-or-later | Apache-2.0,https://www.gnu.org/licenses/old-licenses/lgpl-2.1 | https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+net.minidev,accessors-smart,2.4.9,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+net.minidev,json-smart,2.4.10,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.aomedia.avif.android,avif,1.1.1.14d8e3c4,BSD 2-Clause License,https://github.com/AOMediaCodec/libavif/blob/master/LICENSE,POM
+org.apache.commons,commons-compress,1.28.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,parent POM
+org.apache.commons,commons-lang3,3.18.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,parent POM
+org.brotli,dec,0.1.2,MIT License,http://www.opensource.org/licenses/mit-license.php,parent POM
+org.conscrypt,conscrypt-android,2.7.0,Apache 2,https://www.apache.org/licenses/LICENSE-2.0,POM
+org.jetbrains,annotations,26.1.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.androidx.lifecycle,lifecycle-common,2.9.6,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.androidx.lifecycle,lifecycle-runtime,2.9.6,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.androidx.lifecycle,lifecycle-runtime-compose,2.9.6,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.androidx.savedstate,savedstate,1.3.6,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.androidx.savedstate,savedstate-compose,1.3.6,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.animation,animation,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.animation,animation-android,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.animation,animation-core,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.animation,animation-core-android,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.foundation,foundation,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.foundation,foundation-android,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.foundation,foundation-layout,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.foundation,foundation-layout-android,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.material,material-ripple,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.material,material-ripple-android,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.material3,material3,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.material3,material3-android,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.material3,material3-ripple,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.material3,material3-ripple-android,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.runtime,runtime,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.runtime,runtime-android,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.runtime,runtime-saveable,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.runtime,runtime-saveable-android,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.ui,ui,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.ui,ui-android,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.ui,ui-geometry,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.ui,ui-geometry-android,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.ui,ui-graphics,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.ui,ui-graphics-android,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.ui,ui-text,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.ui,ui-text-android,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.ui,ui-unit,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.ui,ui-unit-android,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.ui,ui-util,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.compose.ui,ui-util-android,1.13.0-beta02,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlin,kotlin-bom,1.8.22,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlin,kotlin-parcelize-runtime,2.4.0,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlin,kotlin-reflect,1.8.22,"The Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlin,kotlin-stdlib,2.4.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlin,kotlin-stdlib-common,2.4.10,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlin,kotlin-stdlib-jdk7,2.3.20,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlin,kotlin-stdlib-jdk8,2.3.20,Apache-2.0,http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-collections-immutable,0.4.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-collections-immutable-jvm,0.4.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-coroutines-android,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-coroutines-bom,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-coroutines-core,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-coroutines-core-jvm,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-coroutines-guava,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-coroutines-play-services,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-coroutines-slf4j,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-datetime,0.8.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-datetime-jvm,0.8.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-io-bytestring,0.9.1,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-io-bytestring-jvm,0.9.1,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-io-core,0.9.1,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-io-core-jvm,0.9.1,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-serialization-bom,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-serialization-core,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-serialization-core-jvm,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-serialization-json,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-serialization-json-io,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-serialization-json-io-jvm,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-serialization-json-jvm,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-serialization-json-okio,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-serialization-json-okio-jvm,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-serialization-protobuf,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jetbrains.kotlinx,kotlinx-serialization-protobuf-jvm,1.11.0,Apache-2.0,https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.jsoup,jsoup,1.22.2,The MIT License,https://jsoup.org/license,POM
+org.jspecify,jspecify,1.0.0,"The Apache License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.kotlincrypto,error,0.4.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.kotlincrypto,error-jvm,0.4.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.kotlincrypto.bitops,bits,0.3.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.kotlincrypto.bitops,bits-jvm,0.3.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.kotlincrypto.bitops,endian,0.3.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.kotlincrypto.bitops,endian-jvm,0.3.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.kotlincrypto.core,core,0.8.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.kotlincrypto.core,core-jvm,0.8.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.kotlincrypto.core,digest,0.8.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.kotlincrypto.core,digest-jvm,0.8.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.kotlincrypto.hash,sha2,0.8.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.kotlincrypto.hash,sha2-jvm,0.8.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.kotlincrypto.random,crypto-rand,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.kotlincrypto.random,crypto-rand-jvm,0.6.0,"The Apache Software License, Version 2.0",https://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.lsposed.hiddenapibypass,hiddenapibypass,6.1,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+org.mozilla,rhino,1.8.1,"Mozilla Public License, Version 2.0",http://www.mozilla.org/MPL/2.0/index.txt,POM
+org.nanohttpd,nanohttpd,2.3.1,The BSD 3-Clause License,http://opensource.org/licenses/BSD-3-Clause,parent POM
+org.opencv,opencv,4.12.0,Apache-2.0,https://github.com/opencv/opencv/blob/master/LICENSE,POM
+org.ow2.asm,asm,9.3,BSD-3-Clause,https://asm.ow2.io/license.html,POM
+org.reactivestreams,reactive-streams,1.0.4,MIT-0,https://spdx.org/licenses/MIT-0.html,POM
+org.slf4j,slf4j-api,2.0.18,MIT,https://opensource.org/license/mit,parent POM
+sh.calvin.reorderable,reorderable,3.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+sh.calvin.reorderable,reorderable-android,3.1.0,"The Apache Software License, Version 2.0",http://www.apache.org/licenses/LICENSE-2.0.txt,POM
+us.codecraft,xsoup,0.3.7,The MIT License,http://jsoup.com/license,POM
+uy.kohesive.injekt,injekt-api,1.16.1,MIT,https://github.com/kohesive/injekt/blob/master/LICENSE,POM
+uy.kohesive.injekt,injekt-core,1.16.1,MIT,https://github.com/kohesive/injekt/blob/master/LICENSE,POM

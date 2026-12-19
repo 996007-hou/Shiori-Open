@@ -1,0 +1,82 @@
+Shiori — an independently maintained fork of Kototoro
+Copyright notice and third-party attributions (Apache License 2.0, Section 4)
+
+1. Upstream work
+   This project is a modified version of Kototoro
+   (https://github.com/Kototoro-app/Kototoro, branch devel),
+   Copyright Kototoro contributors, licensed under the Apache License,
+   Version 2.0. A copy of that license is in LICENSE (unchanged).
+   The Apache-2.0-licensed portions of this fork remain under Apache-2.0;
+   modified files carry individual change notices. The upstream README is
+   archived at docs/UPSTREAM_README.md.
+
+2. Modified files (relative to upstream devel snapshot 2026-12-08)
+   - app/build.gradle: applicationId -> dev.shiori.app (namespace unchanged)
+   - app/src/main/res/values/strings.xml: app_name -> Shiori
+   - app/src/debug/res/values/strings.xml: debug label -> Shiori Dev
+   - app/src/main/res/values/constants.xml: sync authorities and accountType
+     re-domained (dev.shiori.*); upstream community/update/bot/Discord endpoints
+     neutralized (private fork)
+   - app/src/main/res/drawable/ic_launcher_foreground.xml (new fork artwork),
+     ic_launcher_monochrome.xml (replaced), values/ic_launcher_background.xml
+     and values-night/ic_launcher_background.xml (recolored),
+     mipmap-anydpi-v26/ic_launcher{,_round}.xml (foreground reference),
+     nightly variant equivalents; upstream mipmap-*/ic_launcher*.webp bitmaps
+     removed; app/src/main/ic_launcher-playstore.png regenerated
+   - README.md rewritten (upstream copy archived at docs/UPSTREAM_README.md)
+    - Feature additions over upstream (Shiori-only): settings navigation rail at
+      every window size (settings/compose/SettingsAdaptiveShell.kt,
+      SettingsRootScreen.kt, SettingsRootSections.kt, SettingsActivity.kt);
+      user-installed source auto-pin ordering (settings/sources/unified/*);
+      private vault for hidden favourites (core-db migration 92->93,
+      favourites/history/suggestions/bookmarks/stats/tracker DAO gates,
+      core/vault/VaultSession.kt, favourites/ui/vault/*, ProtectViewModel.kt;
+      DetailsScreen.kt three-tap storage, transactional vault initialization and
+      verification in FavouritesRepository.kt and FavouriteCategoriesDao.kt,
+      and vault storage results in values{,-zh-rCN}/strings.xml);
+      per-source download ordering, rate-limit cooldowns and manual verification
+      in download/{domain,ui} and core/network/RateLimitInterceptor.kt;
+      per-source image pacing, page retries and progress in download/{domain,ui},
+      core/prefs/SourceSettings.kt and settings/sources/SourceSettingsRoute.kt.
+   Shiori changes include version 2.6.8 history exclusion for vault works, adaptive
+   request pacing, and transfer-scoped CPU and Wi-Fi locks. In-file notices and
+   the Git history identify modifications.
+
+3. Distribution terms of the packaged application
+   The Android application links the Cloudstream runtime library
+   (recloudstream/cloudstream, GPL-3.0; app/libs/cloudstream3-library-jvm-1.0.1.jar)
+   and therefore any distributed APK is a work based on GPL-3.0 code and must be
+   distributed under the GNU GPL, Version 3, with corresponding source.
+   The combined Android application is distributed under GPL-3.0. See LICENSE-GPL-3.0.
+   Release artifacts must be accompanied by the complete corresponding source,
+   including the exact linked dependency sources and build instructions. See
+   docs/OPEN_SOURCE_RELEASE.md for verification status.
+   Parser plugin JARs (e.g. kototoro-parsers, GPL-3.0) are separate works loaded
+   at runtime through a plugin classloader; they are not linked into the APK and
+   are not redistributed by this repository.
+
+4. Third-party components (non-exhaustive)
+   - Cloudstream runtime (app/libs/cloudstream3-library-jvm-1.0.1.jar): GPL-3.0
+   - kototoro-parsers (optional runtime plugin, not bundled): GPL-3.0
+   - FrostWire jlibtorrent 2.0.12.9 (app/libs/): MIT, see
+     app/libs/jlibtorrent-2.0.12.9.NOTICE.md
+   - Tsuki/UMA runtime (com.github.UsagiApp:Tsuki:1.0.5): GPL-3.0,
+     https://github.com/UsagiApp/Tsuki/tree/1.0.5; the build strips duplicate ABI
+     classes through prepareTsukiRuntimeJar in app/build.gradle.
+   - Anime4K shaders (app/src/main/assets/shaders/): MIT, see shaders/LICENSE
+   - Real-CUGAN Vulkan and Real-ESRGAN Vulkan source lineage: MIT notices for
+     nihui and Xintao Wang in licenses/third-party/; exact upstream revisions
+     of the inherited Android adaptations still need verification.
+   - ncnn / glslang headers and prebuilt libraries (app/src/main/cpp/): see exact
+     upstream license texts in licenses/third-party/ and source archive manifest.
+   - FuzzyWuzzy Java 1.4.0 (GPL 2 metadata) and the unused old Cloudstream prerelease
+     JAR were removed from the 2.6.9 distribution candidate. External extensions
+     that require the former library must provide compatible dependencies.
+   - DJL tokenizer native AAR (app/libs/tokenizer-native-0.38.0.aar): Apache-2.0
+
+5. Disabled upstream integrations in this fork
+   Empty configuration strings (constants.xml): github_updates_repo,
+   gitcode_updates_repo, tg_backup_bot_name, discord_app_id, app_icon_url.
+   These disable upstream update checks, the upstream Telegram backup bot and
+   the upstream Discord Rich Presence application; the code paths degrade
+   gracefully (no crash) and can be re-pointed at your own services.

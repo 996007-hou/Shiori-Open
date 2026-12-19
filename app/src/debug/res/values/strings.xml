@@ -1,0 +1,5 @@
+<resources>
+	<!-- Shiori fork (Apache-2.0 §4): debug label renamed. See NOTICE. -->
+	<string name="app_name" translatable="false">Shiori Dev</string>
+	<string name="strict_mode">Strict mode</string>
+</resources>
