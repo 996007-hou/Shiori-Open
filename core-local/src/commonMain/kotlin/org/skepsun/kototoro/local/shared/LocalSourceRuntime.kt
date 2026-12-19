@@ -413,10 +413,22 @@ class LocalSourceRuntime(
             return value and Long.MAX_VALUE
         }
 
-        private fun fileUrl(path: Path): String = "file://" + path.toString().encodeToByteArray().joinToString("") { byte ->
-            val c = byte.toInt() and 0xFF
-            if (c.toChar().isLetterOrDigit() && c < 0x80 || c.toChar() in "/._-~") c.toChar().toString()
-            else "%" + c.toString(16).uppercase().padStart(2, '0')
+        // Shiori change: file URIs for Windows drive paths require a leading slash.
+        private fun fileUrl(path: Path): String {
+            val raw = path.toString()
+            val windowsDrive = raw.length >= 3 && (raw[0] in 'A'..'Z' || raw[0] in 'a'..'z') && raw[1] == ':' && raw[2] == '\\'
+            val uriPath = if (windowsDrive) "/" + raw.replace('\\', '/') else raw
+            val encoded = uriPath.encodeToByteArray().mapIndexed { index, byte ->
+                val c = byte.toInt() and 0xFF
+                if ((c < 0x80 && c.toChar().isLetterOrDigit()) || c.toChar() in "/._-~" ||
+                    (windowsDrive && index == 2 && c.toChar() == ':')
+                ) {
+                    c.toChar().toString()
+                } else {
+                    "%" + c.toString(16).uppercase().padStart(2, '0')
+                }
+            }.joinToString("")
+            return "file://$encoded"
         }
     }
 }

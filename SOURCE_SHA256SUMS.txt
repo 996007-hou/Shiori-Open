@@ -5080,7 +5080,7 @@ dbfa3b6d6bb01f7c388ce1c222d38c5a1c2f7831bf0eb7cf2ec1b2319215e5a9  core-local/src
 d3c5697b0a5be1c796b5d397e406f3fa1678f6d2171accb0247a571ba7c00471  core-local/src/commonMain/kotlin/org/skepsun/kototoro/local/shared/LocalBook.kt
 5b9d1dff4e4da2a23fe99ebdd80b544aee36ea2a02e673bc9931f5cbbc46cc54  core-local/src/commonMain/kotlin/org/skepsun/kototoro/local/shared/LocalFileSystem.kt
 4108192cf3d77c5922e4acdff2ae2da50dd6a9e2a2d0e97ad36876388cb574f2  core-local/src/commonMain/kotlin/org/skepsun/kototoro/local/shared/LocalFormats.kt
-80aea910c90931452ba307a3534767dc3cbb95d5ddc4887a723cab6fe3ac500a  core-local/src/commonMain/kotlin/org/skepsun/kototoro/local/shared/LocalSourceRuntime.kt
+78931ed8162e37d7448df144341bc9cd87f57fb8c5c30a12c2d15cc42800e2d5  core-local/src/commonMain/kotlin/org/skepsun/kototoro/local/shared/LocalSourceRuntime.kt
 33581695d3c9c65d18c6dd8c80c643f6d94663bea0bbcd949a25b0bb6eebcb5b  core-local/src/commonMain/kotlin/org/skepsun/kototoro/local/shared/LocalXml.kt
 0dedd8e56fcc08aef578aef28ba9ed5b781f8bd8775a8b439656fe0776ba51ea  core-local/src/iosMain/kotlin/org/skepsun/kototoro/local/shared/LocalFileSystem.kt
 0dedd8e56fcc08aef578aef28ba9ed5b781f8bd8775a8b439656fe0776ba51ea  core-local/src/jvmMain/kotlin/org/skepsun/kototoro/local/shared/LocalFileSystem.kt
