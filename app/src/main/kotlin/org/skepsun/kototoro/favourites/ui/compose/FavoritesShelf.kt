@@ -48,6 +48,7 @@ fun FavoritesShelf(
     summaryTrailing: (@Composable () -> Unit)? = null,
     /** Video scope (the anime space): the rail is titled "continue watching". */
     isVideoScope: Boolean = false,
+    onItemLongClick: (ContentGridModel) -> Unit = {},
 ) {
     if (state.items.isEmpty()) return
     val posterStyle = remember(listMode, gridScale) { listMode.railPosterCardStyle(gridScale) }
@@ -113,7 +114,7 @@ fun FavoritesShelf(
                     compactOverlay = listMode.hasTitleOverlay,
                     cellContentPadding = PaddingValues(horizontal = 2.dp, vertical = 4.dp),
                     onClick = { bounds -> onItemClick(item, bounds, sharedKey) },
-                    onLongClick = {},
+                    onLongClick = { onItemLongClick(item) },
                     modifier = Modifier.width(posterStyle.itemWidth),
                 )
             }

@@ -1205,9 +1205,6 @@ class ReaderViewModel @Inject constructor(
                                 return@FlowCollector // manga not loaded yet if cannot get state
                             }
                             readingState.value = newState
-                            val mode = runCatchingCancellable {
-                                detectReaderModeUseCase(manga, newState)
-                            }.getOrDefault(settings.defaultReaderMode)
                             val branch = chaptersLoader.peekChapter(newState.chapterId)?.branch
                             selectedBranch.value = branch
                             pageLoader.setTranslationLanguageContext(
@@ -1216,7 +1213,6 @@ class ReaderViewModel @Inject constructor(
                                 branch = branch,
                                 bookKey = bookKey,
                             )
-                            readerMode.value = mode
                             try {
                                 chaptersLoader.loadSingleChapter(newState.chapterId)
                             } catch (e: Exception) {
@@ -1225,6 +1221,9 @@ class ReaderViewModel @Inject constructor(
                                 return@FlowCollector
                             }
                             val initialPages = chaptersLoader.getPages(newState.chapterId)
+                            readerMode.value = runCatchingCancellable {
+                                detectReaderModeUseCase(manga, initialPages)
+                            }.getOrDefault(settings.defaultReaderMode)
                             if (initialPages.isNotEmpty() && initialPages.all { it.url.looksLikeNovelUrl() }) {
                                 onRedirectToReader.call(manga.copy(source = LocalNovelSource))
                                 return@FlowCollector
@@ -1263,13 +1262,13 @@ class ReaderViewModel @Inject constructor(
                         skipBoundaryLoadOnce.set(true)
                         content.value = ReaderContent(getSplitPagesSnapshot(), readingState.value)
                 }
-                detailsLoadUseCase(intent, force = false).collect(collector)
+                detailsLoadUseCase(intent, force = false, forReader = true).collect(collector)
                 // A chapter opened from the subscriptions feed may be newer than the cached snapshot: refresh once.
                 val requestedChapterId = savedStateHandle.get<ReaderState>(ReaderIntent.EXTRA_STATE)?.chapterId
                 if (readingState.value == null && exception == null && requestedChapterId != null &&
                     loadedDetails?.toContent()?.findChapterById(requestedChapterId) == null
                 ) {
-                    detailsLoadUseCase(intent, force = true).collect(collector)
+                    detailsLoadUseCase(intent, force = true, forReader = true).collect(collector)
                 }
             } catch (e: CancellationException) {
                 throw e

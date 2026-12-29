@@ -35,17 +35,13 @@ class DetectReaderModeUseCase @Inject constructor(
     private val imageProxyInterceptor: ImageProxyInterceptor,
 ) {
 
-    suspend operator fun invoke(manga: Content, state: ReaderState?): ReaderMode {
+    suspend operator fun invoke(manga: Content, pages: List<ContentPage>): ReaderMode {
         dataRepository.getReaderMode(manga.id)?.let { return it }
         val defaultMode = settings.defaultReaderMode
         if (!settings.isReaderModeDetectionEnabled || defaultMode == ReaderMode.WEBTOON) {
             return defaultMode
         }
-        val chapter = state?.let { manga.findChapterById(it.chapterId) }
-            ?: manga.chapters?.firstOrNull()
-            ?: error("There are no chapters in this manga")
         val repo = mangaRepositoryFactory.create(manga.source)
-        val pages = repo.getPages(chapter)
         return runCatchingCancellable {
             val isWebtoon = guessContentIsWebtoon(repo, pages)
             if (isWebtoon) ReaderMode.WEBTOON else defaultMode
@@ -63,7 +59,12 @@ class DetectReaderModeUseCase @Inject constructor(
     private suspend fun guessContentIsWebtoon(repository: ContentRepository, pages: List<ContentPage>): Boolean {
         if (pages.isEmpty()) return false
         val page = pages.getOrNull(ReaderModeDetection.probePageIndex(pages.size)) ?: return false
-        val url = runCatching { repository.getPageUrl(page) }.getOrNull() ?: return false
+        val localUri = page.url.toUri()
+        val url = when {
+            localUri.isZipUri() || localUri.isFileUri() -> page.url
+            localUri.scheme == "content" -> return false
+            else -> runCatchingCancellable { repository.getPageUrl(page) }.getOrNull() ?: return false
+        }
         val uri = url.toUri()
 
         val size = runCatching {

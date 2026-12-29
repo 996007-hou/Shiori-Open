@@ -1,6 +1,7 @@
 // Shiori change (Kototoro devel fork): show source queue waits and resume after manual verification.
 package org.skepsun.kototoro.download.ui.list
 
+import org.skepsun.kototoro.browser.BrowserActivity
 import androidx.collection.ArrayMap
 import androidx.collection.LongSet
 import androidx.collection.LongSparseArray
@@ -94,7 +95,9 @@ class DownloadsViewModel @Inject constructor(
 
     fun verificationRequest(context: Context, id: UUID): Pair<String, Intent>? {
         val verification = queuePreferences.getVerification(id) ?: return null
-        return verification.token to AppRouter.cloudFlareResolveIntent(context, verification.exception)
+        val intent = AppRouter.cloudFlareResolveIntent(context, verification.exception)
+            .putExtra(BrowserActivity.EXTRA_DOWNLOAD_VERIFICATION, true)
+        return verification.token to intent
     }
 
     fun completeVerification(token: String) = queuePreferences.completeVerification(token)

@@ -7,6 +7,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.Row
@@ -91,6 +93,39 @@ fun KototoroFavoritesListScreen(
             onDismiss = { openFolder = null },
         )
     }
+    val actionScope = rememberCoroutineScope()
+    var longPress by remember(categoryId) { mutableStateOf<Pair<Long, () -> Unit>?>(null) }
+    longPress?.let { (id, select) ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { longPress = null },
+            text = {
+                androidx.compose.foundation.layout.Column {
+                    androidx.compose.material3.TextButton(onClick = {
+                        longPress = null
+                        actionScope.launch {
+                            val works = listHost.resolveSelectedContents(setOf(id))
+                            if (works.isNotEmpty()) appRouter.showFavoriteDialog(works)
+                        }
+                    }) { androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.shiori_choose_categories)) }
+                    if (listHost.supportsFolders) {
+                        androidx.compose.material3.TextButton(onClick = {
+                            longPress = null
+                            pendingFolderMove = setOf(id)
+                        }) { androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.shiori_subfolder)) }
+                    }
+                    androidx.compose.material3.TextButton(onClick = {
+                        longPress = null
+                        select()
+                    }) { androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.shiori_multiselect)) }
+                }
+            },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = { longPress = null }) {
+                    androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(android.R.string.cancel))
+                }
+            },
+        )
+    }
     pendingFolderMove?.let { ids ->
         FavouriteFolderPickerDialog(
             folders = remember(ids) { listHost.folderNames() },
@@ -162,6 +197,9 @@ fun KototoroFavoritesListScreen(
                     sharedElementInstanceKey = shelfInstanceKey,
                     summaryTrailing = sortControl.takeIf { sortInSummary },
                     isVideoScope = isVideoScope,
+                    onItemLongClick = { item ->
+                        appRouter.showFavoriteDialog(item.manga)
+                    },
                     onItemClick = { item, _, sharedKey ->
                         if (onNavigateToDetails != null) {
                             onNavigateToDetails(item.manga, sharedKey)
@@ -173,7 +211,9 @@ fun KototoroFavoritesListScreen(
             }
         },
         showRemoveOption = true,
-        preferredSelectionInlineActions = listOf(
+        preferredSelectionInlineActions = listOfNotNull(
+            SelectionAction.FAVOURITE,
+            SelectionAction.MOVE_TO_FOLDER.takeIf { listHost.supportsFolders },
             SelectionAction.PIN,
             SelectionAction.REMOVE,
             SelectionAction.SAVE,
@@ -196,6 +236,7 @@ fun KototoroFavoritesListScreen(
                 openDetails(content, sharedKey)
             }
         },
+        onFavouriteLongPress = { id, select -> longPress = id to select },
         expandSelectionIds = listHost::expandFolderSelection,
         onMoveToFolderSelection = if (listHost.supportsFolders) {
             { ids -> pendingFolderMove = ids }

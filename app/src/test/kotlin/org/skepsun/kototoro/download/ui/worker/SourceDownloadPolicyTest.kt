@@ -77,6 +77,7 @@ class SourceDownloadPolicyTest {
             if (calls < 3) throw SocketTimeoutException()
             "ok"
         }
+        assertEquals(1_500L, testScheduler.currentTime)
         assertEquals("ok", result)
         assertEquals(3, calls)
     }

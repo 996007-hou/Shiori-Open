@@ -68,7 +68,7 @@ class DetailsLoadUseCase @Inject constructor(
     private val mangaDatabase: org.skepsun.kototoro.core.db.MangaDatabase,
 ) {
 
-    operator fun invoke(intent: ContentIntent, force: Boolean): Flow<ContentDetails> = flow {
+    operator fun invoke(intent: ContentIntent, force: Boolean, forReader: Boolean = false): Flow<ContentDetails> = flow {
         val intentManga = requireNotNull(mangaDataRepository.resolveIntent(intent, withChapters = true)) {
             "Cannot resolve intent $intent"
         }
@@ -81,10 +81,14 @@ class DetailsLoadUseCase @Inject constructor(
                 "repaired=${repairedManga?.traceSummary()} resolvedManga=${manga.traceSummary()}",
         )
         val override = mangaDataRepository.getOverride(manga.id)
+        // Resolve known downloads before the reader chooses a chapter source.
+        val saved = if (forReader && !manga.isLocal) {
+            localContentRepository.findSavedContent(manga, withDetails = true, fastOnly = true)
+        } else null
         emit(
             ContentDetails(
                 manga = manga,
-                localContent = null,
+                localContent = saved,
                 override = override,
                 description = manga.description?.parseAsHtml(withImages = false),
                 isLoaded = false,
@@ -93,7 +97,7 @@ class DetailsLoadUseCase @Inject constructor(
         if (manga.isLocal) {
             loadLocal(manga, override, force)
         } else {
-            loadRemote(manga, override, force)
+            loadRemote(manga, override, force, saved, forReader)
         }
     }.distinctUntilChanged()
         .flowOn(Dispatchers.Default)
@@ -169,9 +173,11 @@ class DetailsLoadUseCase @Inject constructor(
     private suspend fun FlowCollector<ContentDetails>.loadRemote(
         manga: Content,
         override: ContentOverride?,
-        force: Boolean
+        force: Boolean,
+        saved: LocalContent?,
+        forReader: Boolean,
     ) = coroutineScope {
-        val localContent = localContentRepository.findSavedContent(manga, withDetails = true)
+        val localContent = saved ?: localContentRepository.findSavedContent(manga, withDetails = true)
         val cachedStoredContent = if (!force && manga.id != 0L) {
             mangaDataRepository.findContentById(manga.id, withChapters = true)
         } else {
@@ -185,7 +191,7 @@ class DetailsLoadUseCase @Inject constructor(
             localContent?.manga?.coverUrl?.takeIfUsableImageUri() != null ||
             localContent?.manga?.largeCoverUrl?.takeIfUsableImageUri() != null
         val resolvedCachedStoredContent = if (
-            skipNetworkLoad &&
+            !forReader && skipNetworkLoad &&
             !isOfflineOrRestricted &&
             !hasAlternativeCover &&
             cachedStoredContent != null

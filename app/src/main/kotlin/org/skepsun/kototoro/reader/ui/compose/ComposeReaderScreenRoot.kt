@@ -352,6 +352,7 @@ fun ComposeReaderScreenRoot(
             )
         } else {
             ComposeWebtoonReader(
+                localPreviewPages = readerSettings.localPreviewPages,
                 pages = content.pages,
                 initialPage = initialPosition,
                 initialScroll = restoredState?.scroll ?: 0,

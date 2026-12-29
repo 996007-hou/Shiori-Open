@@ -52,6 +52,10 @@ class BrowserActivity : BaseBrowserActivity() {
     private var clearancePollingJob: Job? = null
 
     private var pendingResult = RESULT_CANCELED
+    private var retryDownload = false
+    private val isDownloadVerification: Boolean
+        get() = intent.getBooleanExtra(EXTRA_DOWNLOAD_VERIFICATION, false) && isCloudflareVerificationSession()
+
     private var successCookieUrl: String? = null
     private var successCookieName: String? = null
     private var initialSuccessCookieValue: String? = null
@@ -97,6 +101,9 @@ class BrowserActivity : BaseBrowserActivity() {
             }
             if (isCloudflareVerification) {
                 startSuccessCookiePolling()
+                if (isDownloadVerification && savedInstanceState == null) {
+                    showBrowserMessage(getString(R.string.download_verify_help), long = true)
+                }
             }
             if (savedInstanceState == null) {
                 val url = intent?.dataString
@@ -174,7 +181,8 @@ class BrowserActivity : BaseBrowserActivity() {
         val currentValue = getSuccessCookieValue()
         logCookieState("finish", currentValue)
         pendingResult = if (isSuccessCookieSatisfied(currentValue)) RESULT_OK else RESULT_CANCELED
-        setResult(pendingResult)
+        // A manual retry wakes only the waiting task. It does not establish clearance.
+        setResult(if (retryDownload) RESULT_RETRY_DOWNLOAD else pendingResult)
         notifyCfResolveResult()
         super.finish()
     }
@@ -187,6 +195,16 @@ class BrowserActivity : BaseBrowserActivity() {
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         super.onCreateOptionsMenu(menu)
         menuInflater.inflate(R.menu.opt_browser, menu)
+        if (isDownloadVerification) {
+            menu.add(Menu.NONE, Menu.NONE, Menu.FIRST, R.string.download_verify_retry).apply {
+                setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
+                setOnMenuItemClickListener {
+                    retryDownload = true
+                    finish()
+                    true
+                }
+            }
+        }
         return true
     }
 
@@ -441,6 +459,8 @@ class BrowserActivity : BaseBrowserActivity() {
     }
 
     companion object {
+        const val EXTRA_DOWNLOAD_VERIFICATION = "download_verification"
+        const val RESULT_RETRY_DOWNLOAD = android.app.Activity.RESULT_FIRST_USER
         const val EXTRA_CF_RESOLVE_KEY = "cf_resolve_key"
         const val TAG = "BrowserActivity"
         private const val CLEARANCE_POLL_INTERVAL_MS = 500L

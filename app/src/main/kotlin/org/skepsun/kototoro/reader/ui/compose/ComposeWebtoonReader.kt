@@ -3,6 +3,9 @@ package org.skepsun.kototoro.reader.ui.compose
 
 import android.graphics.Bitmap
 import android.net.Uri
+import org.skepsun.kototoro.core.util.ext.isZipUri
+import org.skepsun.kototoro.core.util.ext.isFileUri
+import kotlinx.coroutines.flow.conflate
 import android.graphics.drawable.Animatable
 import android.util.Log
 import android.view.ViewConfiguration
@@ -140,6 +143,7 @@ fun ComposeWebtoonReader(
     bitmapConfig: Bitmap.Config = Bitmap.Config.ARGB_8888,
     isReaderOptimizationEnabled: Boolean = false,
     isPreloadReductionEnabled: Boolean = false,
+    localPreviewPages: Int = 3,
     isCropEnabled: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
@@ -147,7 +151,7 @@ fun ComposeWebtoonReader(
     val listState = rememberLazyListState(
         cacheWindow = LazyLayoutCacheWindow(
             aheadFraction = resolveWebtoonAheadCacheFraction(isPreloadReductionEnabled),
-            behindFraction = 0f,
+            behindFraction = if (isPreloadReductionEnabled) 0f else 0.75f,
         ),
         initialFirstVisibleItemIndex = initialPosition,
     )
@@ -211,6 +215,24 @@ fun ComposeWebtoonReader(
     val zoomAnimationScope = rememberCoroutineScope()
     val webtoonNavigationScope = rememberCoroutineScope()
     val context = LocalContext.current
+    // A local page URI alone does not warm the bitmap cache. Use the exact
+    // placeholder request, one decode at a time, skipping stale scroll windows.
+    LaunchedEffect(imageLoader, pageKeys, viewportWidthPx, viewportHeightPx, isPreloadReductionEnabled, localPreviewPages) {
+        if (localPreviewPages == 0 || isPreloadReductionEnabled || viewportWidthPx <= 0 || viewportHeightPx <= 0) return@LaunchedEffect
+        snapshotFlow { visiblePageRange.last }.conflate().collect { last ->
+            val chapter = pages.getOrNull(last)?.chapterId ?: return@collect
+            for (offset in 1..localPreviewPages) {
+                if (visiblePageRange.last != last) break
+                val next = pages.getOrNull(last + offset) ?: break
+                if (next.chapterId != chapter || next.isChapterBreak) break
+                if (next.split != ReaderPageSplit.NONE) continue
+                val uri = Uri.parse(next.url)
+                if (!uri.isZipUri() && !uri.isFileUri() && uri.scheme != "content") continue
+                imageLoader.execute(webtoonPreviewRequest(context, uri, viewportWidthPx, viewportHeightPx))
+            }
+        }
+    }
+
     val reverseDoubleTapDrag = LocalReverseReaderDoubleTapDrag.current
     val doubleTapSlop = remember(context) {
         ViewConfiguration.get(context).scaledDoubleTapSlop.toFloat()
@@ -478,6 +500,7 @@ fun ComposeWebtoonReader(
         isAnchorRestorePending = false
     }
     LaunchedEffect(listState) {
+        var previousRange = IntRange.EMPTY
         var reportedPageKeys: Triple<Long, Long, Long>? = null
         snapshotFlow {
             val layoutInfo = listState.layoutInfo
@@ -515,12 +538,14 @@ fun ComposeWebtoonReader(
                 val upperPageKey = viewport.upperPageKey ?: return@collect
                 val activePageKey = viewport.activePageKey ?: return@collect
                 val pagesSnapshot = currentPages
-                val visibleRange = resolveWebtoonVisiblePageRange(
-                    pageKeys = currentPageKeys,
-                    lowerPageKey = lowerPageKey,
-                    upperPageKey = upperPageKey,
-                ) ?: return@collect
-                val page = pagesSnapshot[visibleRange.first]
+                // Reuse page indices while only the pixel offset changes.
+                val keys = currentPageKeys
+                if (keys.getOrNull(previousRange.first) != lowerPageKey ||
+                    keys.getOrNull(previousRange.last) != upperPageKey
+                ) {
+                    previousRange = resolveWebtoonVisiblePageRange(keys, lowerPageKey, upperPageKey) ?: return@collect
+                }
+                val page = pagesSnapshot[previousRange.first]
                 stableViewportAnchor.pageKey = lowerPageKey
                 stableViewportAnchor.offsetPx = viewport.firstVisibleItemScrollOffset
                 val visiblePageKeys = Triple(lowerPageKey, upperPageKey, activePageKey)
@@ -1262,6 +1287,24 @@ private fun WebtoonImage(
     )
 }
 
+private fun webtoonPreviewRequest(
+    context: android.content.Context,
+    uri: Uri,
+    decodeWidthPx: Int,
+    decodeHeightPx: Int,
+): ImageRequest =
+    ImageRequest.Builder(context)
+        .data(uri)
+        .apply {
+            if (decodeWidthPx > 0 && decodeHeightPx > 0) {
+                val scale = minOf(1f, 960f / maxOf(decodeWidthPx, decodeHeightPx))
+                size(Size((decodeWidthPx * scale).toInt().coerceAtLeast(1), (decodeHeightPx * scale).toInt().coerceAtLeast(1)))
+                precision(Precision.INEXACT)
+            }
+        }
+        .allowHardware(true)
+        .build()
+
 @Composable
 private fun WebtoonTelephotoPlaceholder(
     uri: Uri,
@@ -1274,16 +1317,7 @@ private fun WebtoonTelephotoPlaceholder(
     val context = LocalContext.current
     AsyncImage(
         model = remember(uri, pageKey, decodeWidthPx, decodeHeightPx) {
-            ImageRequest.Builder(context)
-                .data(uri)
-                .apply {
-                    if (decodeWidthPx > 0 && decodeHeightPx > 0) {
-                        size(Size(decodeWidthPx, decodeHeightPx))
-                        precision(Precision.INEXACT)
-                    }
-                }
-                .allowHardware(true)
-                .build()
+            webtoonPreviewRequest(context, uri, decodeWidthPx, decodeHeightPx)
         },
         imageLoader = imageLoader,
         contentDescription = null,

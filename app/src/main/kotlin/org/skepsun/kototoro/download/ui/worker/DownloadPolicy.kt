@@ -117,6 +117,7 @@ internal suspend fun <T> retryPageTransfer(
     fetch: suspend () -> T,
 ): T {
     var remaining = retries
+    var backoffMs = retryDelayMs.coerceAtLeast(500L)
     while (true) {
         try {
             return fetch()
@@ -125,7 +126,9 @@ internal suspend fun <T> retryPageTransfer(
         } catch (e: Exception) {
             if (remaining <= 0 || !DownloadPolicy.isTransientDownloadFailure(e)) throw e
             remaining--
-            kotlinx.coroutines.delay(retryDelayMs)
+            kotlinx.coroutines.delay(backoffMs)
+            // Give an overloaded image host time to recover without increasing the retry count.
+            if (backoffMs < 15_000L) backoffMs = (backoffMs * 2).coerceAtMost(15_000L)
         }
     }
 }

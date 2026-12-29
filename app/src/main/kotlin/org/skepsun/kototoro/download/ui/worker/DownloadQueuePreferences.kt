@@ -16,6 +16,7 @@ import javax.inject.Singleton
 @Singleton
 class DownloadQueuePreferences @Inject constructor(@ApplicationContext context: Context) {
     private val preferences = context.getSharedPreferences("download_queue_edits", Context.MODE_PRIVATE)
+    internal val foregroundBudget by lazy { DownloadForegroundBudget(preferences) }
     private val acquired = HashMap<UUID, MutableSet<Long>>()
     private val changes = MutableStateFlow(0L)
     val revisions = changes.asStateFlow()

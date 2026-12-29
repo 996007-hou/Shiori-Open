@@ -1717,6 +1717,14 @@ class AppSettings @Inject constructor(@ApplicationContext private val context: C
 
     // Shiori change (Kototoro devel fork): heavy GPU effects default off so weaker tablets stay
     // smooth; both remain user-toggleable in Settings > Appearance.
+    var localPreviewPages: Int
+        get() = prefs.getInt(KEY_LOCAL_PREVIEW_PAGES, 3).coerceIn(0, 10)
+        set(value) = prefs.edit { putInt(KEY_LOCAL_PREVIEW_PAGES, value.coerceIn(0, 10)) }
+
+    var scrollRefreshRate: Int
+        get() = prefs.getInt(KEY_SCROLL_REFRESH_RATE, 0)
+        set(value) = prefs.edit { putInt(KEY_SCROLL_REFRESH_RATE, value) }
+
     var isGlassEffectEnabled: Boolean
         get() = prefs.getBoolean(KEY_GLASS_EFFECT_ENABLED, false)
         set(value) = prefs.edit { putBoolean(KEY_GLASS_EFFECT_ENABLED, value) }
@@ -3842,6 +3850,8 @@ class AppSettings @Inject constructor(@ApplicationContext private val context: C
         const val KEY_GLASS_BLUR_QUALITY = "glass_blur_quality"
         const val GLASS_EDGE_BLUR_DEFAULT_DP = 16
         const val GLASS_EDGE_BLUR_MAX_DP = 40
+        const val KEY_LOCAL_PREVIEW_PAGES = "local_preview_pages"
+        const val KEY_SCROLL_REFRESH_RATE = "scroll_refresh_rate"
         const val KEY_GLASS_EFFECT_ENABLED = "glass_effect_enabled"
         const val KEY_REDUCED_VISUAL_EFFECTS = "reduced_visual_effects"
         const val KEY_DETAILS_PANORAMA_SCROLL_LINKED = "details_panorama_scroll_linked"

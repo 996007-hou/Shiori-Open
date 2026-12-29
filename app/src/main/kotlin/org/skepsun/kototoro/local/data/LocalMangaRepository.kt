@@ -310,7 +310,7 @@ class LocalMangaRepository @Inject constructor(
         }.getOrNull()
     }
 
-    suspend fun findSavedContent(remoteContent: Content, withDetails: Boolean = true): LocalContent? = runCatchingCancellable {
+    suspend fun findSavedContent(remoteContent: Content, withDetails: Boolean = true, fastOnly: Boolean = false): LocalContent? = runCatchingCancellable {
         // very fast path: already indexed, so nothing is written back. Re-indexing the hit stored it
         // under the remote row (the File parse keeps the remote url), adding a duplicate library entry.
         localContentIndex.get(remoteContent.id, withDetails)?.let { cached ->
@@ -320,6 +320,7 @@ class LocalMangaRepository @Inject constructor(
         findParser(remoteContent)?.let {
             return it.getContent(withDetails)
         }
+        if (fastOnly) return null
         // slow path
         val files = getAllStorageFiles()
         return channelFlow {

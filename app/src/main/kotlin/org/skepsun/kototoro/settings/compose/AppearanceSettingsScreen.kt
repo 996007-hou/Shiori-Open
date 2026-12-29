@@ -1,5 +1,11 @@
 package org.skepsun.kototoro.settings.compose
 
+import androidx.compose.ui.platform.LocalView
+import kotlin.math.roundToInt
+import org.skepsun.kototoro.core.ui.MAX_REFRESH_RATE
+import org.skepsun.kototoro.core.ui.SYSTEM_REFRESH_RATE
+import org.skepsun.kototoro.core.ui.scrollRates
+
 import org.skepsun.kototoro.core.ui.settings.SettingsSearchLazyReveal
 import androidx.compose.foundation.lazy.rememberLazyListState
 import com.kyant.backdrop.isRenderEffectSupported
@@ -268,6 +274,10 @@ fun AppearanceSettingsScreen(
     onAppProtectionChange: (Boolean) -> Unit,
     onVaultLockChange: (Boolean) -> Unit = {},
     onScreenshotsPolicyChange: (ScreenshotsPolicy) -> Unit,
+    localPreviewPages: Int,
+    onLocalPreviewPagesChange: (Int) -> Unit,
+    scrollRefreshRate: Int,
+    onScrollRefreshRateChange: (Int) -> Unit,
     onGlassEffectEnabledChange: (Boolean) -> Unit,
     onReducedVisualEffectsChange: (Boolean) -> Unit,
     onImmersiveStrengthChange: (Int) -> Unit,
@@ -675,6 +685,31 @@ fun AppearanceSettingsScreen(
                         valueText = { "$it%" },
                         enabled = state.isRailAnimationSettingsEnabled,
                         onValueChange = onRailAnimationIntensityChange,
+                    )
+                }
+                item {
+                    val rates = LocalView.current.display?.scrollRates().orEmpty()
+                    val choices = listOf(
+                        SettingsChoiceOption(SYSTEM_REFRESH_RATE, stringResource(R.string.scroll_rate_system)),
+                    ) + rates.map { SettingsChoiceOption(it.roundToInt(), "${it.roundToInt()} Hz") } +
+                        SettingsChoiceOption(MAX_REFRESH_RATE, stringResource(R.string.scroll_rate_max))
+                    SettingsChoicePreference(
+                        title = stringResource(R.string.scroll_rate_title),
+                        iconRes = R.drawable.ic_view_column,
+                        value = choices.firstOrNull { it.value == scrollRefreshRate }?.value ?: SYSTEM_REFRESH_RATE,
+                        options = choices,
+                        summary = stringResource(R.string.scroll_rate_summary),
+                        onValueChange = onScrollRefreshRateChange,
+                    )
+                }
+                item {
+                    SettingsChoicePreference(
+                        title = stringResource(R.string.local_preview_pages),
+                        iconRes = R.drawable.ic_grid,
+                        value = localPreviewPages,
+                        options = (0..10).map { SettingsChoiceOption(it, it.toString()) },
+                        summary = stringResource(R.string.local_preview_summary),
+                        onValueChange = onLocalPreviewPagesChange,
                     )
                 }
                 item {

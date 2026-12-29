@@ -1,0 +1,13 @@
+<resources>
+    <string name="scroll_rate_title">滑动刷新率</string>
+    <string name="scroll_rate_system">跟随系统</string>
+    <string name="scroll_rate_max">无上限（屏幕最高刷新率）</string>
+    <string name="scroll_rate_summary">适用于首页和漫画阅读器。实际帧率受设备性能和省电策略影响，墨水屏模式下停用。</string>
+    <string name="download_verify_retry">重试下载</string>
+    <string name="download_verify_help">请在这里完成网站验证。若只看到普通网页，请点右上角“重试下载”。</string>
+    <string name="local_preview_pages">本地漫画预加载页数</string>
+    <string name="local_preview_summary">普通长条阅读时提前解码本章预览图，0 为关闭。开启减少预加载时暂停。</string>
+    <string name="shiori_choose_categories">选择收藏分类</string>
+    <string name="shiori_subfolder">移入当前分类的子文件夹</string>
+    <string name="shiori_multiselect">多选</string>
+</resources>

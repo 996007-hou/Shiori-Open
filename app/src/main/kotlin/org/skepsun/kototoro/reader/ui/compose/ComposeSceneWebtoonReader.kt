@@ -61,7 +61,8 @@ import coil3.ImageLoader
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.delay
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import org.skepsun.kototoro.R
@@ -825,26 +826,28 @@ fun ComposeSceneWebtoonReader(
     }
 
     // 150ms Zoom settle signal to trigger multi-LOD progressive replacement
-    LaunchedEffect(adapter, canvasScale, canvasOffsetX, canvasOffsetY, scrollState.scrollY, activeScene) {
+    @OptIn(kotlinx.coroutines.FlowPreview::class)
+    LaunchedEffect(adapter, scrollState, activeScene, viewportWidthPx, viewportHeightPx, canvasScale, canvasOffsetX, canvasOffsetY) {
         if (activeScene != null && viewportWidthPx > 0f && viewportHeightPx > 0f) {
-            delay(150)
-            val layoutHeight = resolveWebtoonLayoutViewportHeight(viewportHeightPx.toInt(), canvasScale)
-            val visibleBounds = SceneImagePresentationCoordinator.computeVisibleBounds(
-                viewportWidth = viewportWidthPx,
-                viewportHeight = viewportHeightPx,
-                scrollOffset = scrollState.scrollY,
-                isHorizontal = false,
-                canvasScale = canvasScale,
-                canvasOffsetX = canvasOffsetX,
-                canvasOffsetY = canvasOffsetY,
-                totalSceneExtent = activeScene.totalSceneHeight,
-                totalCrossExtent = viewportWidthPx,
-                effectiveViewportHeight = layoutHeight.toFloat(),
-            )
-            adapter.onCameraSettled(
-                SceneImagePresentationCoordinator.createCameraSnapshot(canvasScale, visibleBounds),
-                scene = activeScene,
-            )
+            snapshotFlow { scrollState.scrollY }.debounce(150L).collect { settledY ->
+                val layoutHeight = resolveWebtoonLayoutViewportHeight(viewportHeightPx.toInt(), canvasScale)
+                val visibleBounds = SceneImagePresentationCoordinator.computeVisibleBounds(
+                    viewportWidth = viewportWidthPx,
+                    viewportHeight = viewportHeightPx,
+                    scrollOffset = settledY,
+                    isHorizontal = false,
+                    canvasScale = canvasScale,
+                    canvasOffsetX = canvasOffsetX,
+                    canvasOffsetY = canvasOffsetY,
+                    totalSceneExtent = activeScene.totalSceneHeight,
+                    totalCrossExtent = viewportWidthPx,
+                    effectiveViewportHeight = layoutHeight.toFloat(),
+                )
+                adapter.onCameraSettled(
+                    SceneImagePresentationCoordinator.createCameraSnapshot(canvasScale, visibleBounds),
+                    scene = activeScene,
+                )
+            }
         }
     }
 

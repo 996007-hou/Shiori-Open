@@ -1,6 +1,7 @@
 // Shiori change (Kototoro devel fork): show queued downloads and open verification from the blocked task.
 package org.skepsun.kototoro.download.ui.compose
 
+import org.skepsun.kototoro.browser.BrowserActivity
 import android.app.Activity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -81,7 +82,7 @@ fun AppDownloadsRoute(
     val context = LocalContext.current
     var verificationToken by rememberSaveable { mutableStateOf<String?>(null) }
     val verificationLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
+        if (result.resultCode == Activity.RESULT_OK || result.resultCode == BrowserActivity.RESULT_RETRY_DOWNLOAD) {
             verificationToken?.let(viewModel::completeVerification)
         }
         verificationToken = null

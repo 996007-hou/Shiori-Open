@@ -35,6 +35,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
+import kotlinx.coroutines.selects.select
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -296,7 +298,32 @@ class DownloadWorker @AssistedInject constructor(
         )
     }
 
-    override suspend fun doWork(): Result = withContext(org.skepsun.kototoro.core.parser.legado.RequestPriority(org.skepsun.kototoro.core.parser.legado.RequestPriority.BACKGROUND)) {
+    override suspend fun doWork(): Result {
+        if (Build.VERSION.SDK_INT < 35) return executeTask()
+        val budget = queuePreferences.foregroundBudget
+        if (!budget.acquire()) return Result.retry()
+        try {
+            return coroutineScope {
+                val taskResult = async { executeTask() }
+                val deadline = async { budget.awaitExhaustion() }
+                try {
+                    select {
+                        taskResult.onAwait { it }
+                        deadline.onAwait {
+                            taskResult.cancelAndJoin()
+                            Result.retry()
+                        }
+                    }
+                } finally {
+                    deadline.cancel()
+                }
+            }
+        } finally {
+            budget.release()
+        }
+    }
+
+    private suspend fun executeTask(): Result = withContext(org.skepsun.kototoro.core.parser.legado.RequestPriority(org.skepsun.kototoro.core.parser.legado.RequestPriority.BACKGROUND)) {
         setForeground(getForegroundInfo())
         val executionManga = mangaDataRepository.findContentById(task.executionMangaId, withChapters = true) ?: return@withContext Result.failure()
         val executionContext = resolveExecutionContext(executionManga)

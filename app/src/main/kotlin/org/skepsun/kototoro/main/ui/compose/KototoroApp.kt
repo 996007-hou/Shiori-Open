@@ -35,6 +35,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -1100,10 +1101,13 @@ fun KototoroApp(
         // Content-overlap under the floating top chrome (0f at the top, 1f once the list has
         // scrolled at least one top-bar-height). Deliberately position-derived (never velocity),
         // smoothed with a short tween (Material: snappy, iOS: slightly longer).
-        val rawChromeScrollOverlap = if (topBarHeightPx > 0) {
-            (-chromeScrollState.totalContentScrollOffset.floatValue / topBarHeightPx.toFloat()).coerceIn(0f, 1f)
-        } else {
-            0f
+        val rawChromeScrollOverlap by remember(chromeScrollState) {
+            derivedStateOf {
+                val height = chromeScrollState.topBarHeightPx.intValue
+                if (height > 0) {
+                    (-chromeScrollState.totalContentScrollOffset.floatValue / height).coerceIn(0f, 1f)
+                } else 0f
+            }
         }
         val overlapTweenMillis = if (motionStyle == MotionStyle.IOS) 240 else 120
         val chromeScrollOverlap by animateFloatAsState(

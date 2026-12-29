@@ -120,6 +120,7 @@ fun AppContentListRoute(
     /** Favourites: the selected cards' works, a folder card standing for every work in it. */
     expandSelectionIds: ((Set<Long>) -> Set<Long>)? = null,
     /** Favourites: offers "move to folder" for the selection. */
+    onFavouriteLongPress: ((Long, () -> Unit) -> Unit)? = null,
     onMoveToFolderSelection: ((Set<Long>) -> Unit)? = null,
     preferredSelectionInlineActions: List<SelectionAction>? = null,
     removeSelectionActionIconRes: Int? = null,
@@ -646,7 +647,9 @@ fun AppContentListRoute(
             }
         },
         onItemLongClick = { item ->
-            if (actionableSelectionIds.isEmpty()) {
+            if (actionableSelectionIds.isEmpty() && onFavouriteLongPress != null && item.folderSize == 0) {
+                onFavouriteLongPress(item.id) { updateSelection(setOf(item.id)) }
+            } else if (actionableSelectionIds.isEmpty()) {
                 updateSelection(setOf(item.id))
             } else {
                 updateSelection(if (item.id in actionableSelectionIds) actionableSelectionIds - item.id else actionableSelectionIds + item.id)
