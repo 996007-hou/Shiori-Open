@@ -3,6 +3,9 @@ name: ⭐ Feature request
 description: Suggest a new idea how to improve Shiori
 labels: [feature request]
 body:
+    - type: markdown
+      attributes:
+          value: "公开反馈前，请移除账号、Cookie、令牌和私人书架信息。 Remove private data before posting."
 
     - type: textarea
       id: feature-description
@@ -21,5 +24,5 @@ body:
           label: Acknowledgements
           description: Read this carefully, we will close and ignore your issue if you skimmed through this.
           options:
-              - label: This is not a duplicate of an existing issue. Please look through the list of [open issues](https://github.com/Shiori-app/Shiori/issues) before creating a new one.
+              - label: This is not a duplicate of an existing issue. Please look through the list of [open issues](https://github.com/996007-hou/Shiori-Open/issues) before creating a new one.
                 required: true

@@ -3,6 +3,9 @@ name: 🐞 Bug report
 description: Report a bug in Shiori
 labels: [bug]
 body:
+    - type: markdown
+      attributes:
+          value: "公开反馈前，请移除账号、Cookie、令牌和私人书架信息。 Remove private data before posting."
 
     - type: textarea
       id: summary
@@ -61,7 +64,7 @@ body:
       attributes:
           label: Acknowledgements
           options:
-              - label: This is not a duplicate of an existing issue. Please look through the list of [open issues](https://github.com/Shiori-app/Shiori/issues) before creating a new one.
+              - label: This is not a duplicate of an existing issue. Please look through the list of [open issues](https://github.com/996007-hou/Shiori-Open/issues) before creating a new one.
                 required: true
               - label: This is not an issue with a specific manga source.
                 required: true

@@ -1,28 +1,9 @@
-**PLEASE READ THIS**
+# Shiori 问题反馈
 
-I acknowledge that:
+请先查阅[已有问题](https://github.com/996007-hou/Shiori-Open/issues)。请勿附带私人备份、账号、令牌或登录信息。
 
-- I have updated to the latest version of the app (https://github.com/Kototoro-app/Kototoro/releases/latest)
-- I have searched the existing issues and this is new ticket **NOT** a duplicate or related to another open or closed issue
-- I will fill out the title and the information in this template
-
-Note that the issue will be automatically closed if you do not fill out the title or requested information.
-
-**DELETE THIS SECTION IF YOU HAVE READ AND ACKNOWLEDGED IT**
-
----
-
-## Device information
-* Kototoro version: ?
-* Android version: ?
-* Device: ?
-
-## Steps to reproduce
-1. First step
-2. Second step
-
-## Issue/Request
-?
-
-## Other details
-Additional details and attachments.
+- Shiori 版本或提交号
+- 设备型号与 Android 版本
+- 复现步骤
+- 预期结果与实际结果
+- 已脱敏的错误提示
