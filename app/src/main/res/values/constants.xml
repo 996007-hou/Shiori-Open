@@ -15,7 +15,7 @@
     <!-- Shiori fork (Apache-2.0 §4): update checks disabled for the private fork;
          set these to your own repo (owner/name) to re-enable. Empty repo degrades
          gracefully to "no updates" (AppUpdateRepository catches fetch failures). -->
-    <string name="github_updates_repo" translatable="false"></string>
+    <string name="github_updates_repo" translatable="false">996007-hou/Shiori-Open</string>
     <string name="github_updates_branch" translatable="false">main</string>
     <string name="gitcode_updates_repo" translatable="false"></string>
 	<string name="shikimori_clientId" translatable="false">5l5MXfd9WG7lsVlFSNSQG1ct1-A0M1LHqkg0HyEDiF4</string>

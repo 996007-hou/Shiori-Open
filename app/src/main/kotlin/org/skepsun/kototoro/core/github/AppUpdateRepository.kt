@@ -19,7 +19,6 @@ import org.json.JSONObject
 import org.skepsun.kototoro.BuildConfig
 import org.skepsun.kototoro.R
 import org.skepsun.kototoro.core.network.BaseHttpClient
-import org.skepsun.kototoro.core.os.AppValidator
 import org.skepsun.kototoro.core.prefs.AppSettings
 import org.skepsun.kototoro.parsers.exception.TooManyRequestExceptions
 import org.skepsun.kototoro.parsers.util.await
@@ -48,7 +47,7 @@ data class AppUpdateSourceProbe(
 
 @Singleton
 class AppUpdateRepository @Inject constructor(
-    private val appValidator: AppValidator,
+    private val downloads: UpdateDownloads,
     private val settings: AppSettings,
     @BaseHttpClient okHttp: OkHttpClient,
     @ApplicationContext context: Context,
@@ -115,36 +114,53 @@ class AppUpdateRepository @Inject constructor(
             }
             response.parseJsonArray()
         }
-        return parseUpdateReleases(releases, source, repository, Build.SUPPORTED_ABIS.asList())
+        return parseUpdateReleases(releases, source, repository, Build.SUPPORTED_ABIS.asList(), BuildConfig.BUILD_TYPE)
     }
 
-    suspend fun fetchUpdate(
-        source: AppUpdateSource = defaultSource,
-    ): AppVersion? = withContext(Dispatchers.Default) {
-        availableUpdate.value = null
-        if (!isUpdateSupported()) {
-            return@withContext null
-        }
-        runCatchingCancellable {
-            val currentVersion = parseVersionId(BuildConfig.VERSION_NAME)
-            val available = getAvailableVersions(source).toMutableList()
-            available.sortBy { it.versionId }
-            if (currentVersion.variantType.isEmpty() && !settings.isUnstableUpdatesAllowed) {
-                available.retainAll { it.versionId.variantType.isEmpty() }
+    private val checkLock = kotlinx.coroutines.sync.Mutex()
+    val prompt = MutableStateFlow<AppVersion?>(null)
+    private val prefs get() = settings.prefs
+
+    suspend fun checkDaily() = withContext(Dispatchers.IO) {
+        if (!prefs.getBoolean("update_daily", true) || !checkLock.tryLock()) return@withContext
+        try {
+            val today = java.time.LocalDate.now().toString()
+            if (prefs.getString("update_day", null) == today) return@withContext
+            prefs.edit().putString("update_day", today).apply()
+            val update = fetchUpdate()
+            if (update != null && prefs.getString("ignored_update", null) != update.name &&
+                prefs.getBoolean("update_daily", true)) {
+                prompt.value = update
+                if (prefs.getBoolean("update_download", false)) downloads.enqueue(update, true)
             }
-
-            available.maxByOrNull { it.versionId }?.takeIf { it.versionId > currentVersion }
-        }.onFailure {
-            it.printStackTrace()
-        }.onSuccess {
-            availableUpdate.value = it
-        }.getOrNull()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // Manual checks report the error. Startup must remain usable offline.
+        } finally {
+            checkLock.unlock()
+        }
     }
 
-    @Suppress("KotlinConstantConditions")
-    suspend fun isUpdateSupported(): Boolean {
-        return BuildConfig.BUILD_TYPE != BUILD_TYPE_RELEASE || appValidator.isOriginalApp.getOrNull() == true
+    fun dismiss(ignore: Boolean) {
+        val version = prompt.value ?: return
+        if (ignore) prefs.edit().putString("ignored_update", version.name).apply()
+        prompt.value = null
     }
+
+    suspend fun fetchUpdate(source: AppUpdateSource = defaultSource): AppVersion? = withContext(Dispatchers.IO) {
+        if (!isUpdateSupported()) return@withContext null
+        val current = VersionId(BuildConfig.VERSION_NAME)
+        val update = getAvailableVersions(source)
+            .filter { it.versionId > current && (settings.isUnstableUpdatesAllowed ||
+                (!it.preview && it.versionId.isStable)) }
+            .maxByOrNull { it.versionId }
+        availableUpdate.value = update
+        update
+    }
+
+    suspend fun isUpdateSupported() = githubRepository.isNotBlank() &&
+        BuildConfig.BUILD_TYPE in setOf("perf", "release", "debug")
 
     private fun repositoryFor(source: AppUpdateSource): String = when (source) {
         AppUpdateSource.GITHUB -> githubRepository
@@ -162,17 +178,29 @@ internal fun parseUpdateReleases(
     source: AppUpdateSource,
     repository: String,
     supportedAbis: List<String>,
+    channel: String? = null,
 ): List<AppVersion> = jsonArray.mapJSONNotNull { json ->
-    val assets = json.optJSONArray("assets")?.toAssetList().orEmpty()
+    if (json.optBoolean("draft")) return@mapJSONNotNull null
+    val tag = json.optString("tag_name").removePrefix("v")
+    if (channel != null && !Regex("""\d+\.\d+\.\d+(-(alpha|beta|rc)\d+)?""").matches(tag)) return@mapJSONNotNull null
+    val assets = json.optJSONArray("assets")?.toAssetList().orEmpty().filter {
+        if (channel == null) true else {
+            val name = it.optString("name")
+            val url = it.optString("browser_download_url")
+            name in listOf("arm64", "arm64-v8a", "armeabi-v7a", "x86", "x86_64", "universal").map { "Shiori-$tag-$channel-$it.apk" } &&
+                url == "https://github.com/$repository/releases/download/${json.getString("tag_name")}/$name" &&
+                it.optLong("size") > 0 && Regex("sha256:[a-fA-F0-9]{64}").matches(it.optString("digest"))
+        }
+    }
     if (assets.isEmpty()) {
         return@mapJSONNotNull null
     }
-    val apkAsset = assets.findBestAsset(supportedAbis) ?: assets.first()
+    val apkAsset = assets.findBestAsset(supportedAbis) ?: return@mapJSONNotNull null
     val apkUrl = apkAsset.optString("browser_download_url").takeIf { it.isNotBlank() }
         ?: return@mapJSONNotNull null
     val tagName = json.optString("tag_name")
     val versionName = when (source) {
-        AppUpdateSource.GITHUB -> json.optString("name").ifBlank { tagName }.removePrefix("v")
+        AppUpdateSource.GITHUB -> tag
         AppUpdateSource.GITCODE -> tagName.toVersionName()
     }
     val releaseUrl = when (source) {
@@ -187,23 +215,8 @@ internal fun parseUpdateReleases(
         apkUrl = apkUrl,
         description = json.optString("body"),
         source = source,
-    )
-}
-
-private fun parseVersionId(versionName: String): VersionId {
-    val normalized = versionName.trim()
-    if (normalized.startsWith('n', ignoreCase = true)) {
-        val nightlyBuild = normalized.filter { it.isDigit() }.toIntOrNull() ?: 0
-        return VersionId(0, 0, nightlyBuild, "n", 0)
-    }
-    val parts = normalized.substringBeforeLast('-').split('.')
-    val variant = normalized.substringAfterLast('-', "")
-    return VersionId(
-        major = parts.getOrNull(0)?.toIntOrNull() ?: 0,
-        minor = parts.getOrNull(1)?.toIntOrNull() ?: 0,
-        build = parts.getOrNull(2)?.toIntOrNull() ?: 0,
-        variantType = variant.filter(Char::isLetter),
-        variantNumber = variant.filter(Char::isDigit).toIntOrNull() ?: 0,
+        preview = json.optBoolean("prerelease"),
+        digest = apkAsset.optString("digest"),
     )
 }
 
@@ -237,7 +250,7 @@ private fun List<JSONObject>.findBestAsset(supportedAbis: List<String>): JSONObj
         firstOrNull { it.detectAssetAbi() == abi }?.let { return it }
     }
     return firstOrNull { it.detectAssetAbi() == ABI_UNIVERSAL }
-        ?: firstOrNull { it.detectAssetAbi() == null }
+
 }
 
 private fun String.normalizeAbi(): String? = when (lowercase()) {
@@ -249,7 +262,7 @@ private fun String.normalizeAbi(): String? = when (lowercase()) {
 }
 
 private fun JSONObject.detectAssetAbi(): String? {
-    val name = optString("name").lowercase()
+    val name = optString("name").lowercase().removeSuffix(".apk").let { if (it.endsWith("-arm64")) "$it-v8a-" else "$it-" }
     return when {
         "-$ABI_ARM64_V8A-" in name -> ABI_ARM64_V8A
         "-$ABI_ARMEABI_V7A-" in name -> ABI_ARMEABI_V7A

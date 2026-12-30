@@ -46,8 +46,8 @@ class FavouriteLibrarySnapshotStore @Inject constructor(
     private val vaultSession: VaultSession,
 ) {
 
-    fun observe(): Flow<FavouriteLibrarySnapshot> = vaultSession.unlocked.flatMapLatest { unlocked ->
-        observe(if (unlocked) 1 else 0)
+    fun observe(): Flow<FavouriteLibrarySnapshot> = vaultSession.unlocked.flatMapLatest {
+        observe(vaultSession.showVault)
     }
 
     private fun observe(showVault: Int): Flow<FavouriteLibrarySnapshot> {

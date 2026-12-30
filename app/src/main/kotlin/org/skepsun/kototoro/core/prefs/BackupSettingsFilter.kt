@@ -5,6 +5,7 @@ object BackupSettingsFilter {
 
     private val EXCLUDED_KEYS = setOf(
         AppSettings.KEY_APP_PASSWORD,
+        AppSettings.KEY_VAULT_LOCK,
         AppSettings.KEY_PROXY_PASSWORD,
         AppSettings.KEY_PROXY_LOGIN,
         AppSettings.KEY_INCOGNITO_MODE,

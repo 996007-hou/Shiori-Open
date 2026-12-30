@@ -24,10 +24,10 @@ class BookNotesRepository @Inject constructor(
     private val vaultSession: VaultSession,
 ) {
 
-    fun observeSummaries(): Flow<List<BookNotesSummary>> = vaultSession.unlocked.flatMapLatest { unlocked ->
+    fun observeSummaries(): Flow<List<BookNotesSummary>> = vaultSession.unlocked.flatMapLatest {
         combine(
             database.getNovelMarkingDao().observeAll(),
-            database.getBookmarksDao().observe(showVault = if (unlocked) 1 else 0),
+            database.getBookmarksDao().observe(showVault = vaultSession.showVault),
             database.getMediaNoteDao().observeAll(),
         ) { markings, bookmarksMap, mediaNotes ->
         // Counts come from the rule iOS shares; works are looked up by id once instead of scanning the keys per work.

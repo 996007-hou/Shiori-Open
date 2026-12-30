@@ -1,5 +1,7 @@
 package org.skepsun.kototoro.settings.compose
 
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.ui.platform.LocalView
 import kotlin.math.roundToInt
 import org.skepsun.kototoro.core.ui.MAX_REFRESH_RATE
@@ -274,6 +276,8 @@ fun AppearanceSettingsScreen(
     onAppProtectionChange: (Boolean) -> Unit,
     onVaultLockChange: (Boolean) -> Unit = {},
     onScreenshotsPolicyChange: (ScreenshotsPolicy) -> Unit,
+    inkActive: Boolean,
+    reducedPreload: Boolean,
     showFps: Boolean,
     onShowFpsChange: (Boolean) -> Unit,
     localPreviewPages: Int,
@@ -403,7 +407,7 @@ fun AppearanceSettingsScreen(
         SettingsSearchLazyReveal(listState)
         LazyColumn(
             state = listState,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().wrapContentWidth().widthIn(max = 840.dp),
             contentPadding = PaddingValues(
                 start = SettingsContentHorizontalPadding,
                 end = SettingsContentHorizontalPadding,
@@ -412,6 +416,49 @@ fun AppearanceSettingsScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+        if (page == AppearanceSettingsPage.OVERVIEW || page == AppearanceSettingsPage.LISTS) {
+            item(key = "shiori_performance") {
+                SettingsPreferenceGroup(title = stringResource(R.string.shiori_perf_group)) {
+                    item {
+                        val rates = LocalView.current.display?.scrollRates().orEmpty()
+                        val choices = listOf(
+                            SettingsChoiceOption(SYSTEM_REFRESH_RATE, stringResource(R.string.scroll_rate_system)),
+                        ) + rates.map { SettingsChoiceOption(it.roundToInt(), "${it.roundToInt()} Hz") } +
+                            SettingsChoiceOption(MAX_REFRESH_RATE, stringResource(R.string.scroll_rate_max))
+                        SettingsChoicePreference(
+                            title = stringResource(R.string.scroll_rate_title),
+                            iconRes = R.drawable.ic_view_column,
+                            value = choices.firstOrNull { it.value == scrollRefreshRate }?.value ?: SYSTEM_REFRESH_RATE,
+                            options = choices,
+                            enabled = !inkActive,
+                            summary = stringResource(if (inkActive) R.string.shiori_perf_ink else R.string.scroll_rate_summary),
+                            onValueChange = onScrollRefreshRateChange,
+                        )
+                    }
+                    item {
+                        SettingsSwitchPreference(
+                            title = stringResource(R.string.shiori_fps),
+                            iconRes = R.drawable.ic_view_column,
+                            checked = showFps,
+                            enabled = !inkActive,
+                            summary = stringResource(if (inkActive) R.string.shiori_perf_ink else R.string.shiori_fps_summary),
+                            onCheckedChange = onShowFpsChange,
+                        )
+                    }
+                    item {
+                        SettingsChoicePreference(
+                            title = stringResource(R.string.local_preview_pages),
+                            iconRes = R.drawable.ic_grid,
+                            value = localPreviewPages,
+                            options = (0..10).map { SettingsChoiceOption(it, if (it == 0) stringResource(R.string.shiori_perf_off) else stringResource(R.string.shiori_perf_pages, it)) },
+                            enabled = !reducedPreload,
+                            summary = stringResource(if (reducedPreload) R.string.shiori_perf_reduced else R.string.local_preview_summary),
+                            onValueChange = onLocalPreviewPagesChange,
+                        )
+                    }
+                }
+            }
+        }
         if (page == AppearanceSettingsPage.OVERVIEW) {
         item(key = "appearance_theme_and_color") {
             SettingsPreferenceGroup(
@@ -687,40 +734,6 @@ fun AppearanceSettingsScreen(
                         valueText = { "$it%" },
                         enabled = state.isRailAnimationSettingsEnabled,
                         onValueChange = onRailAnimationIntensityChange,
-                    )
-                }
-                item {
-                    val rates = LocalView.current.display?.scrollRates().orEmpty()
-                    val choices = listOf(
-                        SettingsChoiceOption(SYSTEM_REFRESH_RATE, stringResource(R.string.scroll_rate_system)),
-                    ) + rates.map { SettingsChoiceOption(it.roundToInt(), "${it.roundToInt()} Hz") } +
-                        SettingsChoiceOption(MAX_REFRESH_RATE, stringResource(R.string.scroll_rate_max))
-                    SettingsChoicePreference(
-                        title = stringResource(R.string.scroll_rate_title),
-                        iconRes = R.drawable.ic_view_column,
-                        value = choices.firstOrNull { it.value == scrollRefreshRate }?.value ?: SYSTEM_REFRESH_RATE,
-                        options = choices,
-                        summary = stringResource(R.string.scroll_rate_summary),
-                        onValueChange = onScrollRefreshRateChange,
-                    )
-                }
-                item {
-                    SettingsSwitchPreference(
-                        title = stringResource(R.string.shiori_fps),
-                        iconRes = R.drawable.ic_view_column,
-                        checked = showFps,
-                        summary = stringResource(R.string.shiori_fps_summary),
-                        onCheckedChange = onShowFpsChange,
-                    )
-                }
-                item {
-                    SettingsChoicePreference(
-                        title = stringResource(R.string.local_preview_pages),
-                        iconRes = R.drawable.ic_grid,
-                        value = localPreviewPages,
-                        options = (0..10).map { SettingsChoiceOption(it, it.toString()) },
-                        summary = stringResource(R.string.local_preview_summary),
-                        onValueChange = onLocalPreviewPagesChange,
                     )
                 }
                 item {

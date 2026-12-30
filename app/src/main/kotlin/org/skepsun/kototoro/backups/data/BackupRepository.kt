@@ -60,6 +60,8 @@ import org.skepsun.kototoro.backups.domain.BackupSection
 import org.skepsun.kototoro.backups.domain.of
 import org.skepsun.kototoro.backups.domain.SourceOriginMaterializer
 import org.skepsun.kototoro.core.db.MangaDatabase
+import org.skepsun.kototoro.core.vault.CategoryRestore
+import org.skepsun.kototoro.core.vault.categoryRestore
 import org.skepsun.kototoro.core.db.entity.ExternalExtensionRepoEntity
 import org.skepsun.kototoro.core.db.entity.RestoreCheckpointDao
 import org.skepsun.kototoro.core.db.entity.RestoreCheckpointEntity
@@ -347,7 +349,10 @@ class BackupRepository @Inject constructor(
 
                 BackupSection.CATEGORIES -> output.writeJsonArray(
                     section = BackupSection.CATEGORIES,
-                    data = database.getFavouriteCategoriesDao().findAll().map(::CategoryBackup).asFlow(),
+                    data = database.getFavouriteCategoriesDao().let { dao ->
+                        val vault = if (format == ExportFormat.KOTATSU) null else dao.findVaultCategory()
+                        (dao.findAll() + listOfNotNull(vault)).map(::CategoryBackup).asFlow()
+                    },
                     serializer = serializer(),
                 )
 
@@ -605,10 +610,18 @@ class BackupRepository @Inject constructor(
                         CompositeResult.EMPTY
                     }
                     BackupSection.CATEGORIES -> sectionInput.readJsonArray<CategoryBackup>(serializer()).restoreToDb("CATEGORIES") {
-                        if (restoreContext.isLegacySemanticSchema && restoreMode == RestoreMode.MERGE) {
-                            restoreLegacyCategory(it, legacyCategoryIdMapping)
-                        } else {
-                            getFavouriteCategoriesDao().upsert(it.toEntity())
+                        val dao = getFavouriteCategoriesDao()
+                        val incomingId = it.categoryId.toLong()
+                        val existing = dao.findIncludingDeleted(incomingId)
+                        val remapMerge = restoreMode == RestoreMode.MERGE &&
+                            (restoreContext.isLegacySemanticSchema || (existing != null && existing.title != it.title))
+                        when (categoryRestore(it.isVault, existing?.isVault == true, remapMerge)) {
+                            CategoryRestore.VAULT -> {
+                                dao.insertVaultCategoryIfMissing()
+                                legacyCategoryIdMapping[incomingId] = checkNotNull(dao.findVaultCategory()).categoryId.toLong()
+                            }
+                            CategoryRestore.REMAP -> restoreLegacyCategory(it, legacyCategoryIdMapping)
+                            CategoryRestore.DIRECT -> dao.upsert(it.toEntity())
                         }
                     }
 
@@ -645,6 +658,7 @@ class BackupRepository @Inject constructor(
                         } else {
                             getFavouritesDao().upsert(mappedCandidate)
                         }
+                        getMangaDao().recomputeVaultHidden(listOf(mappedCandidate.mangaId))
                     }
 
                     BackupSection.SETTINGS -> sectionInput.readMap().let { map ->
@@ -772,6 +786,7 @@ class BackupRepository @Inject constructor(
                             } else {
                                 getFavouritesDao().upsert(fav)
                             }
+                            getMangaDao().recomputeVaultHidden(listOf(fav.mangaId))
                         }
                     }
 
@@ -871,6 +886,11 @@ class BackupRepository @Inject constructor(
                 materializeSourceOriginsIntoDb()
             }
             val legacyJarReposImported = restoreLegacyJarRepositoriesIfNeeded(effectiveSections, archiveSections, restoredSections)
+            if (result.failures.isEmpty() && BackupSection.CATEGORIES in restoredSections &&
+                (BackupSection.FAVOURITES in restoredSections || BackupSection.WORK_FAVOURITES in restoredSections)
+            ) {
+                database.getMangaDao().recomputeAllVaultHidden()
+            }
             trimRestoredTrackLogs(restoredSections)
             Log.i(
                 TAG,

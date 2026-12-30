@@ -34,8 +34,8 @@ class SuggestionRepository @Inject constructor(
 ) {
 
     fun observeAll(): Flow<List<Content>> {
-        return vaultSession.unlocked.flatMapLatest { unlocked ->
-            db.getSuggestionDao().observeAll(showVault = if (unlocked) 1 else 0).withCurrentPreferences()
+        return vaultSession.unlocked.flatMapLatest {
+            db.getSuggestionDao().observeAll(showVault = vaultSession.showVault).withCurrentPreferences()
         }
     }
 
@@ -45,13 +45,13 @@ class SuggestionRepository @Inject constructor(
         contentTypes: Collection<String>? = null,
         direction: SuggestionDirection? = null,
     ): Flow<List<Content>> {
-        return vaultSession.unlocked.flatMapLatest { unlocked ->
+        return vaultSession.unlocked.flatMapLatest {
             db.getSuggestionDao().observeAll(
                 Int.MAX_VALUE,
                 filterOptions.toCriteria(),
                 contentTypes,
                 direction?.name,
-                showVault = if (unlocked) 1 else 0,
+                showVault = vaultSession.showVault,
             ).withCurrentPreferences().map { it.take(limit) }
         }
     }
@@ -61,8 +61,8 @@ class SuggestionRepository @Inject constructor(
     }
 
     fun observeReasons(): Flow<Map<Long, Pair<SuggestionDirection, String?>>> =
-        vaultSession.unlocked.flatMapLatest { unlocked ->
-            db.getSuggestionDao().observeAll(showVault = if (unlocked) 1 else 0)
+        vaultSession.unlocked.flatMapLatest {
+            db.getSuggestionDao().observeAll(showVault = vaultSession.showVault)
         }.map { rows ->
             rows.associate { it.suggestion.mangaId to (SuggestionDirection.of(it.suggestion.direction) to it.suggestion.reason) }
         }

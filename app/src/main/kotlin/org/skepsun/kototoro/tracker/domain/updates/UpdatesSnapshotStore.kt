@@ -39,8 +39,8 @@ class UpdatesSnapshotStore @Inject constructor(
     private val vaultSession: VaultSession,
 ) {
 
-    fun observe(): Flow<UpdatesSnapshot> = vaultSession.unlocked.flatMapLatest { unlocked ->
-        observe(if (unlocked) 1 else 0)
+    fun observe(): Flow<UpdatesSnapshot> = vaultSession.unlocked.flatMapLatest {
+        observe(vaultSession.showVault)
     }
 
     private fun observe(showVault: Int): Flow<UpdatesSnapshot> {

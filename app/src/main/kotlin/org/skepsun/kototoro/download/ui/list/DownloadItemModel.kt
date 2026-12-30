@@ -44,6 +44,7 @@ data class DownloadItemModel(
     val speedBytesPerSecond: Long = 0L,
     val wait: DownloadWait? = null,
     val queueOrder: Long = 0L,
+    val privateDownload: Boolean = false,
 ) : ListModel, Comparable<DownloadItemModel> {
 
     val percent: Float

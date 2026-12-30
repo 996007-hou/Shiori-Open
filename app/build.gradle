@@ -41,8 +41,17 @@ def debugOnlyAbiBuild = !requestedTaskNames.isEmpty() &&
 def shioriArm64Only = providers.gradleProperty('shioriArm64Only').map { it.toBoolean() }.getOrElse(false)
 def activeAbiFilters = (debugOnlyAbiBuild || shioriArm64Only) ? ['arm64-v8a'] : allAbiFilters
 
+// An explicit signed build must never silently produce an unsigned APK.
+if (providers.gradleProperty('shioriRequireSigning').orNull == 'true') {
+    def missing = ['RELEASE_STORE_FILE','RELEASE_STORE_PASSWORD','RELEASE_KEY_ALIAS','RELEASE_KEY_PASSWORD']
+        .findAll { !project.findProperty(it)?.toString()?.trim() }
+    if (missing || !file(project.property('RELEASE_STORE_FILE')).isFile()) {
+        throw new GradleException("Missing release signing inputs or keystore: " + missing.join(', '))
+    }
+}
+
 android {
-	// Phase B: Compose 1.12 requires compileSdk 37; targetSdk stays 36
+    // Phase B: Compose 1.12 requires compileSdk 37; targetSdk stays 36
 	// (Android 17 orientation-lock behavior rework is tracked in Phase E).
 	// Compose ui 1.13 (BlurRadiusSpec, immersive edge blur) further requires the 37.1 minor SDK.
 	compileSdk {
@@ -73,8 +82,8 @@ android {
 		// Phase E: targetSdk 37. Large-screen orientation locks are skipped in
 		// ScreenOrientationHelper to match Android 17 behavior.
 		targetSdk = 37
-		versionCode = 1296
-		versionName = '2.6.14'
+		versionCode = 1300
+		versionName = '2.7.1'
 		manifestPlaceholders = [
 			appClassName: 'org.skepsun.kototoro.KototoroApp'
 		]

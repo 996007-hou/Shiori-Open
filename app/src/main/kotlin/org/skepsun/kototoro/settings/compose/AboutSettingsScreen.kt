@@ -84,6 +84,58 @@ fun AboutSettingsScreen(
                     }
                     if (isUpdateSupported) {
                         item {
+                            val state = remember { androidx.compose.runtime.mutableStateOf(settings.prefs.getBoolean("update_daily", true)) }
+                            SettingsSwitchPreference(
+                                title = "自动检查更新",
+                                summary = "每天首次进入主页时检查",
+                                iconRes = R.drawable.ic_app_update,
+                                checked = state.value,
+                                enabled = true,
+                                onCheckedChange = { value ->
+                                    state.value = value
+                                    settings.prefs.edit().putBoolean("update_daily", value).apply()
+                                },
+                            )
+                        }
+                        item {
+                            val state = remember { androidx.compose.runtime.mutableStateOf(settings.prefs.getBoolean("update_download", false)) }
+                            SettingsSwitchPreference(
+                                title = "自动下载更新",
+                                summary = "只下载，安装需要手动确认",
+                                iconRes = R.drawable.ic_app_update,
+                                checked = state.value,
+                                enabled = true,
+                                onCheckedChange = { value ->
+                                    state.value = value
+                                    settings.prefs.edit().putBoolean("update_download", value).apply()
+                                },
+                            )
+                        }
+                        item {
+                            val state = remember { androidx.compose.runtime.mutableStateOf(settings.prefs.getBoolean("update_wifi", true)) }
+                            SettingsSwitchPreference(
+                                title = "仅通过 Wi-Fi 自动下载",
+                                summary = "手动更新不受此限制",
+                                iconRes = R.drawable.ic_app_update,
+                                checked = state.value,
+                                enabled = true,
+                                onCheckedChange = { value ->
+                                    state.value = value
+                                    settings.prefs.edit().putBoolean("update_wifi", value).apply()
+                                },
+                            )
+                        }
+                        item {
+                            val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+                            val repo = stringResource(R.string.github_updates_repo)
+                            SettingsActionPreference(
+                                title = "历史版本与更新日志",
+                                summary = "GitHub Releases",
+                                iconRes = R.drawable.ic_history_selector,
+                                onClick = { uriHandler.openUri("https://github.com/$repo/releases") },
+                            )
+                        }
+                        item {
                             SettingsSwitchPreference(
                                 title = stringResource(R.string.allow_unstable_updates),
                                 iconRes = R.drawable.ic_new,

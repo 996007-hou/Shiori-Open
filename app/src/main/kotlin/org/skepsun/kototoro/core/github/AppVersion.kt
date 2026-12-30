@@ -22,6 +22,8 @@ data class AppVersion(
     val apkUrl: String,
     val description: String,
     val source: AppUpdateSource = AppUpdateSource.GITHUB,
+    val digest: String = "",
+    val preview: Boolean = false,
 ) : Parcelable {
 
     @IgnoredOnParcel

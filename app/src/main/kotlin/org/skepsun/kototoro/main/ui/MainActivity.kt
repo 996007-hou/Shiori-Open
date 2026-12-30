@@ -213,6 +213,32 @@ class MainActivity : BaseComposeActivity(), SystemInstallLauncherHost {
             val suggestionState by searchSuggestionViewModel.suggestionState.collectAsStateWithLifecycle(
                 initialValue = SearchSuggestionState(),
             )
+            val prompt by viewModel.updatePrompt.collectAsStateWithLifecycle()
+            prompt?.let { release ->
+                androidx.compose.material3.AlertDialog(
+                    onDismissRequest = { viewModel.dismissUpdate(false) },
+                    title = { androidx.compose.material3.Text("Shiori " + release.name) },
+                    text = { androidx.compose.material3.Text(
+                        android.text.format.Formatter.formatFileSize(this@MainActivity, release.apkSize) + "\n" +
+                            release.description.take(400)) },
+                    confirmButton = {
+                        androidx.compose.material3.TextButton(onClick = {
+                            viewModel.dismissUpdate(false)
+                            this@MainActivity.router.openAppUpdate()
+                        }) { androidx.compose.material3.Text("查看更新") }
+                    },
+                    dismissButton = {
+                        androidx.compose.foundation.layout.Row {
+                            androidx.compose.material3.TextButton(onClick = { viewModel.dismissUpdate(true) }) {
+                                androidx.compose.material3.Text("忽略此版本")
+                            }
+                            androidx.compose.material3.TextButton(onClick = { viewModel.dismissUpdate(false) }) {
+                                androidx.compose.material3.Text("稍后提醒")
+                            }
+                        }
+                    },
+                )
+            }
             val appUpdate by viewModel.appUpdate.collectAsStateWithLifecycle(initialValue = null)
             val isIncognitoModeEnabled by viewModel.isIncognitoModeEnabled.collectAsStateWithLifecycle()
             val isResumeEnabled by viewModel.isResumeEnabled.collectAsStateWithLifecycle()
@@ -582,6 +608,7 @@ class MainActivity : BaseComposeActivity(), SystemInstallLauncherHost {
 
     override fun onResume() {
         super.onResume()
+        viewModel.checkUpdates()
         syncSpaceRuntime()
         if (topBarController.currentFilterCallback != null) {
             topBarController.refreshFilters()

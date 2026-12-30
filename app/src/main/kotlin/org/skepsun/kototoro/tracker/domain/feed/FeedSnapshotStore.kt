@@ -43,8 +43,8 @@ class FeedSnapshotStore @Inject constructor(
         originGroupOf = sourceGroupManager::getOriginGroupByName,
     )
 
-    fun observe(): Flow<FeedSnapshot> = vaultSession.unlocked.flatMapLatest { unlocked ->
-        assembler.observe(database, showVault = if (unlocked) 1 else 0)
+    fun observe(): Flow<FeedSnapshot> = vaultSession.unlocked.flatMapLatest {
+        assembler.observe(database, showVault = vaultSession.showVault)
     }.flowOn(Dispatchers.Default)
 
     internal fun buildSnapshot(

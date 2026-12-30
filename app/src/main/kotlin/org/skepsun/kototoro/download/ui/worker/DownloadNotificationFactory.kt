@@ -52,6 +52,7 @@ private const val GROUP_ID = "downloads"
 
 class DownloadNotificationFactory @AssistedInject constructor(
     @LocalizedAppContext private val context: Context,
+    private val database: org.skepsun.kototoro.core.db.MangaDatabase,
     private val workManager: WorkManager,
     private val coil: ImageLoader,
     private val contentDataRepository: ContentDataRepository,
@@ -142,6 +143,17 @@ class DownloadNotificationFactory @AssistedInject constructor(
 
     suspend fun create(state: DownloadState?): Notification = mutex.withLock {
         val displayContent = resolveDisplayContent(state)
+        if (state != null) {
+            val ids = listOfNotNull(state.manga.id, state.displayMangaId, displayContent?.id, state.localContent?.manga?.id).distinct()
+            val privateTask = try {
+                database.getMangaDao().findEntitiesByIds(ids).any { it.vaultHidden }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                true
+            }
+            if (privateTask) return@withLock privateNotification(state)
+        }
         val titleContent = displayContent ?: state?.manga
         if (state == null) {
             builder.setContentTitle(context.getString(R.string.manga_downloading_))
@@ -290,6 +302,38 @@ class DownloadNotificationFactory @AssistedInject constructor(
             }
         }
         return builder.build()
+    }
+
+    // A fresh builder avoids reusing an earlier cover, title, detail intent or error text.
+    private fun privateNotification(state: DownloadState): Notification {
+        val done = state.isCompleted || state.isPartial || state.localContent != null ||
+            state.isStopped || (state.error != null && !state.isPaused)
+        val safe = NotificationCompat.Builder(context, if (isSilent) CHANNEL_ID_SILENT else CHANNEL_ID_DEFAULT)
+            .setSmallIcon(if (done) android.R.drawable.stat_sys_download_done else android.R.drawable.stat_sys_download)
+            .setContentTitle(context.getString(R.string.shiori_private_download))
+            .setContentIntent(queueIntent)
+            .setVisibility(NotificationCompat.VISIBILITY_SECRET)
+            .setSilent(true).setOnlyAlertOnce(true).setOngoing(!done).setAutoCancel(done)
+        val label = when {
+            state.wait != null -> state.wait.label
+            state.error != null -> R.string.error
+            state.isStopped -> R.string.queued
+            state.isPartial -> R.string.download_partial
+            done -> state.taskKind.completedStatusResId
+            state.isPaused -> R.string.paused
+            else -> state.taskKind.activeStatusResId
+        }
+        safe.setContentText(context.getString(label))
+        if (!done) {
+            safe.setProgress(state.max, state.progress, state.isIndeterminate)
+            safe.addAction(actionCancel)
+            when {
+                state.wait == org.skepsun.kototoro.download.domain.DownloadWait.VERIFICATION -> safe.addAction(actionVerify)
+                state.isPaused -> safe.addAction(if (state.error == null) actionResume else actionRetry)
+                state.wait == null -> safe.addAction(actionPause)
+            }
+        }
+        return safe.build()
     }
 
     private suspend fun resolveDisplayContent(state: DownloadState?): Content? {

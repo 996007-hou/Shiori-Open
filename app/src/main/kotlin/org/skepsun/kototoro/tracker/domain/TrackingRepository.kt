@@ -85,16 +85,16 @@ class TrackingRepository @Inject constructor(
     }
 
     fun observeUpdatedContentCount(): Flow<Int> {
-        return vaultSession.unlocked.flatMapLatest { unlocked ->
-            db.getTracksDao().observeUpdateContentCount(showVault = if (unlocked) 1 else 0)
+        return vaultSession.unlocked.flatMapLatest {
+            db.getTracksDao().observeUpdateContentCount(showVault = vaultSession.showVault)
         }
             .distinctUntilChanged()
             .onStart { gcIfNeeded() }
     }
 
     fun observeUnreadUpdatesCount(): Flow<Int> {
-        return vaultSession.unlocked.flatMapLatest { unlocked ->
-            db.getTracksDao().observeUnreadWorkCount(showVault = if (unlocked) 1 else 0)
+        return vaultSession.unlocked.flatMapLatest {
+            db.getTracksDao().observeUnreadWorkCount(showVault = vaultSession.showVault)
         }
     }
 
@@ -103,12 +103,12 @@ class TrackingRepository @Inject constructor(
         filterOptions: Set<ListFilterOption>,
         contentTypes: Collection<String>? = null,
     ): Flow<List<ContentTracking>> {
-        return vaultSession.unlocked.flatMapLatest { unlocked ->
+        return vaultSession.unlocked.flatMapLatest {
             db.getTracksDao().observeUpdatedContent(
                 limit,
                 filterOptions.toCriteria(),
                 contentTypes,
-                showVault = if (unlocked) 1 else 0,
+                showVault = vaultSession.showVault,
             )
         }
             .mapLatest { tracks ->

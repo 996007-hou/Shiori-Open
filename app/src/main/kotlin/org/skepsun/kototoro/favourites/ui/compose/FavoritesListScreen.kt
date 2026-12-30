@@ -89,6 +89,7 @@ fun KototoroFavoritesListScreen(
         FavoritesFolderWindow(
             listHost = listHost,
             folder = folder,
+            onChooseCategory = { content -> openFolder = null; appRouter.showFavoriteDialog(content) },
             onOpenDetails = { content -> openFolder = null; openDetails(content, null) },
             onDismiss = { openFolder = null },
         )

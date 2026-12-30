@@ -523,6 +523,7 @@ class FavouritesRepository @Inject constructor(
         if (entries.isEmpty()) return emptyList()
         val mangaIds = entries.map { it.mangaId }.distinct()
         val contentsById = db.getMangaDao().findWithTagsByIds(mangaIds)
+            .filterNot { it.manga.vaultHidden }
             .associate { it.manga.id to it.toContent() }
         val pinnedIds = db.getFavouritesDao().findPinnedIds(mangaIds).toSet()
 
@@ -555,7 +556,7 @@ class FavouritesRepository @Inject constructor(
 
     @VisibleForTesting
     internal suspend fun buildFavouriteCategoryIdsByFeedKey(): Map<String, Set<Long>> {
-        val entries = db.getFavouritesDao().findAllActiveEntries()
+        val entries = db.getFavouritesDao().findAllActiveEntries(showVault = 0)
         if (entries.isEmpty()) {
             return emptyMap()
         }

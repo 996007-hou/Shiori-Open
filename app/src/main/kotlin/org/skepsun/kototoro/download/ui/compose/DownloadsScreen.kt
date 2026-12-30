@@ -103,7 +103,7 @@ fun AppDownloadsRoute(
     }
     var translationQueueId by remember { mutableStateOf<java.util.UUID?>(null) }
     val translationWork = items.filterIsInstance<DownloadItemModel>()
-        .firstOrNull { it.id == translationQueueId && !it.workState.isFinished }
+        .firstOrNull { it.id == translationQueueId && !it.privateDownload && !it.workState.isFinished }
     if (translationWork != null) {
         val chapters by produceState<List<QueuedTranslationChapter>?>(null, translationWork.id) {
             value = viewModel.translationQueueChapters(translationWork)
@@ -346,12 +346,12 @@ fun AppDownloadsRoute(
                             onItemLongClick = {
                                 selectionIds = if (isSelected) selectionIds - item.id.mostSignificantBits else selectionIds + item.id.mostSignificantBits
                             },
-                            onExpandClick = { viewModel.expandCollapse(item) },
+                            onExpandClick = { if (!item.privateDownload) viewModel.expandCollapse(item) },
                             onPauseClick = { viewModel.pause(setOf(item.id.mostSignificantBits)) },
                             onResumeClick = { viewModel.resume(setOf(item.id.mostSignificantBits)) },
                             onCancelClick = { viewModel.cancel(setOf(item.id.mostSignificantBits)) },
                             onVerifyClick = { openVerification(item.id) },
-                            onManageTranslation = if (item.taskKind == DownloadTaskKind.TRANSLATE && !item.workState.isFinished) {
+                            onManageTranslation = if (!item.privateDownload && item.taskKind == DownloadTaskKind.TRANSLATE && !item.workState.isFinished) {
                                 { translationQueueId = item.id }
                             } else null,
                             onTogglePriority = if (item.taskKind == DownloadTaskKind.DOWNLOAD && !item.workState.isFinished) {
@@ -446,7 +446,7 @@ private fun DownloadItemRow(
     DownloadQueueCard(
         item = DownloadQueueItemUiModel(
             key = item.id.toString(),
-            title = item.displayManga?.title ?: item.executionManga?.title ?: stringResource(R.string.unknown),
+            title = if (item.privateDownload) stringResource(R.string.shiori_private_download) else item.displayManga?.title ?: item.executionManga?.title ?: stringResource(R.string.unknown),
             subtitle = item.currentChapterTitle,
             status = if (item.wait == null) item.workState.toQueueStatus() else DownloadQueueStatus.QUEUED,
             statusText = stringResource(

@@ -1,0 +1,7 @@
+<resources>
+    <string name="shiori_perf_group">性能与流畅度</string>
+    <string name="shiori_perf_ink">墨水屏模式已开启，此功能暂时停用。</string>
+    <string name="shiori_perf_reduced">已开启「减少预加载」，关闭后可调整提前解码页数。</string>
+    <string name="shiori_perf_off">关闭</string>
+    <string name="shiori_perf_pages">%1$d 页</string>
+</resources>

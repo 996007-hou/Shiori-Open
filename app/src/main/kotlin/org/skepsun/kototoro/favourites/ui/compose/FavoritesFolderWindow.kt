@@ -54,6 +54,7 @@ internal fun FavoritesFolderWindow(
     listHost: FavouritesListHost,
     folder: String,
     onOpenDetails: (Content) -> Unit,
+    onChooseCategory: (Content) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val cards by remember(listHost, folder) { listHost.observeFolderCards(folder) }
@@ -121,6 +122,7 @@ internal fun FavoritesFolderWindow(
                         FolderWorkCell(
                             card = card,
                             onOpen = { onOpenDetails(card.toContentWithOverride()) },
+                            onChooseCategory = { onChooseCategory(card.toContentWithOverride()) },
                             onRemoveFromFolder = { listHost.moveToFolder(setOf(card.id), null) },
                         )
                     }
@@ -163,7 +165,7 @@ internal fun FavoritesFolderWindow(
 }
 
 @Composable
-private fun FolderWorkCell(card: ContentGridModel, onOpen: () -> Unit, onRemoveFromFolder: () -> Unit) {
+private fun FolderWorkCell(card: ContentGridModel, onOpen: () -> Unit, onChooseCategory: () -> Unit, onRemoveFromFolder: () -> Unit) {
     var menuOpen by remember { mutableStateOf(false) }
     Box {
         KototoroContentCardGrid(
@@ -174,6 +176,10 @@ private fun FolderWorkCell(card: ContentGridModel, onOpen: () -> Unit, onRemoveF
             onLongClick = { menuOpen = true },
         )
         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.shiori_choose_categories)) },
+                onClick = { menuOpen = false; onChooseCategory() },
+            )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.favourites_folder_remove)) },
                 onClick = { menuOpen = false; onRemoveFromFolder() },

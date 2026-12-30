@@ -138,10 +138,13 @@ class MainViewModel @Inject constructor(
         valueProducer = { isIncognitoModeEnabled },
     )
 
+    val updatePrompt = appUpdateRepository.prompt
+    fun dismissUpdate(ignore: Boolean) = appUpdateRepository.dismiss(ignore)
+    fun checkUpdates() {
+        launchJob { appUpdateRepository.checkDaily() }
+    }
+
     init {
-        launchJob {
-            appUpdateRepository.fetchUpdate()
-        }
         launchJob(Dispatchers.Default) {
             if (sourcesRepository.isSetupRequired()) {
                 onFirstStart.call(Unit)

@@ -1,0 +1,7 @@
+<resources>
+    <string name="shiori_perf_group">Performance and scrolling</string>
+    <string name="shiori_perf_ink">Disabled while e-ink mode is active.</string>
+    <string name="shiori_perf_reduced">Reduced preloading is on. Turn it off to use local previews.</string>
+    <string name="shiori_perf_off">Off</string>
+    <string name="shiori_perf_pages">%1$d pages</string>
+</resources>

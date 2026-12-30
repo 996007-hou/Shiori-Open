@@ -590,6 +590,8 @@ fun AppearanceSettingsRoute(
         onAppProtectionChange = { coordinator.updateAppProtection(it) },
         onVaultLockChange = { settings.isVaultLockEnabled = it },
         onScreenshotsPolicyChange = { settings.screenshotsPolicy = it },
+        inkActive = settings.observeAsState(AppSettings.KEY_EINK_MODE) { isEInkModeEnabled }.value,
+        reducedPreload = settings.observeAsState(AppSettings.KEY_READER_REDUCE_PRELOAD) { isReaderPreloadReductionEnabled }.value,
         showFps = settings.observeAsState(AppSettings.KEY_SHOW_FPS) { showFps }.value,
         onShowFpsChange = { settings.showFps = it },
         localPreviewPages = settings.observeAsState(AppSettings.KEY_LOCAL_PREVIEW_PAGES) { localPreviewPages }.value,

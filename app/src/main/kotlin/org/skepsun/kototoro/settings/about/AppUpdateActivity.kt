@@ -30,39 +30,15 @@ import org.skepsun.kototoro.core.nav.router
 class AppUpdateActivity : BaseComposeActivity() {
 
     private val viewModel: AppUpdateViewModel by viewModels()
-    private lateinit var downloadReceiver: UpdateDownloadReceiver
     private var operationErrorMessage by mutableStateOf<String?>(null)
-
-    private val permissionRequest = registerForActivityResult(
-        ActivityResultContracts.RequestPermission(),
-    ) {
-        if (it) {
-            viewModel.startDownload()
-        } else {
-            openInBrowser()
-        }
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        downloadReceiver = UpdateDownloadReceiver(viewModel)
-
-        ContextCompat.registerReceiver(
-            this,
-            downloadReceiver,
-            IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE),
-            ContextCompat.RECEIVER_EXPORTED,
-        )
-
         viewModel.onError.observeEvent(this) {
             operationErrorMessage = it.getDisplayMessage(resources)
         }
         viewModel.onDownloadDone.observeEvent(this) { intent ->
-            try {
-                startActivity(intent)
-            } catch (e: ActivityNotFoundException) {
-                e.printStackTraceDebug()
-            }
+            launchInstaller(intent)
         }
 
         setComposeContent {
@@ -101,45 +77,24 @@ class AppUpdateActivity : BaseComposeActivity() {
         }
     }
 
-    override fun onDestroy() {
-        unregisterReceiver(downloadReceiver)
-        super.onDestroy()
-    }
-
     private fun doUpdate() {
         operationErrorMessage = null
-        viewModel.installIntent.value?.let { intent ->
-            try {
-                startActivity(intent)
-            } catch (e: Exception) {
-                operationErrorMessage = e.getDisplayMessage(resources)
-            }
-            return
-        }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            permissionRequest.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
-        } else {
-            viewModel.startDownload()
-        }
+        viewModel.installIntent.value?.let { launchInstaller(it) } ?: viewModel.startDownload()
     }
 
-    private fun openInBrowser() {
-        val url = viewModel.getReleasePageUrl() ?: return
-        if (!router.openExternalBrowser(url, getString(R.string.open_in_browser))) {
-            lifecycleScope.launch {
-                snackbarHostState.showSnackbar(getString(R.string.operation_not_supported))
-            }
-        }
+    private val permission = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (packageManager.canRequestPackageInstalls()) {
+            viewModel.installIntent.value?.let { launchInstaller(it) }
+        } else operationErrorMessage = "未允许安装应用，可再次点击更新授权"
     }
 
-    private class UpdateDownloadReceiver(
-        private val viewModel: AppUpdateViewModel,
-    ) : BroadcastReceiver() {
-
-        override fun onReceive(context: Context, intent: Intent) {
-            if (intent.action == DownloadManager.ACTION_DOWNLOAD_COMPLETE) {
-                viewModel.onDownloadComplete(intent)
-            }
+    private fun launchInstaller(intent: Intent) {
+        try {
+            if (packageManager.canRequestPackageInstalls()) startActivity(intent)
+            else permission.launch(Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                android.net.Uri.parse("package:$packageName")))
+        } catch (e: Exception) {
+            operationErrorMessage = e.getDisplayMessage(resources)
         }
     }
 }

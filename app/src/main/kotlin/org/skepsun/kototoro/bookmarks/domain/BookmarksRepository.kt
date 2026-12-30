@@ -38,8 +38,8 @@ class BookmarksRepository @Inject constructor(
     }
 
     fun observeBookmarks(): Flow<Map<Content, List<Bookmark>>> {
-        return vaultSession.unlocked.flatMapLatest { unlocked ->
-            db.getBookmarksDao().observe(showVault = if (unlocked) 1 else 0)
+        return vaultSession.unlocked.flatMapLatest {
+            db.getBookmarksDao().observe(showVault = vaultSession.showVault)
         }.map { map ->
             val res = LinkedHashMap<Content, List<Bookmark>>(map.size)
             for ((k, v) in map) {

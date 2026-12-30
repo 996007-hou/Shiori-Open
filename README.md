@@ -2,11 +2,17 @@
 
 Shiori 是基于 [Kototoro](https://github.com/Kototoro-app/Kototoro) 独立维护的 Android 阅读器，支持漫画、小说、视频和本地文件管理，重点改善平板长条阅读、离线下载和收藏隐私。
 
-**当前源码 2.6.14 · Android 8.0 及以上 · ARM64 开发构建**
+**当前源码 2.7.1 · Android 8.0 及以上 · ARM64 开发构建**
 
-2.6.14 尚未发布正式 APK。开发者可按[构建说明](PUBLIC_SOURCE.md#android-arm64-开发构建)自行编译。正式安装包发布后可在 [Releases](https://github.com/996007-hou/Shiori-Open/releases) 查看。
+2.7.1 尚未发布正式 APK。开发者可按[构建说明](PUBLIC_SOURCE.md#android-arm64-开发构建)自行编译。正式安装包发布后可在 [Releases](https://github.com/996007-hou/Shiori-Open/releases) 查看。
 
 [使用指南](docs/USER_GUIDE.md) · [更新日志](CHANGELOG.md) · [问题反馈](https://github.com/996007-hou/Shiori-Open/issues/new/choose) · [内容与权利说明](docs/CONTENT_POLICY.md)
+
+## 应用更新
+
+在 **设置 → 关于 → 应用版本** 手动检查。默认每天首次进入主页时检查一次。可忽略某个版本或稍后再看。自动下载默认关闭，开启后默认仅使用 Wi-Fi。安装需要本人在 Android 系统界面确认。
+
+更新来自本仓库的 [Releases](https://github.com/996007-hou/Shiori-Open/releases)。只会提示与当前构建渠道和设备架构匹配的新版本。尚未发布兼容安装包时，可继续使用现有版本。请勿卸载原应用来解决签名不一致的问题，以免丢失本地数据。
 
 ## 常用功能
 

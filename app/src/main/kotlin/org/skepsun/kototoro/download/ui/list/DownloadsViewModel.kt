@@ -67,6 +67,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class DownloadsViewModel @Inject constructor(
+    private val database: org.skepsun.kototoro.core.db.MangaDatabase,
     private val workScheduler: DownloadWorker.Scheduler,
     private val mangaDataRepository: ContentDataRepository,
     private val mangaRepositoryFactory: ContentRepository.Factory,
@@ -137,8 +138,27 @@ class DownloadsViewModel @Inject constructor(
 
     val onActionDone = MutableEventFlow<ReversibleAction>()
 
-    val items = works.map {
-        it?.toUiList() ?: listOf(LoadingState)
+    val items = combine(
+        works,
+        database.invalidationTracker.createFlow(
+            org.skepsun.kototoro.core.db.TABLE_FAVOURITES,
+            org.skepsun.kototoro.core.db.TABLE_FAVOURITE_CATEGORIES,
+            emitInitialState = true,
+        ).map {
+            val vault = database.getFavouriteCategoriesDao().findVaultCategory()
+            if (vault == null) emptySet<Long>()
+            else database.getFavouritesDao().findActive(vault.categoryId.toLong()).mapTo(HashSet()) { it.mangaId }
+        },
+    ) { jobs, hidden ->
+        if (jobs == null) return@combine listOf<ListModel>(LoadingState)
+        jobs.map { job ->
+            if (!org.skepsun.kototoro.core.vault.hideDownload(hidden, job.executionManga?.id, job.displayManga?.id)) job
+            else job.copy(
+                privateDownload = true, executionManga = null, displayManga = null,
+                currentChapterTitle = null, error = job.error?.let { "" }, isExpanded = false,
+                chapters = MutableStateFlow<List<DownloadChapter>?>(emptyList()),
+            )
+        }.toUiList()
     }.stateIn(viewModelScope + Dispatchers.Default, SharingStarted.Eagerly, listOf(LoadingState))
 
     val hasPausedWorks = works.map {
