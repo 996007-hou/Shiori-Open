@@ -1,0 +1,13 @@
+<resources>
+    <string name="shiori_download_damaged">The page is damaged or is not an image. Retry to fetch it again.</string>
+    <string name="shiori_download_partial">Incomplete chapter (%1$d/%2$d pages). Valid pages retained for retry.</string>
+    <string name="shiori_download_empty">No pages returned. Check chapter access or update the source.</string>
+    <string name="shiori_download_space">Not enough storage. Free space and retry.</string>
+    <string name="shiori_download_dns">Cannot resolve the host. Check DNS and network connectivity.</string>
+    <string name="shiori_download_timeout">Connection timed out. Check the network and retry.</string>
+    <string name="shiori_download_denied">Access denied (HTTP %1$d). Check login and chapter permissions.</string>
+    <string name="shiori_download_missing">Resource unavailable (HTTP %1$d). Refresh the chapter or update the source.</string>
+    <string name="shiori_download_server">Server error (HTTP %1$d). Try again later.</string>
+    <string name="shiori_download_limited">Too many requests. Wait for the source cooldown.</string>
+    <string name="shiori_download_background">Background start restricted. Open Shiori and retry.</string>
+</resources>

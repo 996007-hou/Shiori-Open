@@ -74,7 +74,7 @@ internal fun SourceTestDialog(
 	val progress by viewModel.progress.collectAsStateWithLifecycle()
 	var expandedKeys by remember { mutableStateOf(emptySet<String>()) }
 	val failedCount = progress.results.count {
-		it.overall == StepStatus.FAIL && it.sourceKey !in progress.disabledKeys
+		it.disableCandidate && it.sourceKey !in progress.disabledKeys
 	}
 	val stopped = progress.finished && progress.cancelled && progress.done < progress.total
 	SettingsAlertDialog(
@@ -139,6 +139,7 @@ internal fun SourceTestDialog(
 						SourceTestResultRow(
 							result = result.toLine(
 								strings = strings,
+								partial = stringResource(R.string.probe_partial),
 								disabled = result.sourceKey in progress.disabledKeys,
 							),
 							expanded = result.sourceKey in expandedKeys,
@@ -205,12 +206,14 @@ internal fun SourceTestDialog(
  * One result projected into the shared row: the verdict labels come from Android's catalog, and Android marks a source
  * the run just switched off instead of leaving a verdict that no longer holds.
  */
-private fun SourceTestResult.toLine(strings: UiStrings, disabled: Boolean): SourceTestResultLine = SourceTestResultLine(
+private fun SourceTestResult.toLine(strings: UiStrings, disabled: Boolean, partial: String): SourceTestResultLine = SourceTestResultLine(
 	key = sourceKey,
 	title = title,
 	verdict = overall.toVerdict(),
 	verdictLabel = if (disabled) {
 		strings.string("source_test_disabled")
+	} else if (readable && overall == StepStatus.FAIL) {
+		partial
 	} else {
 		strings.string(statusLabelKey(overall))
 	},

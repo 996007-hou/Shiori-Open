@@ -6,7 +6,9 @@
     <string name="download_verify_retry">重试下载</string>
     <string name="download_verify_help">请在这里完成网站验证。若只看到普通网页，请点右上角“重试下载”。</string>
     <string name="local_preview_pages">本地漫画预加载页数</string>
-    <string name="local_preview_summary">普通长条阅读时提前解码本章预览图，0 为关闭。开启减少预加载时暂停。</string>
+    <string name="local_preview_summary">普通长条模式下本章提前解码的最大页数，快滑时自动减少。设为 0 或开启减少预加载时关闭。</string>
+    <string name="shiori_fps">显示实时帧率</string>
+    <string name="shiori_fps_summary">在主页和阅读器显示应用绘制帧率估算值与屏幕刷新率。静止时显示横线，墨水屏模式下关闭。</string>
     <string name="shiori_choose_categories">选择收藏分类</string>
     <string name="shiori_subfolder">移入当前分类的子文件夹</string>
     <string name="shiori_multiselect">多选</string>

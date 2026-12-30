@@ -590,6 +590,8 @@ fun AppearanceSettingsRoute(
         onAppProtectionChange = { coordinator.updateAppProtection(it) },
         onVaultLockChange = { settings.isVaultLockEnabled = it },
         onScreenshotsPolicyChange = { settings.screenshotsPolicy = it },
+        showFps = settings.observeAsState(AppSettings.KEY_SHOW_FPS) { showFps }.value,
+        onShowFpsChange = { settings.showFps = it },
         localPreviewPages = settings.observeAsState(AppSettings.KEY_LOCAL_PREVIEW_PAGES) { localPreviewPages }.value,
         onLocalPreviewPagesChange = { settings.localPreviewPages = it },
         scrollRefreshRate = settings.observeAsState(AppSettings.KEY_SCROLL_REFRESH_RATE) { scrollRefreshRate }.value,

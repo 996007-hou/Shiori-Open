@@ -36,6 +36,8 @@ class SettingsSearchHelper @Inject constructor(
                         destination = destination,
                         aliases = if (key == AppSettings.KEY_SCROLL_REFRESH_RATE) {
                             listOf("帧率", "刷新率", "高刷", "帧数", "FPS", "Hz", "60", "90", "120", "144", "无上限", "refresh rate", "frame rate")
+                        } else if (key == AppSettings.KEY_SHOW_FPS) {
+                            listOf("帧率", "帧数", "FPS", "性能监测", "实时帧率", "显示帧率")
                         } else if (key == AppSettings.KEY_LOCAL_PREVIEW_PAGES) {
                             listOf("预览", "预读", "提前加载", "缓存页数", "preload")
                         } else emptyList(),
@@ -58,6 +60,7 @@ class SettingsSearchHelper @Inject constructor(
             "grid_size" to R.string.grid_size,
             "rail_animation_intensity" to R.string.pref_rail_animation_intensity,
             AppSettings.KEY_SCROLL_REFRESH_RATE to R.string.scroll_rate_title,
+            AppSettings.KEY_SHOW_FPS to R.string.shiori_fps,
             AppSettings.KEY_LOCAL_PREVIEW_PAGES to R.string.local_preview_pages,
             "quick_filter" to R.string.show_quick_filters,
             "tablet_list_preview" to R.string.pref_tablet_list_preview,

@@ -324,7 +324,19 @@ class DownloadWorker @AssistedInject constructor(
     }
 
     private suspend fun executeTask(): Result = withContext(org.skepsun.kototoro.core.parser.legado.RequestPriority(org.skepsun.kototoro.core.parser.legado.RequestPriority.BACKGROUND)) {
-        setForeground(getForegroundInfo())
+        try {
+            setForeground(getForegroundInfo())
+        } catch (e: Exception) {
+            if (e is CancellationException || !e.backgroundRestricted()) throw e
+            // A system background start restriction may lift after the next foreground transition.
+            if (runAttemptCount < DownloadPolicy.MAX_WORK_RETRIES) return@withContext Result.retry()
+            val subject = mangaDataRepository.findContentById(task.executionMangaId, withChapters = false)
+                ?: return@withContext Result.failure()
+            return@withContext Result.failure(DownloadState(
+                manga = subject, displayMangaId = task.executionMangaId, taskKind = task.kind, isIndeterminate = false,
+                error = e, errorMessage = applicationContext.getString(R.string.shiori_download_background),
+            ).toWorkData())
+        }
         val executionManga = mangaDataRepository.findContentById(task.executionMangaId, withChapters = true) ?: return@withContext Result.failure()
         val executionContext = resolveExecutionContext(executionManga)
         publishState(
@@ -368,6 +380,9 @@ class DownloadWorker @AssistedInject constructor(
             }
             queuePreferences.remove(id)
             Result.success(currentState.toWorkData())
+        } catch (_: NetworkInterrupted) {
+            // WorkManager waits for the original connected/unmetered constraint before resuming.
+            Result.retry()
         } catch (e: CancellationException) {
             withContext(NonCancellable) {
                 val notification = notificationFactory.create(currentState.copy(isStopped = true))
@@ -392,7 +407,7 @@ class DownloadWorker @AssistedInject constructor(
                     error = e,
                     errorMessage = listOfNotNull(
                         failedPage,
-                        e.getDisplayMessage(applicationContext.resources),
+                        downloadMessage(e),
                     ).joinToString(" · ").take(500),
                     eta = -1L,
                     isStuck = false,
@@ -509,6 +524,7 @@ class DownloadWorker @AssistedInject constructor(
                         throw e
                     }
                     DownloadPolicy.isTransientDownloadFailure(e) -> {
+                        if (e.isTransportInterruption() && networkUnavailable()) throw NetworkInterrupted(e)
                         val retryAt = queuePreferences.scheduleRetry(id) ?: throw e
                         awaitDownloadRetry(retryAt)
                     }
@@ -519,6 +535,15 @@ class DownloadWorker @AssistedInject constructor(
             } finally {
                 ActiveDownloadRegistry.unregister(id)
             }
+        }
+    }
+
+    private fun networkUnavailable(): Boolean {
+        val manager = applicationContext.getSystemService(android.net.ConnectivityManager::class.java) ?: return false
+        return try {
+            manager.activeNetwork == null || (!task.allowMeteredNetwork && manager.isActiveNetworkMetered)
+        } catch (_: SecurityException) {
+            false
         }
     }
 
@@ -1352,17 +1377,6 @@ class DownloadWorker @AssistedInject constructor(
             val pages = runFailsafe {
                 repo.getPages(chapter.value, nextChapterUrl)
             } ?: continue
-            if (pages.isEmpty()) {
-                Log.d("DownloadWorker", "processStandardChapters empty pages: idx=$chapterIndex title=${chapter.value.title}")
-            }
-
-            println("DownloadWorker: Chapter ${chapter.index}: ${chapter.value.title}")
-            println("DownloadWorker: Pages count: ${pages.size}")
-            if (pages.isNotEmpty()) {
-                println("DownloadWorker: First page preview: ${pages[0].preview}")
-                println("DownloadWorker: First page url: ${pages[0].url}")
-            }
-
             val ebookFormat = chapter.value.primaryEbookFormat()
                 ?: pages.singleOrNull()?.asLegacyEbookFormat()
             val isEbookChapter = chapter.value.isEbookChapter(pages)
@@ -1417,6 +1431,7 @@ class DownloadWorker @AssistedInject constructor(
                 println("DownloadWorker: Not ebook, using normal download")
             }
 
+            if (pages.isEmpty()) throw EmptyChapter()
             val tempDir = File(destination, "pages/${chapter.value.id}")
             if (!tempDir.exists()) {
                 tempDir.mkdirs()
@@ -1433,18 +1448,28 @@ class DownloadWorker @AssistedInject constructor(
                 for ((pageIndex, page) in pages.withIndex()) {
                     checkIsPaused()
                     launch {
-                        val pageKey = String.format("%04d", pageIndex)
+                        val pageKey = stagedPageKey(pageIndex, page.id, pages.size)
                         val file = semaphore.withPermit {
                             runFailsafe {
-                                stagedPages[pageKey] ?: try {
+                                stagedPages[pageKey]?.takeIf { staged ->
+                                    if (usablePage(staged)) true else {
+                                        staged.delete()
+                                        false
+                                    }
+                                } ?: try {
                                     val fetched = retryPageTransfer(
                                         retries = if (task.kind == DownloadTaskKind.DOWNLOAD) settings.downloadRetryCount else 0,
                                         retryDelayMs = settings.downloadRetryDelayMs.toLong(),
                                     ) {
                                         checkIsPaused()
                                         val url = repo.getPageUrl(page)
-                                        cache[url]?.takeIf { it.length() > 0 }
-                                            ?: downloadFile(repo, url, destination, page = page)
+                                        cache[url]?.takeIf { usablePage(it) }
+                                            ?: downloadFile(repo, url, destination, page = page).also { fresh ->
+                                                if (!usablePage(fresh)) {
+                                                    fresh.delete()
+                                                    throw InvalidPage()
+                                                }
+                                            }
                                     }
                                     val temporary = fetched.parentFile == destination && fetched.extension == "tmp"
                                     val ext = if (temporary) File(fetched.nameWithoutExtension).extension else fetched.extension
@@ -1467,12 +1492,17 @@ class DownloadWorker @AssistedInject constructor(
                         val success = file?.let { downloadedFile ->
                             // Network permits cover URL resolution and response transfer only;
                             // serialized SAF/ZIP writes must not block other page requests.
-                            output.addPage(
-                                chapter = chapter,
-                                file = downloadedFile,
-                                pageNumber = pageIndex,
-                                type = getMediaType(downloadedFile.name, downloadedFile),
-                            )
+                            try {
+                                output.addPage(
+                                    chapter = chapter,
+                                    file = downloadedFile,
+                                    pageNumber = pageIndex,
+                                    type = getMediaType(downloadedFile.name, downloadedFile),
+                                )
+                            } catch (e: IOException) {
+                                pageFailures[e] = pageIndex + 1
+                                throw e
+                            }
                             true
                         } ?: false
                         if (success) {
@@ -1512,9 +1542,7 @@ class DownloadWorker @AssistedInject constructor(
                     ),
                 )
             }
-            if (successCounter.get() == 0) {
-                throw IOException("No pages downloaded for chapter: ${chapter.value.title ?: chapter.value.id}")
-            }
+            checkChapterCount(successCounter.get(), pages.size)
             if (output.flushChapter(chapter.value)) {
                 tempDir.deleteRecursively()
                 runCatchingCancellable {
@@ -1556,7 +1584,7 @@ class DownloadWorker @AssistedInject constructor(
                         currentState.copy(
                             isPaused = true,
                             error = e,
-                            errorMessage = e.getDisplayMessage(applicationContext.resources),
+                            errorMessage = downloadMessage(e),
                             eta = -1L,
                             isStuck = false,
                         ),
@@ -2059,6 +2087,8 @@ class DownloadWorker @AssistedInject constructor(
                             file.sink(append = false).buffer().use { sink ->
                                 bytesWritten = sink.writeAllCancellable(body.source())
                                 if (bytesWritten == 0L) throw IOException("Empty download response")
+                                val expected = body.contentLength()
+                                if (page != null && expected >= 0 && expected != bytesWritten) throw InvalidPage()
                                 if (page != null) transferredBytes.addAndGet(bytesWritten)
                             }
                         }
@@ -3175,6 +3205,46 @@ class DownloadWorker @AssistedInject constructor(
             candidate.title.contains(preferred, ignoreCase = true) ||
                 candidate.resolution?.let { "${it}p".contains(preferred, ignoreCase = true) } == true
         }
+    }
+
+    private fun downloadMessage(error: Throwable): String {
+        val ctx = applicationContext
+        if (error.storageFull()) return ctx.getString(R.string.shiori_download_space)
+        if (DownloadPolicy.sourceFailure(error) is TooManyRequestExceptions) return ctx.getString(R.string.shiori_download_limited)
+        for (e in generateSequence(error) { it.cause }.take(12)) {
+            when (e) {
+                is InvalidPage -> return ctx.getString(R.string.shiori_download_damaged)
+                is MissingPages -> return ctx.getString(R.string.shiori_download_partial, e.received, e.expected)
+                is EmptyChapter -> return ctx.getString(R.string.shiori_download_empty)
+                is java.net.UnknownHostException -> return ctx.getString(R.string.shiori_download_dns)
+                is java.net.SocketTimeoutException -> return ctx.getString(R.string.shiori_download_timeout)
+            }
+            val code = when (e) {
+                is org.jsoup.HttpStatusException -> e.statusCode
+                is eu.kanade.tachiyomi.network.HttpException -> e.code
+                else -> continue
+            }
+            when (code) {
+                401, 403 -> return ctx.getString(R.string.shiori_download_denied, code)
+                404, 410 -> return ctx.getString(R.string.shiori_download_missing, code)
+                in 500..599 -> return ctx.getString(R.string.shiori_download_server, code)
+            }
+        }
+        return error.getDisplayMessage(ctx.resources)
+    }
+
+    private suspend fun usablePage(file: File): Boolean = runInterruptible(Dispatchers.IO) {
+        // A cache entry can be evicted between the lookup and the header read.
+        try {
+            if (!pageContainerIntact(file)) return@runInterruptible false
+        } catch (_: java.io.FileNotFoundException) {
+            return@runInterruptible false
+        }
+        if (org.skepsun.kototoro.core.image.MihonImageDecoderCompat.isJxl(file)) return@runInterruptible true
+        // Probe bytes instead of trusting the file extension or HTTP Content-Type.
+        val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        android.graphics.BitmapFactory.decodeFile(file.path, bounds)
+        bounds.outWidth > 0 && bounds.outHeight > 0
     }
 
     private fun okhttp3.Response.ensureDownloadSuccess(): okhttp3.Response {

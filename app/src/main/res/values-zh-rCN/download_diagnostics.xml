@@ -1,0 +1,13 @@
+<resources>
+    <string name="shiori_download_damaged">图片损坏或返回内容不是图片，请重试以重新获取该页。</string>
+    <string name="shiori_download_partial">章节不完整（%1$d/%2$d 页），已保留有效页供重试。</string>
+    <string name="shiori_download_empty">图源未返回页面，请检查章节权限或更新扩展。</string>
+    <string name="shiori_download_space">存储空间不足，请清理空间后重试。</string>
+    <string name="shiori_download_dns">域名解析失败，请检查网络和 DNS 设置。</string>
+    <string name="shiori_download_timeout">连接超时，请检查网络后重试。</string>
+    <string name="shiori_download_denied">访问受限（HTTP %1$d），请检查登录状态和章节权限。</string>
+    <string name="shiori_download_missing">资源不可用（HTTP %1$d），请刷新章节或更新图源。</string>
+    <string name="shiori_download_server">服务器异常（HTTP %1$d），请稍后重试。</string>
+    <string name="shiori_download_limited">请求过于频繁，请等待图源冷却。</string>
+    <string name="shiori_download_background">系统限制后台启动，请打开 Shiori 后重试。</string>
+</resources>

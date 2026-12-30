@@ -5,7 +5,9 @@ import android.graphics.Bitmap
 import android.net.Uri
 import org.skepsun.kototoro.core.util.ext.isZipUri
 import org.skepsun.kototoro.core.util.ext.isFileUri
-import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.collectLatest
+import androidx.lifecycle.repeatOnLifecycle
+import org.skepsun.kototoro.core.ui.PreviewPlanner
 import android.graphics.drawable.Animatable
 import android.util.Log
 import android.view.ViewConfiguration
@@ -215,23 +217,7 @@ fun ComposeWebtoonReader(
     val zoomAnimationScope = rememberCoroutineScope()
     val webtoonNavigationScope = rememberCoroutineScope()
     val context = LocalContext.current
-    // A local page URI alone does not warm the bitmap cache. Use the exact
-    // placeholder request, one decode at a time, skipping stale scroll windows.
-    LaunchedEffect(imageLoader, pageKeys, viewportWidthPx, viewportHeightPx, isPreloadReductionEnabled, localPreviewPages) {
-        if (localPreviewPages == 0 || isPreloadReductionEnabled || viewportWidthPx <= 0 || viewportHeightPx <= 0) return@LaunchedEffect
-        snapshotFlow { visiblePageRange.last }.conflate().collect { last ->
-            val chapter = pages.getOrNull(last)?.chapterId ?: return@collect
-            for (offset in 1..localPreviewPages) {
-                if (visiblePageRange.last != last) break
-                val next = pages.getOrNull(last + offset) ?: break
-                if (next.chapterId != chapter || next.isChapterBreak) break
-                if (next.split != ReaderPageSplit.NONE) continue
-                val uri = Uri.parse(next.url)
-                if (!uri.isZipUri() && !uri.isFileUri() && uri.scheme != "content") continue
-                imageLoader.execute(webtoonPreviewRequest(context, uri, viewportWidthPx, viewportHeightPx))
-            }
-        }
-    }
+
 
     val reverseDoubleTapDrag = LocalReverseReaderDoubleTapDrag.current
     val doubleTapSlop = remember(context) {
@@ -243,6 +229,40 @@ fun ComposeWebtoonReader(
     var webtoonNavigationJob by remember { mutableStateOf<Job?>(null) }
     var wasZoomEnabled by remember { mutableStateOf(isZoomEnabled) }
     var hasAppliedInitialScroll by remember { mutableStateOf(initialScroll <= 0) }
+    val previewOwner = LocalLifecycleOwner.current
+    LaunchedEffect(previewOwner, imageLoader, pageKeys, viewportWidthPx, viewportHeightPx, isPreloadReductionEnabled, localPreviewPages) {
+        val width = viewportWidthPx
+        val height = viewportHeightPx
+        if (localPreviewPages == 0 || isPreloadReductionEnabled || width <= 0 || height <= 0) return@LaunchedEffect
+        val manager = context.getSystemService(android.app.ActivityManager::class.java)
+        previewOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            val planner = PreviewPlanner()
+            snapshotFlow {
+                if (!hasAppliedInitialPosition || !hasAppliedInitialScroll) null
+                else visiblePageRange to listState.isScrollInProgress
+            }.collectLatest { sample ->
+                val (range, moving) = sample ?: return@collectLatest
+                if (range.isEmpty()) return@collectLatest
+                val runtime = Runtime.getRuntime()
+                val free = runtime.maxMemory() - runtime.totalMemory() + runtime.freeMemory()
+                val constrained = manager?.isLowRamDevice == true || free < 48L * 1024 * 1024
+                if (free < 16L * 1024 * 1024) return@collectLatest
+                val plan = planner.plan(range.first, range.last, moving, android.os.SystemClock.uptimeMillis(), localPreviewPages, constrained)
+                val chapter = pages.getOrNull(plan.edge)?.chapterId ?: return@collectLatest
+                // A fast fling gets a short quiet period before warming a single page.
+                if (plan.count == 0) kotlinx.coroutines.delay(120)
+                for (offset in 1..plan.count.coerceAtLeast(1)) {
+                    val next = pages.getOrNull(plan.edge + plan.direction * offset) ?: break
+                    if (next.chapterId != chapter || next.isChapterBreak) break
+                    if (next.split != ReaderPageSplit.NONE) continue
+                    val uri = Uri.parse(next.url)
+                    if (!uri.isZipUri() && !uri.isFileUri() && uri.scheme != "content") continue
+                    imageLoader.execute(webtoonPreviewRequest(context, uri, width, height))
+                }
+            }
+        }
+    }
+
     val shiftedAnchorPosition = if (isPageWindowAnchorShifted) {
         resolveWebtoonAnchorPosition(pageKeys, stableViewportAnchor.pageKey)
     } else {
@@ -505,16 +525,14 @@ fun ComposeWebtoonReader(
         snapshotFlow {
             val layoutInfo = listState.layoutInfo
             val visibleItems = layoutInfo.visibleItemsInfo
-            val isViewportLayoutReady = isWebtoonViewportLayoutReady(
-                visibleItemSizesPx = visibleItems.map { it.size },
-                viewportHeightPx = viewportHeightPx,
-            )
-            val activePageKey = resolveCenterWebtoonPageKey(
-                items = visibleItems.mapNotNull { item ->
-                    (item.key as? Long)?.let { key -> WebtoonVisibleItem(key, item.offset, item.size) }
-                },
+            val isViewportLayoutReady = viewportHeightPx > 1 && visibleItems.any { it.size > 1 }
+            val activePageKey = centerPageKey(
+                items = visibleItems,
                 viewportStartPx = layoutInfo.viewportStartOffset,
                 viewportEndPx = layoutInfo.viewportEndOffset,
+                key = { it.key as? Long },
+                offset = { it.offset },
+                size = { it.size },
             )
             WebtoonViewportUpdate(
                 lowerPageKey = visibleItems.firstOrNull()?.key as? Long,
@@ -548,9 +566,9 @@ fun ComposeWebtoonReader(
                 val page = pagesSnapshot[previousRange.first]
                 stableViewportAnchor.pageKey = lowerPageKey
                 stableViewportAnchor.offsetPx = viewport.firstVisibleItemScrollOffset
-                val visiblePageKeys = Triple(lowerPageKey, upperPageKey, activePageKey)
-                if (reportedPageKeys != visiblePageKeys) {
-                    reportedPageKeys = visiblePageKeys
+                val prior = reportedPageKeys
+                if (prior == null || prior.first != lowerPageKey || prior.second != upperPageKey || prior.third != activePageKey) {
+                    reportedPageKeys = Triple(lowerPageKey, upperPageKey, activePageKey)
                     currentOnPagesChanged(lowerPageKey, upperPageKey, activePageKey)
                 }
                 currentOnInternalScrollChanged(page, viewport.firstVisibleItemScrollOffset)
@@ -870,7 +888,7 @@ fun ComposeWebtoonReader(
                 ) {
                 items(
                     count = pages.size,
-                    key = { pages[it].readerKey },
+                    key = { pageKeys[it] },
                     contentType = { WEBTOON_PAGE_CONTENT_TYPE },
                 ) { position ->
                     val measurement = measurementFor(position)
@@ -1299,7 +1317,8 @@ private fun webtoonPreviewRequest(
             if (decodeWidthPx > 0 && decodeHeightPx > 0) {
                 val scale = minOf(1f, 960f / maxOf(decodeWidthPx, decodeHeightPx))
                 size(Size((decodeWidthPx * scale).toInt().coerceAtLeast(1), (decodeHeightPx * scale).toInt().coerceAtLeast(1)))
-                precision(Precision.INEXACT)
+                scale(coil3.size.Scale.FIT)
+                precision(Precision.EXACT)
             }
         }
         .allowHardware(true)

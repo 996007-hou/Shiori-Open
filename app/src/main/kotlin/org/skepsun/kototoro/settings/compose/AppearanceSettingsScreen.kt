@@ -274,6 +274,8 @@ fun AppearanceSettingsScreen(
     onAppProtectionChange: (Boolean) -> Unit,
     onVaultLockChange: (Boolean) -> Unit = {},
     onScreenshotsPolicyChange: (ScreenshotsPolicy) -> Unit,
+    showFps: Boolean,
+    onShowFpsChange: (Boolean) -> Unit,
     localPreviewPages: Int,
     onLocalPreviewPagesChange: (Int) -> Unit,
     scrollRefreshRate: Int,
@@ -700,6 +702,15 @@ fun AppearanceSettingsScreen(
                         options = choices,
                         summary = stringResource(R.string.scroll_rate_summary),
                         onValueChange = onScrollRefreshRateChange,
+                    )
+                }
+                item {
+                    SettingsSwitchPreference(
+                        title = stringResource(R.string.shiori_fps),
+                        iconRes = R.drawable.ic_view_column,
+                        checked = showFps,
+                        summary = stringResource(R.string.shiori_fps_summary),
+                        onCheckedChange = onShowFpsChange,
                     )
                 }
                 item {

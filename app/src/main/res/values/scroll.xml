@@ -6,7 +6,9 @@
     <string name="download_verify_retry">Retry download</string>
     <string name="download_verify_help">Complete the site check here. If only a regular page appears, tap Retry download.</string>
     <string name="local_preview_pages">Local preview pages</string>
-    <string name="local_preview_summary">Vertical strip only. 0 disables previews. Reduced preloading takes priority.</string>
+    <string name="local_preview_summary">Local strip preview limit per chapter. Fast scrolling reduces work. Zero or reduced preloading disables it.</string>
+    <string name="shiori_fps">Show rendering FPS</string>
+    <string name="shiori_fps_summary">Home and reader. Estimated app FPS and display Hz during motion. Disabled in e-ink mode.</string>
     <string name="shiori_choose_categories">Choose favourite categories</string>
     <string name="shiori_subfolder">Move to subfolder in this category</string>
     <string name="shiori_multiselect">Select multiple</string>

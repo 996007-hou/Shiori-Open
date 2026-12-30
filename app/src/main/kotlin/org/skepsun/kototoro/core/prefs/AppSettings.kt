@@ -1717,6 +1717,10 @@ class AppSettings @Inject constructor(@ApplicationContext private val context: C
 
     // Shiori change (Kototoro devel fork): heavy GPU effects default off so weaker tablets stay
     // smooth; both remain user-toggleable in Settings > Appearance.
+    var showFps: Boolean
+        get() = prefs.getBoolean(KEY_SHOW_FPS, false)
+        set(value) = prefs.edit { putBoolean(KEY_SHOW_FPS, value) }
+
     var localPreviewPages: Int
         get() = prefs.getInt(KEY_LOCAL_PREVIEW_PAGES, 3).coerceIn(0, 10)
         set(value) = prefs.edit { putInt(KEY_LOCAL_PREVIEW_PAGES, value.coerceIn(0, 10)) }
@@ -3850,6 +3854,7 @@ class AppSettings @Inject constructor(@ApplicationContext private val context: C
         const val KEY_GLASS_BLUR_QUALITY = "glass_blur_quality"
         const val GLASS_EDGE_BLUR_DEFAULT_DP = 16
         const val GLASS_EDGE_BLUR_MAX_DP = 40
+        const val KEY_SHOW_FPS = "show_render_fps"
         const val KEY_LOCAL_PREVIEW_PAGES = "local_preview_pages"
         const val KEY_SCROLL_REFRESH_RATE = "scroll_refresh_rate"
         const val KEY_GLASS_EFFECT_ENABLED = "glass_effect_enabled"

@@ -1,0 +1,7 @@
+<resources>
+    <string name="probe_epub">EPUB archive header received</string>
+    <string name="probe_alternate">First sample unavailable. Another chapter opened.</string>
+    <string name="probe_dns_block">Host resolved to 0.0.0.0. Check DNS or network filtering.</string>
+    <string name="probe_manual">Check login, verification or chapter access in WebView: %1$s</string>
+    <string name="probe_partial">Readable with issues</string>
+</resources>

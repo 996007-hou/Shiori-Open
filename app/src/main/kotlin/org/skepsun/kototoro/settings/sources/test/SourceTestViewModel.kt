@@ -146,7 +146,11 @@ class SourceTestViewModel @Inject constructor(
 
 	private fun SourceTestResult.toAvailability(): ContentSourceAvailability = when (overall) {
 		StepStatus.PASS, StepStatus.SKIP -> ContentSourceAvailability.AVAILABLE
-		StepStatus.FAIL -> ContentSourceAvailability.EMPTY
+		StepStatus.FAIL -> when {
+            readable -> ContentSourceAvailability.AVAILABLE
+            disableCandidate -> ContentSourceAvailability.EMPTY
+            else -> ContentSourceAvailability.UNKNOWN
+        }
 		StepStatus.CLOUDFLARE -> ContentSourceAvailability.CLOUDFLARE
 	}
 
@@ -178,6 +182,8 @@ class SourceTestViewModel @Inject constructor(
 					.put("name", result.sourceKey)
 					.put("title", result.title)
 					.put("status", result.overall.name.lowercase())
+					.put("readable", result.readable)
+					.put("disableCandidate", result.disableCandidate)
 					.put("durationMs", result.durationMs)
 					.put("steps", steps),
 			)
@@ -196,7 +202,7 @@ class SourceTestViewModel @Inject constructor(
 	fun disableFailed() {
 		val current = _progress.value
 		val targets = current.results
-			.filter { it.overall == StepStatus.FAIL && it.sourceKey !in current.disabledKeys }
+			.filter { it.disableCandidate && it.sourceKey !in current.disabledKeys }
 			.mapNotNull { sourcesByKey[it.sourceKey] }
 			// A locked source stays as it is: it is neither disabled nor reported as disabled.
 			.filter { contentSourcesRepository.lockState(it.name) == null }

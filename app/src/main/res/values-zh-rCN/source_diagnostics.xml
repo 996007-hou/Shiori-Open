@@ -1,0 +1,7 @@
+<resources>
+    <string name="probe_epub">已收到 EPUB 压缩包文件头</string>
+    <string name="probe_alternate">首个样本不可用，另一章可读取</string>
+    <string name="probe_dns_block">域名解析到 0.0.0.0，请检查 DNS 或网络过滤设置</string>
+    <string name="probe_manual">请在内置浏览器检查登录、验证或章节权限。%1$s</string>
+    <string name="probe_partial">正文可读，部分测试失败</string>
+</resources>

@@ -73,7 +73,7 @@ import org.skepsun.kototoro.parsers.model.ContentType
 import org.skepsun.kototoro.core.nav.router
 import org.skepsun.kototoro.core.parser.ContentRepository
 import org.skepsun.kototoro.core.prefs.AppSettings
-import org.skepsun.kototoro.core.ui.applyScrollRate
+import org.skepsun.kototoro.core.ui.observeDisplaySettings
 import org.skepsun.kototoro.core.prefs.ReaderControl
 import org.skepsun.kototoro.core.prefs.observeAsState
 import org.skepsun.kototoro.core.prefs.SourceSettings
@@ -307,6 +307,7 @@ class ReaderActivity :
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        observeDisplaySettings(settings)
         tvPresentationEnabled = resolveUiPresentationConfig(this, settings).isTv
         if (checkAndRedirectMedia(intent)) {
             return
@@ -974,7 +975,6 @@ class ReaderActivity :
 
     override fun onResume() {
         super.onResume()
-        window.applyScrollRate(if (settings.isEInkModeEnabled) 0 else settings.scrollRefreshRate)
         // State saving also runs when this Activity stays alive in the background. The
         // retained pager need not report its anchor again before the next two-page turn.
         viewModel.clearTransientCrossChapterSuppression()

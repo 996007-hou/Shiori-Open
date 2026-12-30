@@ -56,7 +56,7 @@ class SourceTester @Inject constructor(
 					if (step !in steps) {
 						record(
 							step,
-							failed(R.string.source_test_msg_total_timeout, SOURCE_TEST_SOURCE_TIMEOUT_MS / 1000),
+							failed(R.string.source_test_msg_total_timeout, SOURCE_TEST_SOURCE_TIMEOUT_MS / 1000).copy(temporary = true),
 						)
 					}
 				}
@@ -135,32 +135,17 @@ class SourceTester @Inject constructor(
 
 		runOrSkip(SourceTestStep.PAGES, record, chapter != null) {
 			val target = chapter ?: return@runOrSkip failed(R.string.source_test_msg_no_chapters)
-			val pages = repo.getPages(target)
-			if (pages.isEmpty()) {
-				if (repo.getChapterContent(target) != null) {
-					return@runOrSkip passed(R.string.source_test_msg_text_chapter)
-				}
-				return@runOrSkip failed(R.string.source_test_msg_no_pages)
-			}
-			val page = pages.first()
-			val pageUrl = repo.getPageUrl(page)
-			val response = repo.fetchPageResponse(pageUrl, page)
-				?: (repo.getImageClient() ?: okHttp).newCall(repo.createPageRequest(pageUrl, page)).await()
-			if (repo.source.contentType.isVideo()) {
-				// Video sources expose MP4/HLS/DASH streams through ContentPage; an image check would fail them.
-				val error = verifyStream(response)
-				return@runOrSkip if (error == null) {
-					passed(R.string.source_test_msg_video_stream, pages.size)
-				} else {
-					failed(R.string.source_test_msg_stream_failed, error)
-				}
-			}
-			val error = verifyImage(response)
-			if (error == null) {
-				passed(R.string.source_test_msg_pages, pages.size)
-			} else {
-				failed(R.string.source_test_msg_image_failed, error)
-			}
+            val result = runCatchingCancellable { probeChapter(repo, target) }
+            val error = result.exceptionOrNull()
+            val alternate = details?.chapters?.getOrNull(1)
+            if (alternate != null && error?.message?.contains("阅读页没有图片") == true && !isCloudflareBlocked(error)) {
+                val retry = runCatchingCancellable { probeChapter(repo, alternate) }.getOrElse { second ->
+                    if (isCloudflareBlocked(second)) throw second
+                    throw error
+                }
+                if (retry.status == StepStatus.PASS) retry.copy(message = text(R.string.probe_alternate))
+                else throw error
+            } else result.getOrThrow()
 		}
 
 		// No per-source random capability exists in the parser API (only app-level random suggestions).
@@ -170,18 +155,63 @@ class SourceTester @Inject constructor(
 			record(SourceTestStep.SEARCH, skipped(R.string.source_test_msg_search_unsupported))
 		} else {
 			runStep(SourceTestStep.SEARCH, record) {
-				val hit = SOURCE_TEST_SEARCH_QUERIES.firstNotNullOfOrNull { query ->
+				val queries = sourceTestQueries(items.take(5).map { it.title })
+				val hit = queries.firstNotNullOfOrNull { query ->
 					val count = repo.getList(0, repo.defaultSortOrder, ContentListFilter(query = query)).size
 					if (count > 0) query to count else null
 				}
 				if (hit == null) {
-					failed(R.string.source_test_msg_search_empty, SOURCE_TEST_SEARCH_QUERIES.joinToString())
+					failed(R.string.source_test_msg_search_empty, queries.joinToString())
 				} else {
 					passed(R.string.source_test_msg_search_hit, hit.first, hit.second)
 				}
 			}
 		}
 	}
+
+    private suspend fun probeChapter(
+        repo: ContentRepository,
+        target: org.skepsun.kototoro.parsers.model.ContentChapter,
+    ): StepResult {
+        val pages = repo.getPages(target)
+        if (pages.isEmpty()) {
+            if (repo.getChapterContent(target) != null) {
+                return passed(R.string.source_test_msg_text_chapter)
+            }
+            return failed(R.string.source_test_msg_no_pages)
+        }
+        val page = pages.first()
+        val novel = repo.source.contentType == ContentType.NOVEL || repo.source.contentType == ContentType.HENTAI_NOVEL
+        val pageUrl = if (page.url.startsWith("data:", true)) page.url else repo.getPageUrl(page)
+        if (pageUrl.startsWith("data:", true)) {
+            return if (novel && hasInlineText(pageUrl)) passed(R.string.source_test_msg_text_chapter)
+            else failed(R.string.source_test_msg_no_pages)
+        }
+        val response = repo.fetchPageResponse(pageUrl, page)
+            ?: (repo.getImageClient() ?: okHttp).newCall(repo.createPageRequest(pageUrl, page)).await()
+        if (repo.source.contentType.isVideo()) {
+            // Video sources expose MP4/HLS/DASH streams through ContentPage; an image check would fail them.
+            val error = verifyStream(response)
+            return if (error == null) {
+                passed(R.string.source_test_msg_video_stream, pages.size)
+            } else {
+                failed(R.string.source_test_msg_stream_failed, error)
+            }
+        }
+        if (response.header("Content-Type")?.substringBefore(';')?.trim().equals("application/epub+zip", true)) {
+            return response.use {
+                val signature = it.peekBody(4).bytes()
+                if (it.isSuccessful && signature.contentEquals(byteArrayOf(80, 75, 3, 4))) passed(R.string.probe_epub)
+                else failed(R.string.source_test_msg_no_pages)
+            }
+        }
+        val error = verifyImage(response)
+        return if (error == null) {
+            passed(R.string.source_test_msg_pages, pages.size)
+        } else {
+            failed(R.string.source_test_msg_image_failed, error)
+        }
+    }
 
 	/** Runs [block] under the per-step timeout, records the timed result and returns true on PASS. */
 	private suspend fun runStep(
@@ -195,10 +225,10 @@ class SourceTester @Inject constructor(
 				if (isCloudflareBlocked(e)) {
 					StepResult(StepStatus.CLOUDFLARE, text(R.string.source_test_msg_cloudflare))
 				} else {
-					StepResult(StepStatus.FAIL, describe(e))
+					StepResult(StepStatus.FAIL, describe(e), temporary = true)
 				}
 			}
-		} ?: failed(R.string.source_test_msg_timeout, SOURCE_TEST_STEP_TIMEOUT_MS / 1000)
+		} ?: failed(R.string.source_test_msg_timeout, SOURCE_TEST_STEP_TIMEOUT_MS / 1000).copy(temporary = true)
 		val timed = result.copy(durationMs = elapsedMs(startedAt))
 		record(step, timed)
 		return timed.status == StepStatus.PASS
@@ -253,7 +283,10 @@ class SourceTester @Inject constructor(
 		classifyAvailability(e) == ContentSourceAvailability.CLOUDFLARE
 
 	private fun describe(e: Throwable): String {
-		val message = e.message?.take(160)
+		val detail = e.javaClass.simpleName + ": " + e.message.orEmpty()
+        if ("0.0.0.0:" in detail) return text(R.string.probe_dns_block)
+        if (requiresUserAction(detail)) return text(R.string.probe_manual, e.message.orEmpty().substringBefore(" at http").take(100))
+        val message = e.message?.take(160)
 		return if (message.isNullOrBlank()) e.javaClass.simpleName else "${e.javaClass.simpleName}: $message"
 	}
 

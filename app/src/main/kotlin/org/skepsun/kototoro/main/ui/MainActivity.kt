@@ -37,7 +37,7 @@ import org.skepsun.kototoro.core.os.VoiceInputContract
 import org.skepsun.kototoro.core.parser.ContentDataRepository
 import org.skepsun.kototoro.core.parser.ContentLinkResolver
 import org.skepsun.kototoro.core.prefs.AppSettings
-import org.skepsun.kototoro.core.ui.applyScrollRate
+import org.skepsun.kototoro.core.ui.observeDisplaySettings
 import org.skepsun.kototoro.core.prefs.observeAsFlow
 import org.skepsun.kototoro.core.ui.BaseComposeActivity
 import org.skepsun.kototoro.core.ui.widgets.BottomNavState
@@ -175,6 +175,7 @@ class MainActivity : BaseComposeActivity(), SystemInstallLauncherHost {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        observeDisplaySettings(settings)
         syncSpaceRuntime()
         pageSaveHelper = pageSaveHelperFactory.create(this)
         topBarController = MainChromeController(
@@ -581,7 +582,6 @@ class MainActivity : BaseComposeActivity(), SystemInstallLauncherHost {
 
     override fun onResume() {
         super.onResume()
-        window.applyScrollRate(if (settings.isEInkModeEnabled) 0 else settings.scrollRefreshRate)
         syncSpaceRuntime()
         if (topBarController.currentFilterCallback != null) {
             topBarController.refreshFilters()

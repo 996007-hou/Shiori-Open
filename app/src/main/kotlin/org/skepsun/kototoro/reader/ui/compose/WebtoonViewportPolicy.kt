@@ -82,16 +82,37 @@ internal fun resolveCenterWebtoonPageKey(
     viewportStartPx: Int,
     viewportEndPx: Int,
 ): Long? {
+    return centerPageKey(items, viewportStartPx, viewportEndPx, { it.pageKey }, { it.offsetPx }, { it.sizePx })
+}
+
+// Keep the hot scroll path allocation-free even when the viewport contains several pages.
+internal inline fun <T> centerPageKey(
+    items: List<T>,
+    viewportStartPx: Int,
+    viewportEndPx: Int,
+    key: (T) -> Long?,
+    offset: (T) -> Int,
+    size: (T) -> Int,
+): Long? {
     val center = (viewportStartPx + viewportEndPx) / 2f
-    return items.minByOrNull { item ->
-        val start = item.offsetPx.toFloat()
-        val end = (item.offsetPx + item.sizePx).toFloat()
-        when {
+    var best: Long? = null
+    var distance = Float.MAX_VALUE
+    for (i in items.indices) {
+        val item = items[i]
+        val id = key(item) ?: continue
+        val start = offset(item)
+        val end = start + size(item)
+        val d = when {
             center < start -> start - center
             center >= end -> center - end + 0.5f
-            else -> 0f
+            else -> return id
         }
-    }?.pageKey
+        if (d < distance) {
+            distance = d
+            best = id
+        }
+    }
+    return best
 }
 
 internal fun shouldTrackWebtoonViewport(

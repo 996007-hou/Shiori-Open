@@ -61,7 +61,7 @@ internal object DownloadPolicy {
     }
 
     fun isTransientDownloadFailure(error: Throwable): Boolean {
-        if (sourceFailure(error) != null) return false
+        if (sourceFailure(error) != null || error.storageFull()) return false
         for (cause in causes(error)) {
             when (cause) {
                 is HttpStatusException -> return isTransientStatus(cause.statusCode)
